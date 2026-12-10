@@ -19,7 +19,7 @@ src/
   data/         # Data JSON dummy sementara selama pengembangan
   lib/          # Lapisan akses data & integrasi Supabase (Tahap 4)
   styles/       # Konfigurasi Tailwind CSS dan variabel palet warna desa
-public/         # Aset statis publik, favicon, dan aturan _redirects SPA
+public/         # Aset statis publik dan favicon
 ```
 
 ## Cara Menjalankan di Komputer Lokal
@@ -60,4 +60,4 @@ Pastikan **Node.js** (versi 18 ke atas) sudah terpasang.
    - **Framework preset:** `Vite`
    - **Build command:** `npm run build`
    - **Build output directory:** `dist`
-5. Klik **Save and Deploy**. File `public/_redirects` otomatis memastikan semua rute (`/profil`, `/berita`, `/layanan-surat`, `/kontak`) tetap berjalan lancar saat halaman di-refresh.
+5. Klik **Save and Deploy**. Konfigurasi `wrangler.jsonc` (`not_found_handling: "single-page-application"`) otomatis memastikan semua rute (`/profil`, `/berita`, `/layanan-surat`, `/kontak`) tetap berjalan lancar saat halaman di-refresh di Cloudflare Workers & Pages.

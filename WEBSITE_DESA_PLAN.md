@@ -87,7 +87,7 @@ supabase/migrations/   # SQL (Tahap 4)
 - Header (placeholder `[LOGO]`, teks "Desa Tanjungsari", menu 5 item; di HP berupa tombol berlabel "Menu") dan Footer.
 - Lima halaman kosong dengan judul masing-masing.
 - Git, `.gitignore`, `.env.example`, README singkat berisi cara menjalankan.
-- Siapkan konfigurasi rute SPA (`public/_redirects` untuk Cloudflare Pages, serta kompatibilitas `vercel.json` bila dibutuhkan untuk preview).
+- Siapkan konfigurasi rute SPA (`wrangler.jsonc` untuk Cloudflare Workers/Pages, serta kompatibilitas `vercel.json` bila dibutuhkan untuk preview).
 - Pandu pengguna men-deploy ke Cloudflare Pages: hubungkan repositori GitHub, perintah build `npm run build`, direktori keluaran `dist`.
 
 **Selesai jika**
