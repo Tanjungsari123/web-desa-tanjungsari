@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+/*
+ * Variabel palet warna awal Desa Tanjungsari.
+ * Mudah diganti di satu tempat saat penyesuaian desain (Tahap 3).
+ */
+:root {
+  --color-desa-hijau: #2F5D3A;
+  --color-desa-hijau-gelap: #1E3D26;
+  --color-desa-hijau-muda: #E8F0EA;
+  --color-desa-krem: #F6F1E7;
+  --color-desa-krem-terang: #FCF9F4;
+  --color-desa-teks: #1F2A22;
+  --color-desa-teks-sekunder: #4A5A4E;
+  --color-desa-aksen: #C2571A;
+  --color-desa-aksen-gelap: #A14512;
+  --color-desa-garis: #D8DFD8;
+}
+
+@theme inline {
+  --color-primary: var(--color-desa-hijau);
+  --color-primary-dark: var(--color-desa-hijau-gelap);
+  --color-primary-light: var(--color-desa-hijau-muda);
+  --color-surface-cream: var(--color-desa-krem);
+  --color-surface-card: var(--color-desa-krem-terang);
+  --color-content: var(--color-desa-teks);
+  --color-content-muted: var(--color-desa-teks-sekunder);
+  --color-accent: var(--color-desa-aksen);
+  --color-accent-dark: var(--color-desa-aksen-gelap);
+  --color-border-subtle: var(--color-desa-garis);
+}
+
+@layer base {
+  html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+      "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.6;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-desa-aksen);
+    outline-offset: 2px;
+  }
+}
