@@ -17,7 +17,7 @@ Setelah hasil tahap dicek dan disetujui, lanjut ke tahap berikutnya dengan cara 
 - Tugas KKN: website resmi **Desa Tanjungsari, Kecamatan Sukaresik, Kabupaten Tasikmalaya**.
 - **Tanpa anggaran.** Hanya boleh memakai layanan dan pustaka gratis.
 - Setelah KKN selesai, website dipelihara **perangkat desa** yang belum tentu bisa coding. Perawatan harus ringan.
-- Pengguna: (1) warga, mayoritas lewat HP dengan sinyal terbatas, termasuk lansia; (2) pihak luar (kecamatan, kampus, pembeli produk lokal).
+- Pengguna: (1) warga desa secara umum (mayoritas mengakses lewat HP, kondisi sinyal internet di desa stabil/aman); (2) pihak luar (kecamatan, kampus, pengunjung, pembeli produk lokal).
 - **Logo, foto, dan data resmi belum ada.** Gunakan placeholder dan data contoh dulu, diganti saat bahan terkumpul.
 
 ## 2. Aturan kerja untuk AI agent
@@ -40,7 +40,7 @@ Setelah hasil tahap dicek dan disetujui, lanjut ke tahap berikutnya dengan cara 
 | Styling | Tailwind CSS | Cepat dan konsisten |
 | Routing | React Router | 5 halaman publik + area admin |
 | Ikon | Font Awesome Free (Solid), satu warna per ikon | Preferensi pengguna; bentuk padat mudah terbaca |
-| Hosting | Cloudflare Pages (cadangan: GitHub Pages) | Gratis, mendukung rute SPA |
+| Hosting | Cloudflare Pages (kompatibel preview di Vercel) | Gratis untuk instansi & UMKM, *unlimited bandwidth*, mendukung rute SPA & domain `.desa.id` |
 | Backend | Supabase (mulai Tahap 4) | Login admin, database, penyimpanan gambar |
 | Data awal | JSON dummy lokal | Tampilan bisa dikerjakan tanpa backend |
 
@@ -66,14 +66,15 @@ supabase/migrations/   # SQL (Tahap 4)
 
 ## 6. Pedoman tampilan
 
-- **Mobile-first.** Periksa di lebar 390px, 768px, dan 1280px. Tanpa scroll horizontal.
+- **Desain modern & proporsional (jangan terlalu diminimalkan).** Karena sinyal di desa aman, bangun tampilan website instansi yang modern, rapi, dan menarik secara visual sejak awal (tata letak proporsional, *card* dengan hierarki jelas, visual statistik yang bersih)—bukan tampilan kaku/polos—namun tetap mudah dinavigasi semua kalangan.
+- **Mobile-first & responsif.** Periksa di lebar 390px, 768px, dan 1280px. Tanpa scroll horizontal.
 - Teks isi minimal 16px, kontras memadai, target sentuh minimal 44px.
-- Navigasi 5 menu: **Beranda, Profil Desa, Berita, Layanan Surat, Kontak**. Bahasa sehari-hari warga.
+- Navigasi 5 menu: **Beranda, Profil Desa, Berita, Layanan Surat, Kontak**. Bahasa jelas dan mudah dipahami.
 - Tombol WhatsApp adalah aksi utama untuk menghubungi kantor desa.
-- Foto asli desa lebih kuat daripada ilustrasi atau foto stok. Sebelum foto ada, pakai placeholder berlabel.
+- Foto asli desa lebih kuat daripada ilustrasi atau foto stok. Sebelum foto ada, pakai placeholder visual yang tetap tertata rapi dan berlabel.
 - Palet awal (sementara, simpan sebagai variabel tema agar mudah diganti): hijau tua `#2F5D3A`, krem `#F6F1E7`, teks `#1F2A22`, aksen terakota `#C2571A`.
 - Ikon solid satu warna, selalu berdampingan dengan label teks.
-- **Catatan:** hasil desain sebelumnya dinilai kurang menarik. Karena itu Tahap 3 khusus untuk memoles tampilan dan dimulai dengan meminta referensi dari pengguna.
+- **Catatan:** Tahap 3 tetap disediakan khusus untuk penyempurnaan akhir visual berdasarkan referensi pilihan pengguna serta penggantian aset foto/logo asli.
 
 ---
 
@@ -86,6 +87,7 @@ supabase/migrations/   # SQL (Tahap 4)
 - Header (placeholder `[LOGO]`, teks "Desa Tanjungsari", menu 5 item; di HP berupa tombol berlabel "Menu") dan Footer.
 - Lima halaman kosong dengan judul masing-masing.
 - Git, `.gitignore`, `.env.example`, README singkat berisi cara menjalankan.
+- Siapkan konfigurasi rute SPA (`public/_redirects` untuk Cloudflare Pages, serta kompatibilitas `vercel.json` bila dibutuhkan untuk preview).
 - Pandu pengguna men-deploy ke Cloudflare Pages: hubungkan repositori GitHub, perintah build `npm run build`, direktori keluaran `dist`.
 
 **Selesai jika**
@@ -247,4 +249,5 @@ Isi saat ada perubahan dari rencana ini (tanggal, keputusan, alasan).
 
 | Tanggal | Keputusan | Alasan |
 |---|---|---|
-| | | |
+| 2026-12-10 | Desain web dibuat modern secara umum, tidak diminimalkan secara drastis | Sinyal internet di Desa Tanjungsari aman/stabil; tampilan harus menarik dan layak sebagai portal resmi bagi warga maupun pihak luar, sembari tetap menjaga keterbacaan. |
+| 2026-12-10 | Tetap memakai Cloudflare Pages sebagai hosting utama (dibanding Vercel) | Paket gratis Cloudflare Pages mengizinkan penggunaan organisasi/instansi & UMKM (Vercel Hobby terbatas personal/non-komersial), *unlimited bandwidth*, dan mudah dihubungkan ke domain `.desa.id`. Konfigurasi SPA tetap disiapkan agar kompatibel jika ingin preview di Vercel. |
