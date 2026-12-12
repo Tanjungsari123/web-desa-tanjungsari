@@ -67,9 +67,10 @@
   --shadow-card: 0 1px 2px rgba(19, 27, 22, 0.035);
   --shadow-elevated: 0 6px 20px rgba(19, 27, 22, 0.06), 0 1px 3px rgba(19, 27, 22, 0.04);
 
-  /* Slot Pattern Latar (menunggu file pattern pilihan pengguna) */
-  --pattern-anyaman: none;
-  --pattern-topo: none;
+  /* Pattern Titik Selang-Seling (sesuai gambar PNG pengguna, latar transparan) */
+  --pattern-desa: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='%231F5137' fill-opacity='0.14'%3E%3Ccircle cx='16' cy='16' r='3.6'/%3E%3Ccircle cx='48' cy='48' r='3.6'/%3E%3C/g%3E%3C/svg%3E");
+  --pattern-desa-halus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='%231F5137' fill-opacity='0.10'%3E%3Ccircle cx='16' cy='16' r='3.4'/%3E%3Ccircle cx='48' cy='48' r='3.4'/%3E%3C/g%3E%3C/svg%3E");
+  --pattern-desa-terang: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='%23F1F5F2' fill-opacity='0.11'%3E%3Ccircle cx='16' cy='16' r='3.4'/%3E%3Ccircle cx='48' cy='48' r='3.4'/%3E%3C/g%3E%3C/svg%3E");
 
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont,
     "Segoe UI", Roboto, sans-serif;
@@ -122,8 +123,9 @@
     --shadow-card: 0 1px 4px rgba(0, 0, 0, 0.25);
     --shadow-elevated: 0 8px 24px rgba(0, 0, 0, 0.38);
 
-    --pattern-anyaman: none;
-    --pattern-topo: none;
+    --pattern-desa: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='%237AD1A3' fill-opacity='0.13'%3E%3Ccircle cx='16' cy='16' r='3.6'/%3E%3Ccircle cx='48' cy='48' r='3.6'/%3E%3C/g%3E%3C/svg%3E");
+    --pattern-desa-halus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='%237AD1A3' fill-opacity='0.095'%3E%3Ccircle cx='16' cy='16' r='3.4'/%3E%3Ccircle cx='48' cy='48' r='3.4'/%3E%3C/g%3E%3C/svg%3E");
+    --pattern-desa-terang: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='%237AD1A3' fill-opacity='0.10'%3E%3Ccircle cx='16' cy='16' r='3.4'/%3E%3Ccircle cx='48' cy='48' r='3.4'/%3E%3C/g%3E%3C/svg%3E");
   }
 }
 
@@ -172,8 +174,9 @@
   --shadow-card: 0 1px 4px rgba(0, 0, 0, 0.25);
   --shadow-elevated: 0 8px 24px rgba(0, 0, 0, 0.38);
 
-  --pattern-anyaman: none;
-  --pattern-topo: none;
+  --pattern-desa: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='%237AD1A3' fill-opacity='0.13'%3E%3Ccircle cx='16' cy='16' r='3.6'/%3E%3Ccircle cx='48' cy='48' r='3.6'/%3E%3C/g%3E%3C/svg%3E");
+  --pattern-desa-halus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='%237AD1A3' fill-opacity='0.095'%3E%3Ccircle cx='16' cy='16' r='3.4'/%3E%3Ccircle cx='48' cy='48' r='3.4'/%3E%3C/g%3E%3C/svg%3E");
+  --pattern-desa-terang: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='%237AD1A3' fill-opacity='0.10'%3E%3Ccircle cx='16' cy='16' r='3.4'/%3E%3Ccircle cx='48' cy='48' r='3.4'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 @theme inline {
@@ -263,13 +266,20 @@
   box-shadow: var(--shadow-elevated);
 }
 
-/* Pattern Latar (diisi dari aset pattern pengguna) */
+/* Pattern Latar Titik Selang-Seling */
 .bg-pattern-anyaman {
-  background-image: var(--pattern-anyaman);
+  background-image: var(--pattern-desa);
+  background-size: 64px 64px;
 }
 
 .bg-pattern-topo {
-  background-image: var(--pattern-topo);
+  background-image: var(--pattern-desa-halus);
+  background-size: 64px 64px;
+}
+
+.bg-pattern-gelap {
+  background-image: var(--pattern-desa-terang);
+  background-size: 64px 64px;
 }
 
 /* Kicker Editorial Tegas (tanpa pill-badge dan tanpa garis dash di depan) */

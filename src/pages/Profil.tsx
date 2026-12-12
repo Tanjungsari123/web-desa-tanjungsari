@@ -134,7 +134,7 @@ export default function Profil() {
               </h2>
 
               {/* Kartu Visi */}
-              <div className="bg-pattern-topo flex flex-col justify-between rounded-md border border-border-subtle bg-footer-bg p-7 text-footer-text lg:col-span-5 sm:p-9">
+              <div className="bg-pattern-gelap flex flex-col justify-between rounded-md border border-border-subtle bg-footer-bg p-7 text-footer-text lg:col-span-5 sm:p-9">
                 <div>
                   <p className="text-xs font-bold tracking-[0.14em] text-footer-muted uppercase">
                     Arah Pembangunan
