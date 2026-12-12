@@ -3,7 +3,7 @@ import KerangkaHalamanBaru from '../components/KerangkaHalamanBaru';
 
 export default function Statistik() {
   usePageMeta(
-    'Statistik & Infografis — Desa Tanjungsari',
+    'Statistik & Infografis | Desa Tanjungsari',
     'Data statistik demografi, grafik komposisi penduduk, usia, pendidikan, pekerjaan, dan sebaran wilayah Desa Tanjungsari.',
   );
 

@@ -11,7 +11,7 @@ import { VektorLanskapSawah } from '../components/VektorPedesaan';
 
 export default function Profil() {
   usePageMeta(
-    'Profil Desa — Desa Tanjungsari',
+    'Profil Desa | Desa Tanjungsari',
     'Sejarah singkat, visi dan misi pembangunan, serta susunan perangkat Pemerintah Desa Tanjungsari, Kecamatan Sukaresik, Kabupaten Tasikmalaya.',
   );
 
@@ -241,7 +241,7 @@ export default function Profil() {
                     {orang.foto_url ? (
                       <img
                         src={orang.foto_url}
-                        alt={`Foto ${orang.nama} — ${orang.jabatan}`}
+                        alt={`Foto ${orang.nama}, ${orang.jabatan}`}
                         width={56}
                         height={56}
                         loading="lazy"

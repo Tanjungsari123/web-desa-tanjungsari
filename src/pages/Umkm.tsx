@@ -3,7 +3,7 @@ import KerangkaHalamanBaru from '../components/KerangkaHalamanBaru';
 
 export default function Umkm() {
   usePageMeta(
-    'UMKM Unggulan — Desa Tanjungsari',
+    'UMKM Unggulan | Desa Tanjungsari',
     'Katalog produk UMKM unggulan, olahan pangan, kerajinan anyaman, dan hasil pertanian warga Desa Tanjungsari.',
   );
 

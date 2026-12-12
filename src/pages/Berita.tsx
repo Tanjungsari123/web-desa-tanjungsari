@@ -26,7 +26,7 @@ function buatRingkasan(isi: string, maksKarakter = 175): string {
 
 export default function Berita() {
   usePageMeta(
-    'Berita & Pengumuman — Desa Tanjungsari',
+    'Berita & Pengumuman | Desa Tanjungsari',
     'Daftar pengumuman resmi, agenda kegiatan warga, dan kabar terbaru Pemerintah Desa Tanjungsari, Kecamatan Sukaresik, Kabupaten Tasikmalaya.',
   );
 

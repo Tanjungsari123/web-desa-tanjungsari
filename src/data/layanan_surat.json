@@ -52,7 +52,7 @@
   },
   {
     "id": 5,
-    "nama_surat": "Surat Pengantar Nikah (Model N1–N4)",
+    "nama_surat": "Surat Pengantar Nikah (Model N1-N4)",
     "deskripsi": "Berkas pengantar dari desa untuk pendaftaran pernikahan ke Kantor Urusan Agama (KUA).",
     "persyaratan": [
       "Surat pengantar dari RT dan RW setempat.",

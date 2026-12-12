@@ -12,7 +12,7 @@ interface KerangkaHalamanBaruProps {
 
 /**
  * Kerangka halaman sementara yang rapi untuk rute baru pada menu dropdown
- * sebelum konten interaktifnya diisi pada Tahap 4–7.
+ * sebelum konten interaktifnya diisi pada Tahap 4-7.
  */
 export default function KerangkaHalamanBaru({
   kicker,

@@ -17,7 +17,7 @@ import StatusMuatData from '../components/StatusMuatData';
 
 export default function LayananSurat() {
   usePageMeta(
-    'Layanan Surat — Desa Tanjungsari',
+    'Layanan Surat | Desa Tanjungsari',
     'Daftar syarat pengurusan surat warga (KTP/KK, SKTM, SKU, Domisili, Pengantar Nikah) serta jam pelayanan loket Kantor Desa Tanjungsari.',
   );
 
@@ -60,7 +60,7 @@ export default function LayananSurat() {
 
   const jamPelayanan =
     infoDesa?.jam_pelayanan ??
-    'Senin – Jumat, [08.00 – 15.00 WIB] (Sabtu, Minggu & Hari Libur Nasional tutup)';
+    'Senin - Jumat, [08.00 - 15.00 WIB] (Sabtu, Minggu & Hari Libur Nasional tutup)';
   const alamatKantor =
     infoDesa?.alamat_kantor ?? '[Alamat Lengkap Kantor Desa Tanjungsari]';
 

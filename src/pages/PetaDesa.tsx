@@ -3,7 +3,7 @@ import KerangkaHalamanBaru from '../components/KerangkaHalamanBaru';
 
 export default function PetaDesa() {
   usePageMeta(
-    'Peta Wilayah Desa — Desa Tanjungsari',
+    'Peta Wilayah Desa | Desa Tanjungsari',
     'Peta wilayah administratif, garis batas desa, pembagian dusun, dan lokasi fasilitas umum Desa Tanjungsari.',
   );
 

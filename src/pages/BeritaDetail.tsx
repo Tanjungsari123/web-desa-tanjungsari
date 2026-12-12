@@ -48,10 +48,10 @@ export default function BeritaDetail() {
   }, [muatDetail]);
 
   const judulHalaman = sedangMemuat
-    ? 'Memuat Pengumuman — Desa Tanjungsari'
+    ? 'Memuat Pengumuman | Desa Tanjungsari'
     : berita
-      ? `${berita.judul} — Desa Tanjungsari`
-      : 'Pengumuman Tidak Ditemukan — Desa Tanjungsari';
+      ? `${berita.judul} | Desa Tanjungsari`
+      : 'Pengumuman Tidak Ditemukan | Desa Tanjungsari';
 
   const deskripsiHalaman = berita
     ? berita.isi.replace(/\s+/g, ' ').trim().slice(0, 155)

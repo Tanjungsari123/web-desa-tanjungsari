@@ -3,7 +3,7 @@ import KerangkaHalamanBaru from '../components/KerangkaHalamanBaru';
 
 export default function Lembaga() {
   usePageMeta(
-    'Lembaga Masyarakat — Desa Tanjungsari',
+    'Lembaga Masyarakat | Desa Tanjungsari',
     'Informasi lembaga kemasyarakatan Desa Tanjungsari: BPD, LPM, TP-PKK, Karang Taruna, BUMDes, dan Posyandu.',
   );
 

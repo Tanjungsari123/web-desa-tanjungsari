@@ -10,7 +10,7 @@ import { VektorBalaiDesa } from '../components/VektorPedesaan';
 
 export default function NotFound() {
   usePageMeta(
-    'Halaman Tidak Ditemukan — Desa Tanjungsari',
+    'Halaman Tidak Ditemukan | Desa Tanjungsari',
     'Halaman yang Anda cari tidak tersedia di Website Resmi Desa Tanjungsari.',
   );
 

@@ -18,7 +18,7 @@ import { VektorLanskapSawah } from '../components/VektorPedesaan';
 
 export default function Kontak() {
   usePageMeta(
-    'Kontak & Lokasi — Desa Tanjungsari',
+    'Kontak & Lokasi | Desa Tanjungsari',
     'Alamat Balai Desa Tanjungsari, jam pelayanan warga, kontak WhatsApp resmi, dan peta lokasi kantor desa di Kecamatan Sukaresik, Kabupaten Tasikmalaya.',
   );
 

@@ -4,11 +4,11 @@ Website resmi informasi publik dan panduan layanan warga **Desa Tanjungsari, Kec
 
 ## Teknologi Utama
 
-- **Vite + React + TypeScript** — kerangka aplikasi frontend cepat dan mudah dipelajari
-- **Tailwind CSS** — pengaturan tampilan responsif dengan variabel tema terpusat di `src/styles/index.css`
-- **React Router** — navigasi antarmenu tanpa muat ulang halaman penuh (SPA)
-- **Font Awesome Free (Solid)** — ikon satu warna berdampingan dengan teks
-- **Cloudflare Pages** — layanan hosting gratis tanpa batas bandwidth
+- **Vite + React + TypeScript**: kerangka aplikasi frontend cepat dan mudah dipelajari
+- **Tailwind CSS**: pengaturan tampilan responsif dengan variabel tema terpusat di `src/styles/index.css`
+- **React Router**: navigasi antarmenu tanpa muat ulang halaman penuh (SPA)
+- **Font Awesome Free (Solid)**: ikon satu warna berdampingan dengan teks
+- **Cloudflare Pages**: layanan hosting gratis tanpa batas bandwidth
 
 ## Struktur Folder
 

@@ -3,7 +3,7 @@ import KerangkaHalamanBaru from '../components/KerangkaHalamanBaru';
 
 export default function Wisata() {
   usePageMeta(
-    'Wisata Desa — Desa Tanjungsari',
+    'Wisata Desa | Desa Tanjungsari',
     'Potensi wisata alam, agrowisata perdesaan, dan daya tarik budaya lokal Desa Tanjungsari, Kecamatan Sukaresik.',
   );
 

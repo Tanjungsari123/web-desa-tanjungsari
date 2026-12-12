@@ -16,7 +16,7 @@ const FOTO_HERO_DEFAULT = '/images/contoh/sawah-tasikmalaya.webp';
 
 export default function Beranda() {
   usePageMeta(
-    'Beranda — Desa Tanjungsari',
+    'Beranda | Desa Tanjungsari',
     'Website resmi Desa Tanjungsari, Kecamatan Sukaresik, Kabupaten Tasikmalaya. Informasi layanan surat, pengumuman terbaru, potensi lokal, dan kontak kantor desa.',
   );
 
