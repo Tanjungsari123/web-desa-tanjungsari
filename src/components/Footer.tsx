@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { InfoDesa } from '../lib/types';
 import { getInfoDesa } from '../lib/infoDesa';
+import LogoDesa from './LogoDesa';
 
 const TAUTAN_CEPAT = [
   { label: 'Beranda', path: '/' },
@@ -30,41 +31,39 @@ export default function Footer() {
     infoDesa?.terakhir_diperbarui ?? '[TANGGAL]';
 
   return (
-    <footer className="mt-auto border-t border-primary/20 bg-primary-dark text-white">
-      <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
+    <footer className="mt-auto border-t border-border-subtle bg-footer-bg text-footer-text">
+      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-14 lg:px-8">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
           {/* Kolom 1: Identitas Desa */}
-          <div>
-            <div className="flex items-center gap-3">
-              <div className="flex h-10 min-w-[52px] items-center justify-center rounded-lg border border-white/25 bg-white/10 px-2 text-xs font-bold tracking-wider text-surface-cream">
-                [LOGO]
-              </div>
+          <div className="md:col-span-5">
+            <div className="flex items-center gap-3.5">
+              <LogoDesa variant="footer" />
               <div>
-                <p className="text-lg font-bold leading-snug text-white">
+                <p className="font-editorial text-xl font-bold leading-snug text-white">
                   Desa Tanjungsari
                 </p>
-                <p className="text-sm text-surface-cream/80">
+                <p className="text-sm text-footer-muted">
                   Kec. Sukaresik, Kab. Tasikmalaya
                 </p>
               </div>
             </div>
-            <p className="mt-4 text-base text-surface-cream/85">
-              Website resmi informasi publik dan panduan layanan warga Pemerintah
-              Desa Tanjungsari.
+            <p className="mt-4 max-w-sm text-base leading-relaxed text-footer-muted">
+              Portal resmi informasi publik, pengumuman kegiatan warga, dan
+              panduan layanan administrasi Pemerintah Desa Tanjungsari.
             </p>
           </div>
 
           {/* Kolom 2: Navigasi */}
-          <div>
-            <h2 className="text-base font-bold tracking-wide text-surface-cream">
-              Menu Utama
+          <div className="md:col-span-3">
+            <h2 className="font-sans text-sm font-bold tracking-wider text-white uppercase">
+              Navigasi
             </h2>
-            <ul className="mt-3 flex flex-col gap-1">
+            <ul className="mt-3 flex flex-col gap-0.5">
               {TAUTAN_CEPAT.map((item) => (
                 <li key={item.path}>
                   <Link
                     to={item.path}
-                    className="inline-flex min-h-[44px] items-center text-base text-surface-cream/85 underline-offset-4 transition-colors hover:text-white hover:underline"
+                    className="inline-flex min-h-[44px] items-center text-base text-footer-muted underline-offset-4 transition-colors hover:text-white hover:underline"
                   >
                     {item.label}
                   </Link>
@@ -74,23 +73,23 @@ export default function Footer() {
           </div>
 
           {/* Kolom 3: Informasi Kantor */}
-          <div>
-            <h2 className="text-base font-bold tracking-wide text-surface-cream">
+          <div className="md:col-span-4">
+            <h2 className="font-sans text-sm font-bold tracking-wider text-white uppercase">
               Kantor Desa
             </h2>
-            <div className="mt-3 space-y-2 break-words text-base text-surface-cream/85">
+            <div className="mt-3 space-y-2.5 break-words text-base leading-relaxed text-footer-muted">
               <p>{alamat}</p>
               <p>Jam pelayanan: {jamPelayanan}</p>
             </div>
           </div>
         </div>
 
-        <div className="mt-8 flex flex-col gap-2 border-t border-white/15 pt-6 text-sm text-surface-cream/80 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-10 flex flex-col gap-2 border-t border-white/15 pt-6 text-sm text-footer-muted sm:flex-row sm:items-center sm:justify-between">
           <p>
             &copy; Pemerintah Desa Tanjungsari, Kecamatan Sukaresik, Kabupaten
             Tasikmalaya.
           </p>
-          <p className="font-medium text-surface-cream">
+          <p className="font-medium text-white">
             Terakhir diperbarui: {terakhirDiperbarui}
           </p>
         </div>

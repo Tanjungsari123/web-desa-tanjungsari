@@ -62,9 +62,9 @@ export default function DesaDalamAngkaSection({
   return (
     <section
       aria-labelledby="judul-desa-dalam-angka"
-      className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8"
+      className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24"
     >
-      <div className="mb-6">
+      <div className="mb-8 max-w-[65ch]">
         <div className="flex flex-wrap items-center gap-2.5">
           <h2
             id="judul-desa-dalam-angka"
@@ -74,13 +74,13 @@ export default function DesaDalamAngkaSection({
           </h2>
           <DummyBadge />
         </div>
-        <p className="mt-1 text-base text-content-muted">
+        <p className="mt-2 text-base leading-relaxed text-content-muted">
           Gambaran umum kependudukan dan pembagian wilayah Desa Tanjungsari.
         </p>
       </div>
 
       {sedangMemuat ? (
-        <div className="rounded-2xl border border-border-subtle bg-white p-8 text-center text-base text-content-muted">
+        <div className="card-surface rounded-2xl p-8 text-center text-base text-content-muted">
           Memuat data statistik desa...
         </div>
       ) : pesanGalat ? (
@@ -101,25 +101,23 @@ export default function DesaDalamAngkaSection({
             {daftarKartu.map((item) => (
               <div
                 key={item.label}
-                className="flex flex-col justify-between rounded-2xl border border-border-subtle bg-white p-5 shadow-xs"
+                className="card-surface flex flex-col justify-between rounded-2xl p-6"
               >
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2.5">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-light text-primary">
-                      <FontAwesomeIcon
-                        icon={item.ikon}
-                        className="h-4 w-4"
-                        aria-hidden="true"
-                      />
-                    </div>
-                    <span className="text-base font-semibold text-content">
-                      {item.label}
-                    </span>
+                <div className="flex items-center gap-3">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary-text">
+                    <FontAwesomeIcon
+                      icon={item.ikon}
+                      className="h-4 w-4"
+                      aria-hidden="true"
+                    />
                   </div>
+                  <span className="text-base font-semibold text-content">
+                    {item.label}
+                  </span>
                 </div>
 
-                <div className="mt-5 flex items-baseline gap-2">
-                  <span className="text-3xl font-extrabold tracking-tight text-primary sm:text-4xl">
+                <div className="mt-6 flex items-baseline gap-2">
+                  <span className="font-editorial text-3xl font-bold tracking-tight text-primary-text sm:text-4xl">
                     {item.nilai.toLocaleString('id-ID')}
                   </span>
                   <span className="text-base font-medium text-content-muted">
@@ -127,7 +125,7 @@ export default function DesaDalamAngkaSection({
                   </span>
                 </div>
 
-                <div className="mt-3">
+                <div className="mt-4">
                   <DummyBadge />
                 </div>
               </div>

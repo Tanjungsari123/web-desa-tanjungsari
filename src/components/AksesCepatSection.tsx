@@ -49,26 +49,26 @@ export default function AksesCepatSection() {
   return (
     <section
       aria-labelledby="judul-akses-cepat"
-      className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8"
+      className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24"
     >
-      <div className="mb-6">
+      <div className="mb-8 max-w-[65ch]">
         <h2
           id="judul-akses-cepat"
           className="text-2xl font-bold tracking-tight text-content sm:text-3xl"
         >
           Akses cepat layanan warga
         </h2>
-        <p className="mt-1 text-base text-content-muted">
-          Pilih kebutuhan utama yang paling sering dicari warga Desa Tanjungsari.
+        <p className="mt-2 text-base leading-relaxed text-content-muted">
+          Pilih layanan utama yang paling sering dibutuhkan warga Desa Tanjungsari.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 gap-3.5 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         {DAFTAR_AKSES_CEPAT.map((item) => {
           const isiBaris = (
             <>
-              <div className="flex min-w-0 items-center gap-4">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary-light text-primary transition-colors group-hover:bg-primary group-hover:text-white">
+              <div className="flex min-w-0 items-start gap-4 sm:items-center">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary-text transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
                   <FontAwesomeIcon
                     icon={item.ikon}
                     className="h-5 w-5"
@@ -76,16 +76,16 @@ export default function AksesCepatSection() {
                   />
                 </div>
                 <div className="min-w-0">
-                  <h3 className="text-lg font-bold text-content group-hover:text-primary">
+                  <h3 className="font-sans text-lg font-bold text-content transition-colors group-hover:text-primary-text">
                     {item.judul}
                   </h3>
-                  <p className="mt-0.5 text-base text-content-muted">
+                  <p className="mt-1 text-base leading-relaxed text-content-muted">
                     {item.deskripsi}
                   </p>
                 </div>
               </div>
 
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-primary transition-transform group-hover:translate-x-1">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-primary-text transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1">
                 <FontAwesomeIcon
                   icon={faArrowRight}
                   className="h-4 w-4"
@@ -96,7 +96,7 @@ export default function AksesCepatSection() {
           );
 
           const kelasBaris =
-            'group flex min-h-[80px] w-full items-center justify-between gap-4 rounded-2xl border border-border-subtle bg-white p-4 shadow-xs transition-all hover:border-primary/50 hover:shadow-md sm:p-5';
+            'card-surface group flex min-h-[88px] w-full items-center justify-between gap-4 rounded-2xl p-5 transition-all duration-300 hover:border-border-strong sm:p-6';
 
           if (item.apakahAnchorLokal) {
             return (

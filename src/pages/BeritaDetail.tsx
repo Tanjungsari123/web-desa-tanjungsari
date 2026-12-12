@@ -10,7 +10,9 @@ import {
 } from '@fortawesome/free-solid-svg-icons';
 import type { BeritaItem } from '../lib/types';
 import { formatTanggalIndonesia, getBeritaById } from '../lib/berita';
+import { usePageMeta } from '../lib/seo';
 import DummyBadge from '../components/DummyBadge';
+import FotoDesa from '../components/FotoDesa';
 import StatusMuatData from '../components/StatusMuatData';
 
 export default function BeritaDetail() {
@@ -46,15 +48,17 @@ export default function BeritaDetail() {
     void muatDetail();
   }, [muatDetail]);
 
-  useEffect(() => {
-    if (sedangMemuat) {
-      document.title = 'Memuat Pengumuman — Desa Tanjungsari';
-    } else if (berita) {
-      document.title = `${berita.judul} — Desa Tanjungsari`;
-    } else {
-      document.title = 'Pengumuman Tidak Ditemukan — Desa Tanjungsari';
-    }
-  }, [berita, sedangMemuat]);
+  const judulHalaman = sedangMemuat
+    ? 'Memuat Pengumuman — Desa Tanjungsari'
+    : berita
+      ? `${berita.judul} — Desa Tanjungsari`
+      : 'Pengumuman Tidak Ditemukan — Desa Tanjungsari';
+
+  const deskripsiHalaman = berita
+    ? berita.isi.replace(/\s+/g, ' ').trim().slice(0, 155)
+    : 'Detail pengumuman dan kabar warga Pemerintah Desa Tanjungsari, Kecamatan Sukaresik, Kabupaten Tasikmalaya.';
+
+  usePageMeta(judulHalaman, deskripsiHalaman);
 
   const daftarParagraf = berita
     ? berita.isi
@@ -64,12 +68,12 @@ export default function BeritaDetail() {
     : [];
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
+    <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
       {/* Navigasi Kembali */}
       <div className="mb-6">
         <Link
           to="/berita"
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-border-subtle bg-white px-4 py-2 text-base font-semibold text-primary shadow-2xs transition-colors hover:bg-primary-light"
+          className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-border-strong bg-surface px-4 py-2 text-base font-semibold text-primary-text transition-colors hover:bg-surface-subtle active:bg-surface-muted"
         >
           <FontAwesomeIcon
             icon={faArrowLeft}
@@ -85,9 +89,9 @@ export default function BeritaDetail() {
         <div
           role="status"
           aria-live="polite"
-          className="rounded-2xl border border-border-subtle bg-white p-10 text-center shadow-xs"
+          className="card-surface rounded-2xl p-10 text-center"
         >
-          <div className="inline-flex items-center gap-3 text-base font-semibold text-primary">
+          <div className="inline-flex items-center gap-3 text-base font-semibold text-primary-text">
             <FontAwesomeIcon
               icon={faSpinner}
               className="h-5 w-5 animate-spin"
@@ -111,7 +115,7 @@ export default function BeritaDetail() {
           <div className="text-center">
             <Link
               to="/berita"
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-base font-semibold text-white transition-colors hover:bg-primary-dark"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary-hover active:bg-primary-active"
             >
               <FontAwesomeIcon
                 icon={faArrowLeft}
@@ -123,10 +127,10 @@ export default function BeritaDetail() {
           </div>
         </div>
       ) : (
-        <article className="overflow-hidden rounded-2xl border border-border-subtle bg-white p-6 shadow-xs sm:p-10">
+        <article className="card-surface overflow-hidden rounded-2xl p-6 sm:p-10">
           <header className="border-b border-border-subtle pb-6">
             <div className="flex flex-wrap items-center gap-3">
-              <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
+              <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary-text">
                 <FontAwesomeIcon
                   icon={faCalendarDays}
                   className="h-4 w-4"
@@ -139,23 +143,25 @@ export default function BeritaDetail() {
               <DummyBadge />
             </div>
 
-            <h1 className="mt-3 text-2xl font-bold leading-tight tracking-tight text-content sm:text-3xl lg:text-4xl">
+            <h1 className="mt-4 text-2xl font-bold leading-tight tracking-tight text-content sm:text-3xl lg:text-4xl">
               {berita.judul}
             </h1>
           </header>
 
           {berita.gambar_url && (
-            <div className="mt-6 overflow-hidden rounded-xl border border-border-subtle">
-              <img
+            <div className="mt-7">
+              <FotoDesa
                 src={berita.gambar_url}
-                alt={berita.judul}
-                loading="lazy"
-                className="max-h-[420px] w-full object-cover"
+                alt={`Ilustrasi untuk ${berita.judul}`}
+                width={960}
+                height={540}
+                aspectClass="aspect-[16/9]"
+                labelPlaceholder="Foto pengumuman belum tersedia"
               />
             </div>
           )}
 
-          <div className="mt-6 space-y-4 text-base leading-relaxed text-content sm:text-lg">
+          <div className="mt-7 max-w-[68ch] space-y-5 text-base leading-[1.75] text-content sm:text-[17px]">
             {daftarParagraf.map((paragraf, indeks) => (
               <p key={indeks}>{paragraf}</p>
             ))}
@@ -165,11 +171,11 @@ export default function BeritaDetail() {
           <footer className="mt-10 flex flex-col gap-3 border-t border-border-subtle pt-6 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
             <Link
               to="/layanan-surat"
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-border-subtle bg-surface-card px-4 py-2 text-base font-semibold text-content transition-colors hover:bg-primary-light hover:text-primary"
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-border-strong bg-surface px-4 py-2 text-base font-semibold text-content transition-colors hover:bg-surface-subtle active:bg-surface-muted"
             >
               <FontAwesomeIcon
                 icon={faFileLines}
-                className="h-4 w-4 text-primary"
+                className="h-4 w-4 text-primary-text"
                 aria-hidden="true"
               />
               <span>Cek syarat layanan surat</span>
@@ -177,7 +183,7 @@ export default function BeritaDetail() {
 
             <Link
               to="/kontak"
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-primary px-4 py-2 text-base font-semibold text-white transition-colors hover:bg-primary-dark"
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-primary px-5 py-2 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary-hover active:bg-primary-active"
             >
               <FontAwesomeIcon
                 icon={faComments}

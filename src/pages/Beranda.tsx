@@ -3,6 +3,7 @@ import type { BeritaItem, InfoDesa, StatistikDesa } from '../lib/types';
 import { getBeritaTerbit } from '../lib/berita';
 import { getStatistikDesa } from '../lib/statistik';
 import { getInfoDesa } from '../lib/infoDesa';
+import { usePageMeta } from '../lib/seo';
 import HeroBeranda from '../components/HeroBeranda';
 import AksesCepatSection from '../components/AksesCepatSection';
 import PengumumanTerbaruSection from '../components/PengumumanTerbaruSection';
@@ -11,8 +12,15 @@ import KontakLokasiSection from '../components/KontakLokasiSection';
 
 const DESKRIPSI_HERO_DEFAULT =
   'Pusat informasi resmi, pengumuman kegiatan warga, dan panduan persyaratan layanan surat Pemerintah Desa Tanjungsari, Kecamatan Sukaresik, Kabupaten Tasikmalaya.';
+const FOTO_HERO_DEFAULT =
+  'https://picsum.photos/id/11/640/480.webp';
 
 export default function Beranda() {
+  usePageMeta(
+    'Beranda — Desa Tanjungsari',
+    'Website resmi Desa Tanjungsari, Kecamatan Sukaresik, Kabupaten Tasikmalaya. Informasi layanan surat, pengumuman terbaru, dan kontak kantor desa.',
+  );
+
   const [daftarBerita, setDaftarBerita] = useState<BeritaItem[]>([]);
   const [memuatBerita, setMemuatBerita] = useState(true);
   const [galatBerita, setGalatBerita] = useState<string | null>(null);
@@ -24,10 +32,6 @@ export default function Beranda() {
   const [infoDesa, setInfoDesa] = useState<InfoDesa | null>(null);
   const [memuatInfo, setMemuatInfo] = useState(true);
   const [galatInfo, setGalatInfo] = useState<string | null>(null);
-
-  useEffect(() => {
-    document.title = 'Beranda — Desa Tanjungsari';
-  }, []);
 
   const muatBerita = useCallback(async () => {
     setMemuatBerita(true);
@@ -84,6 +88,9 @@ export default function Beranda() {
     <div>
       <HeroBeranda
         deskripsi={infoDesa?.deskripsi_hero ?? DESKRIPSI_HERO_DEFAULT}
+        fotoUrl={
+          infoDesa ? infoDesa.foto_hero_url : FOTO_HERO_DEFAULT
+        }
       />
 
       <AksesCepatSection />
