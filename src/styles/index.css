@@ -2,11 +2,12 @@
 
 /*
  * Design Tokens Website Resmi Desa Tanjungsari
- * Struktur 60-30-10 + Skala Brand Sage (50–950) + Netral Bertint + Adaptive Dark Mode
- * Memenuhi rasio kontras WCAG 2.2 AA (>= 4.5:1 teks normal, >= 3:1 teks besar & batas UI).
+ * Gaya: Editorial Tegas & Bersih (Anti-AI-Slop, Micro-Radius 4px–6px)
+ * Struktur 60-30-10 + Skala Brand Sage (50–950) + Toggle Manual Light/Dark Mode
  */
-:root {
-  color-scheme: light dark;
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
 
   /* Skala Warna Brand (Sage / Hijau Hutan Desa) */
   --brand-50: oklch(0.968 0.012 152);
@@ -21,17 +22,16 @@
   --brand-900: oklch(0.25 0.048 152);
   --brand-950: oklch(0.18 0.036 152);
 
-  /* Mode Terang (Default 60-30-10) */
-  --bg: #FAFBF9;                  /* 60% Latar utama off-white bertint sage */
-  --surface: #FFFFFF;             /* 30% Permukaan kartu & header */
-  --surface-subtle: #F1F5F2;      /* 30% Seksi bergantian & area sekunder */
-  --surface-muted: #E6EDE8;       /* Permukaan interaktif lembut */
-  --text: #131B16;                /* Teks utama kontras tinggi */
-  --muted: #4B5B51;               /* Teks sekunder (>= 4.5:1 di atas putih & subtle) */
-  --border: #DCE4DE;              /* Garis batas kartu tipis */
-  --border-strong: #6E8275;       /* Batas kontrol UI (>= 3:1) */
+  /* Mode Terang (60-30-10) */
+  --bg: #FAFBF9;
+  --surface: #FFFFFF;
+  --surface-subtle: #F1F5F2;
+  --surface-muted: #E5ECE7;
+  --text: #131B16;
+  --muted: #4A5A50;
+  --border: #D7E0DA;
+  --border-strong: #6A7E71;
 
-  /* 10% Warna Aksi Utama & Aksen Terkendali */
   --primary: #1F5137;
   --primary-hover: #173D29;
   --primary-active: #102B1D;
@@ -43,20 +43,18 @@
   --accent-soft: #FDF1E8;
   --accent-text: #8C3D12;
 
-  /* Footer Institusional */
-  --footer-bg: #12241A;
+  --footer-bg: #112319;
   --footer-text: #F1F5F2;
   --footer-muted: #C2D0C7;
-  --footer-border: rgba(241, 245, 242, 0.16);
 
-  /* Warna Semantik Khusus Status (bukan dekorasi) */
+  /* Warna Semantik Khusus Status */
   --status-success-bg: #ECFDF3;
   --status-success-border: #86EFAC;
   --status-success-text: #166534;
 
   --status-warning-bg: #FFFBEB;
-  --status-warning-border: #FCD34D;
-  --status-warning-text: #92400E;
+  --status-warning-border: #F59E0B;
+  --status-warning-text: #854D0E;
 
   --status-error-bg: #FEF2F2;
   --status-error-border: #FCA5A5;
@@ -66,28 +64,30 @@
   --status-info-border: #93C5FD;
   --status-info-text: #1E40AF;
 
-  /* Bayangan Difus Ringan */
-  --shadow-card: 0 1px 2px rgba(19, 27, 22, 0.04), 0 4px 16px rgba(19, 27, 22, 0.03);
-  --shadow-elevated: 0 4px 20px rgba(19, 27, 22, 0.06), 0 1px 3px rgba(19, 27, 22, 0.04);
+  --shadow-card: 0 1px 2px rgba(19, 27, 22, 0.035);
+  --shadow-elevated: 0 6px 20px rgba(19, 27, 22, 0.06), 0 1px 3px rgba(19, 27, 22, 0.04);
 
-  /* Tipografi */
+  /* Pattern SVG Halus (opasitas ~4.5%–5.5%) */
+  --pattern-anyaman: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg fill='none' stroke='%231F5137' stroke-opacity='0.055' stroke-width='1'%3E%3Cpath d='M0 8h16M16 24h16M8 16v16M24 0v16'/%3E%3Cpath d='M0 0l8 8M16 16l8 8M16 0l-8 8M32 16l-8 8'/%3E%3C/g%3E%3C/svg%3E");
+  --pattern-topo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='none' stroke='%231F5137' stroke-opacity='0.055' stroke-width='1.1'%3E%3Cpath d='M-10 30C25 10 55 45 90 25s45-5 65 10'/%3E%3Cpath d='M-10 70C30 50 65 88 105 65s35-10 50 5'/%3E%3Cpath d='M-10 112C28 92 70 128 110 105s30-8 45 7'/%3E%3C/g%3E%3C/svg%3E");
+
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont,
     "Segoe UI", Roboto, sans-serif;
   --font-display: "Fraunces", Georgia, "Times New Roman", serif;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
     --bg: #0F1411;
-    --surface: #171E1A;
-    --surface-subtle: #1D2621;
-    --surface-muted: #26312B;
+    --surface: #161D19;
+    --surface-subtle: #1C2520;
+    --surface-muted: #25302A;
     --text: #F1F5F2;
     --muted: #A4B5AA;
-    --border: #2B362F;
-    --border-strong: #647A6C;
+    --border: #2A352E;
+    --border-strong: #617769;
 
-    /* Saturasi aksen diturunkan agar nyaman dibaca pada latar gelap */
     --primary: #4EA879;
     --primary-hover: #63BA8D;
     --primary-active: #3D9467;
@@ -99,16 +99,15 @@
     --accent-soft: #2B1E17;
     --accent-text: #F0AC7E;
 
-    --footer-bg: #0A0F0C;
+    --footer-bg: #0A0E0C;
     --footer-text: #F1F5F2;
     --footer-muted: #A9BAB0;
-    --footer-border: rgba(241, 245, 242, 0.12);
 
     --status-success-bg: #11261A;
     --status-success-border: #2A6F45;
     --status-success-text: #86EFAC;
 
-    --status-warning-bg: #292011;
+    --status-warning-bg: #241D11;
     --status-warning-border: #855A16;
     --status-warning-text: #FCD34D;
 
@@ -120,9 +119,61 @@
     --status-info-border: #2E5A9E;
     --status-info-text: #93C5FD;
 
-    --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.28);
-    --shadow-elevated: 0 8px 28px rgba(0, 0, 0, 0.36);
+    --shadow-card: 0 1px 4px rgba(0, 0, 0, 0.25);
+    --shadow-elevated: 0 8px 24px rgba(0, 0, 0, 0.38);
+
+    --pattern-anyaman: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg fill='none' stroke='%237AD1A3' stroke-opacity='0.05' stroke-width='1'%3E%3Cpath d='M0 8h16M16 24h16M8 16v16M24 0v16'/%3E%3Cpath d='M0 0l8 8M16 16l8 8M16 0l-8 8M32 16l-8 8'/%3E%3C/g%3E%3C/svg%3E");
+    --pattern-topo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='none' stroke='%237AD1A3' stroke-opacity='0.05' stroke-width='1.1'%3E%3Cpath d='M-10 30C25 10 55 45 90 25s45-5 65 10'/%3E%3Cpath d='M-10 70C30 50 65 88 105 65s35-10 50 5'/%3E%3Cpath d='M-10 112C28 92 70 128 110 105s30-8 45 7'/%3E%3C/g%3E%3C/svg%3E");
   }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0F1411;
+  --surface: #161D19;
+  --surface-subtle: #1C2520;
+  --surface-muted: #25302A;
+  --text: #F1F5F2;
+  --muted: #A4B5AA;
+  --border: #2A352E;
+  --border-strong: #617769;
+
+  --primary: #4EA879;
+  --primary-hover: #63BA8D;
+  --primary-active: #3D9467;
+  --primary-foreground: #08120C;
+  --primary-soft: #1B2D23;
+  --primary-text: #7AD1A3;
+
+  --accent: #DF8A52;
+  --accent-soft: #2B1E17;
+  --accent-text: #F0AC7E;
+
+  --footer-bg: #0A0E0C;
+  --footer-text: #F1F5F2;
+  --footer-muted: #A9BAB0;
+
+  --status-success-bg: #11261A;
+  --status-success-border: #2A6F45;
+  --status-success-text: #86EFAC;
+
+  --status-warning-bg: #241D11;
+  --status-warning-border: #855A16;
+  --status-warning-text: #FCD34D;
+
+  --status-error-bg: #2B1517;
+  --status-error-border: #993232;
+  --status-error-text: #FCA5A5;
+
+  --status-info-bg: #142033;
+  --status-info-border: #2E5A9E;
+  --status-info-text: #93C5FD;
+
+  --shadow-card: 0 1px 4px rgba(0, 0, 0, 0.25);
+  --shadow-elevated: 0 8px 24px rgba(0, 0, 0, 0.38);
+
+  --pattern-anyaman: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg fill='none' stroke='%237AD1A3' stroke-opacity='0.05' stroke-width='1'%3E%3Cpath d='M0 8h16M16 24h16M8 16v16M24 0v16'/%3E%3Cpath d='M0 0l8 8M16 16l8 8M16 0l-8 8M32 16l-8 8'/%3E%3C/g%3E%3C/svg%3E");
+  --pattern-topo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='none' stroke='%237AD1A3' stroke-opacity='0.05' stroke-width='1.1'%3E%3Cpath d='M-10 30C25 10 55 45 90 25s45-5 65 10'/%3E%3Cpath d='M-10 70C30 50 65 88 105 65s35-10 50 5'/%3E%3Cpath d='M-10 112C28 92 70 128 110 105s30-8 45 7'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 @theme inline {
@@ -195,8 +246,8 @@
   }
 
   :focus-visible {
-    outline: 3px solid var(--accent);
-    outline-offset: 3px;
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
   }
 }
 
@@ -212,11 +263,39 @@
   box-shadow: var(--shadow-elevated);
 }
 
-/* Gerak masuk halus untuk elemen utama */
+/* Pattern Latar SVG Tipis (4–6% opasitas) */
+.bg-pattern-anyaman {
+  background-image: var(--pattern-anyaman);
+}
+
+.bg-pattern-topo {
+  background-image: var(--pattern-topo);
+}
+
+/* Kicker Editorial Tegas (pengganti pill-badge AI slop) */
+.kicker-editorial {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--primary-text);
+}
+
+.kicker-editorial::before {
+  content: "";
+  display: inline-block;
+  width: 1.5rem;
+  height: 2px;
+  background-color: var(--primary);
+}
+
 @keyframes revealUp {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
@@ -225,7 +304,7 @@
 }
 
 .reveal-up {
-  animation: revealUp 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: revealUp 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {

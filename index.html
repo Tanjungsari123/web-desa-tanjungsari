@@ -7,16 +7,14 @@
     <title>Desa Tanjungsari — Kec. Sukaresik, Kab. Tasikmalaya</title>
     <meta
       name="description"
-      content="Portal resmi informasi publik, pengumuman kegiatan warga, profil desa, dan panduan persyaratan layanan surat Pemerintah Desa Tanjungsari, Kecamatan Sukaresik, Kabupaten Tasikmalaya."
+      content="Portal resmi informasi publik, pengumuman kegiatan warga, profil desa, potensi UMKM & wisata, serta panduan persyaratan layanan surat Pemerintah Desa Tanjungsari, Kecamatan Sukaresik, Kabupaten Tasikmalaya."
     />
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FAFBF9" />
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0F1411" />
-    <link rel="preconnect" href="https://picsum.photos" crossorigin />
-    <link rel="preconnect" href="https://fastly.picsum.photos" crossorigin />
     <link
       rel="preload"
       as="image"
-      href="https://picsum.photos/id/11/640/480.webp"
+      href="/images/contoh/sawah-tasikmalaya.webp"
       fetchpriority="high"
     />
     <meta property="og:type" content="website" />
@@ -25,8 +23,22 @@
     <meta property="og:title" content="Desa Tanjungsari — Kec. Sukaresik, Kab. Tasikmalaya" />
     <meta
       property="og:description"
-      content="Informasi resmi, pengumuman warga, dan panduan persyaratan layanan surat Desa Tanjungsari, Kecamatan Sukaresik, Kabupaten Tasikmalaya."
+      content="Informasi resmi, pengumuman warga, potensi lokal, dan panduan persyaratan layanan surat Desa Tanjungsari, Kecamatan Sukaresik, Kabupaten Tasikmalaya."
     />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('desa-tanjungsari-theme');
+          var theme =
+            saved === 'light' || saved === 'dark'
+              ? saved
+              : window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body class="antialiased">
     <div id="root"></div>
