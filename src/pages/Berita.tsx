@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
   faArrowRight,
-  faBullhorn,
   faCalendarDays,
   faSliders,
   faSpinner,
@@ -12,13 +11,12 @@ import type { BeritaItem } from '../lib/types';
 import { SHOW_DUMMY_LABEL } from '../lib/config';
 import { formatTanggalIndonesia, getBeritaTerbit } from '../lib/berita';
 import { usePageMeta } from '../lib/seo';
-import DummyBadge from '../components/DummyBadge';
 import FotoDesa from '../components/FotoDesa';
 import StatusMuatData from '../components/StatusMuatData';
 
 type ModeTampilan = 'normal' | 'memuat' | 'kosong' | 'gagal';
 
-function buatRingkasan(isi: string, maksKarakter = 180): string {
+function buatRingkasan(isi: string, maksKarakter = 175): string {
   const satuBaris = isi.replace(/\s+/g, ' ').trim();
   if (satuBaris.length <= maksKarakter) {
     return satuBaris;
@@ -70,18 +68,13 @@ export default function Berita() {
   return (
     <div>
       {/* Kepala Halaman */}
-      <section className="border-b border-border-subtle bg-surface">
+      <section className="bg-pattern-anyaman border-b border-border-subtle bg-surface">
         <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-          <div className="flex flex-wrap items-center gap-2.5">
-            <span className="inline-block rounded-full border border-border-subtle bg-primary-soft px-3.5 py-1 text-sm font-semibold text-primary-text">
-              Kabar &amp; Pengumuman
-            </span>
-            <DummyBadge />
-          </div>
-          <h1 className="mt-4 text-3xl font-bold tracking-tight text-content sm:text-4xl lg:text-[2.75rem]">
+          <p className="kicker-editorial">Informasi Publik</p>
+          <h1 className="mt-3 text-3xl font-bold tracking-tight text-content sm:text-4xl lg:text-[2.65rem]">
             Berita &amp; Pengumuman Desa
           </h1>
-          <p className="mt-4 max-w-[65ch] text-base leading-[1.7] text-content-muted sm:text-lg">
+          <p className="mt-3 max-w-[65ch] text-base leading-[1.7] text-content-muted sm:text-lg">
             Informasi kegiatan warga, jadwal pelayanan, serta pengumuman resmi
             Pemerintah Desa Tanjungsari.
           </p>
@@ -93,17 +86,17 @@ export default function Berita() {
         {SHOW_DUMMY_LABEL && (
           <div
             aria-label="Pratinjau variasi tampilan status data"
-            className="card-surface flex flex-col gap-3 rounded-2xl p-4 sm:flex-row sm:items-center sm:justify-between"
+            className="card-surface flex flex-col gap-3 rounded-md p-4 sm:flex-row sm:items-center sm:justify-between"
           >
-            <div className="flex items-center gap-2 text-sm font-medium text-content-muted">
+            <div className="flex items-center gap-2 text-xs font-semibold tracking-wide text-content-muted uppercase">
               <FontAwesomeIcon
                 icon={faSliders}
-                className="h-4 w-4 text-accent-text"
+                className="h-3.5 w-3.5 text-primary-text"
                 aria-hidden="true"
               />
-              <span>Pratinjau variasi tampilan (mode contoh):</span>
+              <span>Uji status tampilan:</span>
             </div>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-1.5">
               {(
                 [
                   { kode: 'normal', label: 'Berisi' },
@@ -119,10 +112,10 @@ export default function Berita() {
                     type="button"
                     onClick={() => setModeSimulasi(opsi.kode)}
                     aria-pressed={aktif}
-                    className={`min-h-[44px] rounded-xl px-3.5 py-1.5 text-sm font-semibold transition-colors ${
+                    className={`min-h-[38px] rounded px-3 py-1 text-xs font-semibold transition-colors ${
                       aktif
                         ? 'bg-primary text-primary-foreground'
-                        : 'border border-border-strong bg-surface-subtle text-content hover:bg-surface-muted'
+                        : 'border border-border-strong bg-surface text-content hover:bg-surface-subtle'
                     }`}
                   >
                     {opsi.label}
@@ -138,7 +131,7 @@ export default function Berita() {
           <div
             role="status"
             aria-live="polite"
-            className="card-surface space-y-5 rounded-2xl p-8"
+            className="card-surface space-y-5 rounded-md p-8"
           >
             <div className="flex items-center justify-center gap-3 text-base font-semibold text-primary-text">
               <FontAwesomeIcon
@@ -149,56 +142,48 @@ export default function Berita() {
               <span>Sedang memuat daftar berita dan pengumuman...</span>
             </div>
             <div className="mx-auto max-w-2xl space-y-3 pt-2">
-              <div className="h-5 w-3/4 animate-pulse rounded-lg bg-primary-soft" />
-              <div className="h-4 w-full animate-pulse rounded-lg bg-surface-subtle" />
-              <div className="h-4 w-5/6 animate-pulse rounded-lg bg-surface-subtle" />
+              <div className="h-5 w-3/4 animate-pulse rounded bg-surface-muted" />
+              <div className="h-4 w-full animate-pulse rounded bg-surface-subtle" />
+              <div className="h-4 w-5/6 animate-pulse rounded bg-surface-subtle" />
             </div>
           </div>
         ) : tampilGagal ? (
-          /* Variasi 2: Gagal Memuat */
           <StatusMuatData
             jenis="gagal"
             pesan={tampilGagal}
             onMuatUlang={muatBerita}
           />
         ) : !beritaUtama ? (
-          /* Variasi 3: Kosong */
           <StatusMuatData
             jenis="kosong"
             pesan="Belum ada berita atau pengumuman yang diterbitkan saat ini."
             onMuatUlang={muatBerita}
           />
         ) : (
-          /* Variasi 4: Berisi */
           <div className="space-y-10">
-            {/* Pengumuman Terbaru / Utama */}
-            <article className="card-elevated group overflow-hidden rounded-2xl p-6 sm:p-8">
+            {/* Berita Terbaru / Sorotan Utama */}
+            <article className="card-surface group overflow-hidden rounded-md p-5 sm:p-7">
               <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-8">
                 <div className="lg:col-span-5">
                   <Link to={`/berita/${beritaUtama.id}`} className="block">
                     <FotoDesa
                       src={beritaUtama.gambar_url}
-                      alt={`Ilustrasi untuk ${beritaUtama.judul}`}
-                      width={960}
-                      height={600}
+                      alt={beritaUtama.judul}
+                      width={720}
+                      height={450}
                       aspectClass="aspect-[16/10]"
                       zoomSaatHover={true}
-                      labelPlaceholder="Foto pengumuman belum tersedia"
                     />
                   </Link>
                 </div>
 
                 <div className="lg:col-span-7">
-                  <div className="flex flex-wrap items-center gap-3">
-                    <span className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3 py-1 text-xs font-semibold tracking-wide text-primary-foreground">
-                      <FontAwesomeIcon
-                        icon={faBullhorn}
-                        className="h-3.5 w-3.5"
-                        aria-hidden="true"
-                      />
-                      <span>Terbaru</span>
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-bold tracking-wider text-primary-text uppercase">
+                    <span>Terbaru</span>
+                    <span aria-hidden="true" className="text-border-strong">
+                      &bull;
                     </span>
-                    <span className="inline-flex items-center gap-1.5 text-sm font-medium text-content-muted">
+                    <span className="inline-flex items-center gap-1.5 font-semibold text-content-muted normal-case tracking-normal">
                       <FontAwesomeIcon
                         icon={faCalendarDays}
                         className="h-3.5 w-3.5 text-primary-text"
@@ -208,10 +193,9 @@ export default function Berita() {
                         {formatTanggalIndonesia(beritaUtama.dibuat_pada)}
                       </time>
                     </span>
-                    <DummyBadge />
                   </div>
 
-                  <h2 className="mt-4 text-2xl font-bold leading-snug text-content sm:text-3xl">
+                  <h2 className="mt-3 text-2xl font-bold leading-snug text-content sm:text-3xl">
                     <Link
                       to={`/berita/${beritaUtama.id}`}
                       className="transition-colors hover:text-primary-text"
@@ -227,12 +211,12 @@ export default function Berita() {
                   <div className="mt-6">
                     <Link
                       to={`/berita/${beritaUtama.id}`}
-                      className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary-hover active:bg-primary-active"
+                      className="inline-flex min-h-[44px] items-center gap-2 rounded bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-hover active:bg-primary-active"
                     >
                       <span>Baca selengkapnya</span>
                       <FontAwesomeIcon
                         icon={faArrowRight}
-                        className="h-4 w-4"
+                        className="h-3.5 w-3.5"
                         aria-hidden="true"
                       />
                     </Link>
@@ -241,43 +225,39 @@ export default function Berita() {
               </div>
             </article>
 
-            {/* Daftar Berita Lainnya */}
+            {/* Daftar Berita Lainnya (Semua Kartu Bergambar Relevan) */}
             {beritaLainnya.length > 0 && (
               <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
                 {beritaLainnya.map((item) => (
                   <article
                     key={item.id}
-                    className="card-surface group flex flex-col justify-between overflow-hidden rounded-2xl transition-all duration-300 hover:border-border-strong"
+                    className="card-surface group flex flex-col justify-between overflow-hidden rounded-md transition-colors hover:border-border-strong"
                   >
                     <div>
                       <Link to={`/berita/${item.id}`} className="block p-3 pb-0">
                         <FotoDesa
                           src={item.gambar_url}
-                          alt={`Ilustrasi untuk ${item.judul}`}
-                          width={960}
-                          height={600}
+                          alt={item.judul}
+                          width={720}
+                          height={450}
                           aspectClass="aspect-[16/10]"
                           zoomSaatHover={true}
-                          labelPlaceholder="Foto berita belum tersedia"
                         />
                       </Link>
 
-                      <div className="p-6">
-                        <div className="flex flex-wrap items-center gap-2.5 text-sm font-medium text-content-muted">
-                          <span className="inline-flex items-center gap-1.5">
-                            <FontAwesomeIcon
-                              icon={faCalendarDays}
-                              className="h-3.5 w-3.5 text-primary-text"
-                              aria-hidden="true"
-                            />
-                            <time dateTime={item.dibuat_pada}>
-                              {formatTanggalIndonesia(item.dibuat_pada)}
-                            </time>
-                          </span>
-                          <DummyBadge />
+                      <div className="p-5 sm:p-6">
+                        <div className="flex items-center gap-1.5 text-xs font-semibold text-content-muted">
+                          <FontAwesomeIcon
+                            icon={faCalendarDays}
+                            className="h-3.5 w-3.5 text-primary-text"
+                            aria-hidden="true"
+                          />
+                          <time dateTime={item.dibuat_pada}>
+                            {formatTanggalIndonesia(item.dibuat_pada)}
+                          </time>
                         </div>
 
-                        <h3 className="font-editorial mt-3 text-xl font-bold leading-snug text-content">
+                        <h3 className="font-editorial mt-2.5 text-xl font-bold leading-snug text-content">
                           <Link
                             to={`/berita/${item.id}`}
                             className="transition-colors hover:text-primary-text"
@@ -292,15 +272,15 @@ export default function Berita() {
                       </div>
                     </div>
 
-                    <div className="border-t border-border-subtle px-6 py-4">
+                    <div className="border-t border-border-subtle px-5 py-3.5 sm:px-6">
                       <Link
                         to={`/berita/${item.id}`}
-                        className="inline-flex min-h-[44px] items-center gap-2 text-base font-semibold text-primary-text underline-offset-4 hover:underline"
+                        className="inline-flex min-h-[40px] items-center gap-2 text-sm font-semibold text-primary-text underline-offset-4 hover:underline"
                       >
                         <span>Baca selengkapnya</span>
                         <FontAwesomeIcon
                           icon={faArrowRight}
-                          className="h-4 w-4"
+                          className="h-3.5 w-3.5"
                           aria-hidden="true"
                         />
                       </Link>

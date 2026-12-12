@@ -1,11 +1,4 @@
 import { useCallback, useEffect, useState } from 'react';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import {
-  faBullseye,
-  faLandmark,
-  faListCheck,
-  faUsers,
-} from '@fortawesome/free-solid-svg-icons';
 import type { PerangkatDesaItem, ProfilDesa } from '../lib/types';
 import {
   ambilInisialPerangkat,
@@ -13,8 +6,8 @@ import {
   getProfilDesa,
 } from '../lib/profil';
 import { usePageMeta } from '../lib/seo';
-import DummyBadge from '../components/DummyBadge';
 import StatusMuatData from '../components/StatusMuatData';
+import { VektorLanskapSawah } from '../components/VektorPedesaan';
 
 export default function Profil() {
   usePageMeta(
@@ -68,18 +61,14 @@ export default function Profil() {
   return (
     <div>
       {/* Kepala Halaman */}
-      <section className="border-b border-border-subtle bg-surface">
-        <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-          <div className="flex flex-wrap items-center gap-2.5">
-            <span className="inline-block rounded-full border border-border-subtle bg-primary-soft px-3.5 py-1 text-sm font-semibold text-primary-text">
-              Tentang Desa
-            </span>
-            <DummyBadge />
-          </div>
-          <h1 className="mt-4 text-3xl font-bold tracking-tight text-content sm:text-4xl lg:text-[2.75rem]">
+      <section className="bg-pattern-anyaman relative overflow-hidden border-b border-border-subtle bg-surface">
+        <VektorLanskapSawah className="absolute right-0 bottom-0 hidden w-[460px] text-primary-text opacity-45 md:block" />
+        <div className="relative mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+          <p className="kicker-editorial">Tentang Desa</p>
+          <h1 className="mt-3 text-3xl font-bold tracking-tight text-content sm:text-4xl lg:text-[2.65rem]">
             Profil Desa Tanjungsari
           </h1>
-          <p className="mt-4 max-w-[65ch] text-base leading-[1.7] text-content-muted sm:text-lg">
+          <p className="mt-3 max-w-[65ch] text-base leading-[1.7] text-content-muted sm:text-lg">
             Mengenal sejarah singkat, visi dan misi pembangunan, serta susunan
             perangkat Pemerintah Desa Tanjungsari, Kecamatan Sukaresik,
             Kabupaten Tasikmalaya.
@@ -92,7 +81,7 @@ export default function Profil() {
         {memuatProfil ? (
           <div
             role="status"
-            className="card-surface rounded-2xl p-8 text-center text-base text-content-muted"
+            className="card-surface rounded-md p-8 text-center text-base text-content-muted"
           >
             Memuat informasi profil desa...
           </div>
@@ -112,27 +101,19 @@ export default function Profil() {
           <>
             {/* Sejarah Singkat */}
             <section
+              id="sejarah-desa"
               aria-labelledby="judul-sejarah-desa"
-              className="card-surface rounded-2xl p-6 sm:p-10"
+              className="card-surface rounded-md p-6 sm:p-10"
             >
-              <div className="flex flex-wrap items-center gap-3">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary-text">
-                  <FontAwesomeIcon
-                    icon={faLandmark}
-                    className="h-5 w-5"
-                    aria-hidden="true"
-                  />
-                </div>
-                <h2
-                  id="judul-sejarah-desa"
-                  className="text-2xl font-bold tracking-tight text-content"
-                >
-                  Sejarah Singkat
-                </h2>
-                <DummyBadge />
-              </div>
+              <p className="kicker-editorial">Latar Belakang</p>
+              <h2
+                id="judul-sejarah-desa"
+                className="mt-2.5 text-2xl font-bold tracking-tight text-content sm:text-3xl"
+              >
+                Sejarah Singkat
+              </h2>
 
-              <div className="mt-6 max-w-[68ch] space-y-4 text-base leading-[1.7] text-content-muted sm:text-[17px]">
+              <div className="mt-5 max-w-[68ch] space-y-4 border-t border-border-subtle pt-5 text-base leading-[1.75] text-content-muted sm:text-[17px]">
                 {profil.sejarah.length === 0 ? (
                   <p>Naskah sejarah singkat desa belum tersedia.</p>
                 ) : (
@@ -153,60 +134,45 @@ export default function Profil() {
               </h2>
 
               {/* Kartu Visi */}
-              <div className="flex flex-col justify-between rounded-2xl bg-footer-bg p-7 text-footer-text shadow-sm sm:p-9 lg:col-span-5">
+              <div className="bg-pattern-topo flex flex-col justify-between rounded-md border border-border-subtle bg-footer-bg p-7 text-footer-text lg:col-span-5 sm:p-9">
                 <div>
-                  <div className="flex items-center gap-3">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/10 text-white">
-                      <FontAwesomeIcon
-                        icon={faBullseye}
-                        className="h-5 w-5"
-                        aria-hidden="true"
-                      />
-                    </div>
-                    <h3 className="font-editorial text-2xl font-bold text-white">
-                      Visi Desa
-                    </h3>
-                  </div>
+                  <p className="text-xs font-bold tracking-[0.14em] text-footer-muted uppercase">
+                    Arah Pembangunan
+                  </p>
+                  <h3 className="font-editorial mt-2 text-2xl font-bold text-white">
+                    Visi Desa
+                  </h3>
 
-                  <p className="mt-6 text-lg font-medium leading-relaxed text-footer-text">
+                  <p className="mt-5 border-l-2 border-white/35 pl-4 text-lg font-medium leading-relaxed text-footer-text">
                     &ldquo;{profil.visi}&rdquo;
                   </p>
                 </div>
 
-                <p className="mt-8 border-t border-white/15 pt-4 text-sm text-footer-muted">
+                <p className="mt-8 border-t border-white/15 pt-4 text-xs text-footer-muted">
                   Pemerintah Desa Tanjungsari, Kec. Sukaresik
                 </p>
               </div>
 
               {/* Kartu Misi */}
-              <div className="card-surface rounded-2xl p-6 sm:p-9 lg:col-span-7">
-                <div className="flex flex-wrap items-center gap-3">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary-text">
-                    <FontAwesomeIcon
-                      icon={faListCheck}
-                      className="h-5 w-5"
-                      aria-hidden="true"
-                    />
-                  </div>
-                  <h3 className="font-editorial text-2xl font-bold text-content">
-                    Misi Desa
-                  </h3>
-                  <DummyBadge />
-                </div>
+              <div className="card-surface rounded-md p-6 sm:p-9 lg:col-span-7">
+                <p className="kicker-editorial">Langkah Kerja</p>
+                <h3 className="font-editorial mt-2 text-2xl font-bold text-content">
+                  Misi Desa
+                </h3>
 
                 {profil.misi.length === 0 ? (
                   <p className="mt-5 text-base text-content-muted">
                     Daftar misi desa belum tersedia.
                   </p>
                 ) : (
-                  <ol className="mt-6 space-y-4">
+                  <ol className="mt-5 divide-y divide-border-subtle border-t border-border-subtle">
                     {profil.misi.map((butirMisi, indeks) => (
                       <li
                         key={indeks}
-                        className="flex items-start gap-3.5 text-base leading-relaxed text-content"
+                        className="flex items-start gap-4 py-3.5 text-base leading-relaxed text-content"
                       >
-                        <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary-soft text-sm font-bold text-primary-text">
-                          {indeks + 1}
+                        <span className="font-editorial pt-0.5 text-sm font-bold text-primary-text">
+                          0{indeks + 1}
                         </span>
                         <span className="min-w-0 text-content-muted">
                           {butirMisi}
@@ -220,26 +186,21 @@ export default function Profil() {
           </>
         )}
 
-        {/* Bagian Daftar Perangkat Desa */}
-        <section aria-labelledby="judul-perangkat-desa">
+        {/* Bagian Daftar Perangkat Desa (disiapkan menjadi Bagan Pohon pada Tahap 4) */}
+        <section
+          id="perangkat-desa"
+          aria-labelledby="judul-perangkat-desa"
+          className="scroll-mt-24"
+        >
           <div className="mb-8 max-w-[65ch]">
-            <div className="flex flex-wrap items-center gap-3">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary-text">
-                <FontAwesomeIcon
-                  icon={faUsers}
-                  className="h-5 w-5"
-                  aria-hidden="true"
-                />
-              </div>
-              <h2
-                id="judul-perangkat-desa"
-                className="text-2xl font-bold tracking-tight text-content sm:text-3xl"
-              >
-                Perangkat Desa
-              </h2>
-              <DummyBadge />
-            </div>
-            <p className="mt-2.5 text-base leading-relaxed text-content-muted">
+            <p className="kicker-editorial">Pemerintahan Desa</p>
+            <h2
+              id="judul-perangkat-desa"
+              className="mt-2.5 text-2xl font-bold tracking-tight text-content sm:text-3xl"
+            >
+              Perangkat Desa
+            </h2>
+            <p className="mt-2 text-base leading-relaxed text-content-muted">
               Susunan perangkat Pemerintah Desa Tanjungsari yang melayani
               masyarakat.
             </p>
@@ -248,7 +209,7 @@ export default function Profil() {
           {memuatPerangkat ? (
             <div
               role="status"
-              className="card-surface rounded-2xl p-8 text-center text-base text-content-muted"
+              className="card-surface rounded-md p-8 text-center text-base text-content-muted"
             >
               Memuat daftar perangkat desa...
             </div>
@@ -275,33 +236,34 @@ export default function Profil() {
                 return (
                   <article
                     key={orang.id}
-                    className="card-surface flex flex-col items-center rounded-2xl p-6 text-center"
+                    className="card-surface flex items-center gap-4 rounded-md border-l-[3px] border-l-primary p-5"
                   >
                     {orang.foto_url ? (
                       <img
                         src={orang.foto_url}
                         alt={`Foto ${orang.nama} — ${orang.jabatan}`}
-                        width={64}
-                        height={64}
+                        width={56}
+                        height={56}
                         loading="lazy"
-                        className="h-16 w-16 rounded-full border border-border-subtle object-cover"
+                        className="h-14 w-14 shrink-0 rounded border border-border-subtle object-cover"
                       />
                     ) : (
                       <div
                         aria-label={`Avatar inisial ${orang.jabatan}`}
-                        className="font-editorial flex h-16 w-16 items-center justify-center rounded-full border border-border-strong bg-primary-soft text-xl font-bold tracking-wide text-primary-text"
+                        className="font-editorial flex h-14 w-14 shrink-0 items-center justify-center rounded border border-border-subtle bg-surface-subtle text-lg font-bold tracking-wide text-primary-text"
                       >
                         {inisial}
                       </div>
                     )}
 
-                    <span className="mt-4 inline-block rounded-full border border-border-subtle bg-surface-subtle px-3 py-1 text-xs font-semibold text-primary-text">
-                      {orang.jabatan}
-                    </span>
-
-                    <h3 className="mt-3 w-full break-words font-sans text-base font-bold text-content">
-                      {orang.nama}
-                    </h3>
+                    <div className="min-w-0">
+                      <p className="text-xs font-bold tracking-wider text-primary-text uppercase">
+                        {orang.jabatan}
+                      </p>
+                      <h3 className="mt-1 break-words font-sans text-base font-bold leading-snug text-content">
+                        {orang.nama}
+                      </h3>
+                    </div>
                   </article>
                 );
               })}

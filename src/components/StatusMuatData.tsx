@@ -1,9 +1,9 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
   faCircleExclamation,
-  faInbox,
   faRotateRight,
 } from '@fortawesome/free-solid-svg-icons';
+import { VektorBalaiDesa } from './VektorPedesaan';
 
 interface StatusMuatDataProps {
   jenis: 'kosong' | 'gagal';
@@ -21,26 +21,22 @@ export default function StatusMuatData({
   return (
     <div
       role={apakahGagal ? 'alert' : 'status'}
-      className={`rounded-2xl border p-7 text-center sm:p-10 ${
+      className={`rounded-md border p-7 text-center sm:p-10 ${
         apakahGagal
           ? 'border-status-error-border bg-status-error-bg text-content'
           : 'card-surface text-content'
       }`}
     >
-      <div className="mx-auto flex max-w-md flex-col items-center gap-3.5">
-        <div
-          className={`flex h-12 w-12 items-center justify-center rounded-xl ${
-            apakahGagal
-              ? 'bg-surface text-status-error-text border border-status-error-border'
-              : 'bg-primary-soft text-primary-text'
-          }`}
-        >
+      <div className="mx-auto flex max-w-md flex-col items-center gap-3">
+        {apakahGagal ? (
           <FontAwesomeIcon
-            icon={apakahGagal ? faCircleExclamation : faInbox}
-            className="h-5 w-5"
+            icon={faCircleExclamation}
+            className="h-6 w-6 text-status-error-text"
             aria-hidden="true"
           />
-        </div>
+        ) : (
+          <VektorBalaiDesa className="h-20 w-36 text-primary-text" />
+        )}
 
         <p className="text-base font-medium leading-relaxed text-content">
           {pesan}
@@ -50,11 +46,11 @@ export default function StatusMuatData({
           <button
             type="button"
             onClick={onMuatUlang}
-            className="mt-1 inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-border-strong bg-surface px-5 py-2.5 text-base font-semibold text-content transition-colors hover:bg-surface-subtle active:bg-surface-muted"
+            className="mt-1 inline-flex min-h-[44px] items-center gap-2 rounded border border-border-strong bg-surface px-4 py-2 text-sm font-semibold text-content transition-colors hover:bg-surface-subtle active:bg-surface-muted"
           >
             <FontAwesomeIcon
               icon={faRotateRight}
-              className="h-4 w-4 text-primary-text"
+              className="h-3.5 w-3.5 text-primary-text"
               aria-hidden="true"
             />
             <span>Muat ulang</span>

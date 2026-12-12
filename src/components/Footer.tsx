@@ -4,12 +4,19 @@ import type { InfoDesa } from '../lib/types';
 import { getInfoDesa } from '../lib/infoDesa';
 import LogoDesa from './LogoDesa';
 
-const TAUTAN_CEPAT = [
-  { label: 'Beranda', path: '/' },
-  { label: 'Profil Desa', path: '/profil' },
-  { label: 'Berita', path: '/berita' },
-  { label: 'Layanan Surat', path: '/layanan-surat' },
-  { label: 'Kontak', path: '/kontak' },
+const TAUTAN_PROFIL = [
+  { label: 'Profil & Sejarah Desa', path: '/profil' },
+  { label: 'Lembaga Masyarakat', path: '/lembaga' },
+  { label: 'Peta Wilayah Desa', path: '/peta-desa' },
+  { label: 'Statistik & Infografis', path: '/statistik' },
+];
+
+const TAUTAN_LAYANAN = [
+  { label: 'Layanan Surat Warga', path: '/layanan-surat' },
+  { label: 'Berita & Pengumuman', path: '/berita' },
+  { label: 'UMKM Unggulan', path: '/umkm' },
+  { label: 'Wisata Desa', path: '/wisata' },
+  { label: 'Kontak Kantor Desa', path: '/kontak' },
 ];
 
 export default function Footer() {
@@ -35,7 +42,7 @@ export default function Footer() {
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-14 lg:px-8">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
           {/* Kolom 1: Identitas Desa */}
-          <div className="md:col-span-5">
+          <div className="md:col-span-4">
             <div className="flex items-center gap-3.5">
               <LogoDesa variant="footer" />
               <div>
@@ -48,22 +55,22 @@ export default function Footer() {
               </div>
             </div>
             <p className="mt-4 max-w-sm text-base leading-relaxed text-footer-muted">
-              Portal resmi informasi publik, pengumuman kegiatan warga, dan
-              panduan layanan administrasi Pemerintah Desa Tanjungsari.
+              Portal resmi informasi publik, potensi lokal, dan panduan layanan
+              administrasi Pemerintah Desa Tanjungsari.
             </p>
           </div>
 
-          {/* Kolom 2: Navigasi */}
-          <div className="md:col-span-3">
-            <h2 className="font-sans text-sm font-bold tracking-wider text-white uppercase">
-              Navigasi
+          {/* Kolom 2: Profil & Data */}
+          <div className="md:col-span-2">
+            <h2 className="font-sans text-xs font-bold tracking-widest text-white uppercase">
+              Profil &amp; Data
             </h2>
-            <ul className="mt-3 flex flex-col gap-0.5">
-              {TAUTAN_CEPAT.map((item) => (
+            <ul className="mt-3 flex flex-col">
+              {TAUTAN_PROFIL.map((item) => (
                 <li key={item.path}>
                   <Link
                     to={item.path}
-                    className="inline-flex min-h-[44px] items-center text-base text-footer-muted underline-offset-4 transition-colors hover:text-white hover:underline"
+                    className="inline-flex min-h-[40px] items-center text-sm text-footer-muted underline-offset-4 transition-colors hover:text-white hover:underline"
                   >
                     {item.label}
                   </Link>
@@ -72,12 +79,31 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Kolom 3: Informasi Kantor */}
-          <div className="md:col-span-4">
-            <h2 className="font-sans text-sm font-bold tracking-wider text-white uppercase">
+          {/* Kolom 3: Layanan & Potensi */}
+          <div className="md:col-span-3">
+            <h2 className="font-sans text-xs font-bold tracking-widest text-white uppercase">
+              Layanan &amp; Potensi
+            </h2>
+            <ul className="mt-3 flex flex-col">
+              {TAUTAN_LAYANAN.map((item) => (
+                <li key={item.path}>
+                  <Link
+                    to={item.path}
+                    className="inline-flex min-h-[40px] items-center text-sm text-footer-muted underline-offset-4 transition-colors hover:text-white hover:underline"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Kolom 4: Informasi Kantor */}
+          <div className="md:col-span-3">
+            <h2 className="font-sans text-xs font-bold tracking-widest text-white uppercase">
               Kantor Desa
             </h2>
-            <div className="mt-3 space-y-2.5 break-words text-base leading-relaxed text-footer-muted">
+            <div className="mt-3 space-y-2.5 break-words text-sm leading-relaxed text-footer-muted">
               <p>{alamat}</p>
               <p>Jam pelayanan: {jamPelayanan}</p>
             </div>

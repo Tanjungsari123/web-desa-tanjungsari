@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faFileLines, faPhone } from '@fortawesome/free-solid-svg-icons';
 import FotoDesa from './FotoDesa';
+import { VektorLanskapSawah } from './VektorPedesaan';
 
 interface HeroBerandaProps {
   deskripsi: string;
@@ -10,22 +11,19 @@ interface HeroBerandaProps {
 
 export default function HeroBeranda({ deskripsi, fotoUrl }: HeroBerandaProps) {
   return (
-    <section className="relative overflow-hidden border-b border-border-subtle bg-surface">
-      {/* Aksen gradien halus di latar tepi atas, bukan di belakang teks utama */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-primary-soft/55 to-transparent"
-      />
+    <section className="bg-pattern-topo relative overflow-hidden border-b border-border-subtle bg-surface">
+      {/* Ornamen Vektor Siluet Pedesaan di Tepi Bawah Hero */}
+      <VektorLanskapSawah className="absolute right-0 bottom-0 w-[520px] max-w-full text-primary-text opacity-60 lg:w-[620px]" />
 
-      <div className="relative mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+      <div className="relative mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-18 lg:px-8 lg:py-22">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Kolom Teks & Aksi */}
           <div className="min-w-0 lg:col-span-7">
-            <span className="inline-flex items-center rounded-full border border-border-subtle bg-primary-soft px-3.5 py-1 text-sm font-semibold text-primary-text">
-              Portal Resmi Pemerintah Desa
-            </span>
+            <p className="kicker-editorial">
+              Pemerintah Desa Tanjungsari &bull; Kec. Sukaresik
+            </p>
 
-            <h1 className="mt-5 text-[clamp(2.15rem,4.5vw,3.5rem)] font-bold leading-[1.12] tracking-tight text-content">
+            <h1 className="mt-4 text-[clamp(2.1rem,4.4vw,3.4rem)] font-bold leading-[1.12] tracking-tight text-content">
               Selamat datang di Desa Tanjungsari
             </h1>
 
@@ -36,7 +34,7 @@ export default function HeroBeranda({ deskripsi, fotoUrl }: HeroBerandaProps) {
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
               <Link
                 to="/layanan-surat"
-                className="inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-xl bg-primary px-6 py-3 text-base font-semibold text-primary-foreground shadow-xs transition-colors hover:bg-primary-hover active:bg-primary-active"
+                className="inline-flex min-h-[46px] items-center justify-center gap-2.5 rounded bg-primary px-6 py-2.5 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary-hover active:bg-primary-active"
               >
                 <FontAwesomeIcon
                   icon={faFileLines}
@@ -48,7 +46,7 @@ export default function HeroBeranda({ deskripsi, fotoUrl }: HeroBerandaProps) {
 
               <Link
                 to="/kontak"
-                className="inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-xl border border-border-strong bg-surface px-5 py-3 text-base font-semibold text-content transition-colors hover:bg-surface-subtle active:bg-surface-muted"
+                className="inline-flex min-h-[46px] items-center justify-center gap-2.5 rounded border border-border-strong bg-surface px-5 py-2.5 text-base font-semibold text-content transition-colors hover:bg-surface-subtle active:bg-surface-muted"
               >
                 <FontAwesomeIcon
                   icon={faPhone}
@@ -60,19 +58,25 @@ export default function HeroBeranda({ deskripsi, fotoUrl }: HeroBerandaProps) {
             </div>
           </div>
 
-          {/* Kolom Foto Desa */}
+          {/* Kolom Foto Desa Berbingkai Tegas + Takarir Editorial */}
           <div className="min-w-0 lg:col-span-5">
-            <div className="card-elevated rounded-3xl p-2 sm:p-2.5">
+            <figure className="card-elevated rounded-md p-2">
               <FotoDesa
                 src={fotoUrl}
-                alt="Ilustrasi suasana bentang alam dan lingkungan Desa Tanjungsari"
-                width={640}
-                height={480}
+                alt="Bentang sawah terasering dan aliran sungai perdesaan di Kabupaten Tasikmalaya"
+                width={880}
+                height={660}
                 aspectClass="aspect-[4/3]"
                 prioritasUtama={true}
-                labelPlaceholder="[FOTO: suasana desa]"
+                labelPlaceholder="Foto suasana Desa Tanjungsari"
               />
-            </div>
+              <figcaption className="flex items-center justify-between gap-2 px-1.5 pt-2.5 pb-1 text-xs text-content-muted">
+                <span>Lanskap pertanian wilayah Tasikmalaya</span>
+                <span className="font-semibold text-primary-text">
+                  Priangan Timur
+                </span>
+              </figcaption>
+            </figure>
           </div>
         </div>
       </div>

@@ -7,14 +7,12 @@ import {
   faCircleInfo,
   faClock,
   faComments,
-  faFileLines,
   faLocationDot,
 } from '@fortawesome/free-solid-svg-icons';
 import type { InfoDesa, LayananSuratItem } from '../lib/types';
 import { getLayananSurat } from '../lib/layananSurat';
 import { getInfoDesa } from '../lib/infoDesa';
 import { usePageMeta } from '../lib/seo';
-import DummyBadge from '../components/DummyBadge';
 import StatusMuatData from '../components/StatusMuatData';
 
 export default function LayananSurat() {
@@ -69,18 +67,13 @@ export default function LayananSurat() {
   return (
     <div>
       {/* Kepala Halaman */}
-      <section className="border-b border-border-subtle bg-surface">
+      <section className="bg-pattern-anyaman border-b border-border-subtle bg-surface">
         <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-          <div className="flex flex-wrap items-center gap-2.5">
-            <span className="inline-block rounded-full border border-border-subtle bg-primary-soft px-3.5 py-1 text-sm font-semibold text-primary-text">
-              Pelayanan Warga
-            </span>
-            <DummyBadge />
-          </div>
-          <h1 className="mt-4 text-3xl font-bold tracking-tight text-content sm:text-4xl lg:text-[2.75rem]">
+          <p className="kicker-editorial">Administrasi Warga</p>
+          <h1 className="mt-3 text-3xl font-bold tracking-tight text-content sm:text-4xl lg:text-[2.65rem]">
             Layanan Surat Desa
           </h1>
-          <p className="mt-4 max-w-[65ch] text-base leading-[1.7] text-content-muted sm:text-lg">
+          <p className="mt-3 max-w-[65ch] text-base leading-[1.7] text-content-muted sm:text-lg">
             Pilih jenis surat di bawah ini untuk melihat berkas persyaratan yang
             perlu disiapkan sebelum datang ke loket pelayanan kantor desa.
           </p>
@@ -91,44 +84,36 @@ export default function LayananSurat() {
         {/* Kartu Informasi Jam Pelayanan & Lokasi */}
         <section
           aria-label="Jam dan lokasi pelayanan surat"
-          className="card-surface rounded-2xl p-6 sm:p-8"
+          className="card-surface rounded-md p-6 sm:p-8"
         >
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center">
-            <div className="space-y-5 lg:col-span-8">
-              <div className="flex items-start gap-3.5">
-                <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary-text">
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:col-span-8">
+              <div>
+                <h2 className="flex items-center gap-2 font-sans text-xs font-bold tracking-wider text-primary-text uppercase">
                   <FontAwesomeIcon
                     icon={faClock}
-                    className="h-4 w-4"
+                    className="h-3.5 w-3.5"
                     aria-hidden="true"
                   />
-                </div>
-                <div className="min-w-0">
-                  <h2 className="font-sans text-base font-bold text-content">
-                    Jam Pelayanan Loket Surat
-                  </h2>
-                  <p className="mt-1 break-words text-base text-content-muted">
-                    {jamPelayanan}
-                  </p>
-                </div>
+                  <span>Jam Pelayanan Loket</span>
+                </h2>
+                <p className="mt-1.5 break-words text-base text-content">
+                  {jamPelayanan}
+                </p>
               </div>
 
-              <div className="flex items-start gap-3.5">
-                <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary-text">
+              <div>
+                <h2 className="flex items-center gap-2 font-sans text-xs font-bold tracking-wider text-primary-text uppercase">
                   <FontAwesomeIcon
                     icon={faLocationDot}
-                    className="h-4 w-4"
+                    className="h-3.5 w-3.5"
                     aria-hidden="true"
                   />
-                </div>
-                <div className="min-w-0">
-                  <h2 className="font-sans text-base font-bold text-content">
-                    Tempat Pengurusan
-                  </h2>
-                  <p className="mt-1 break-words text-base text-content-muted">
-                    {alamatKantor}
-                  </p>
-                </div>
+                  <span>Tempat Pengurusan</span>
+                </h2>
+                <p className="mt-1.5 break-words text-base text-content">
+                  {alamatKantor}
+                </p>
               </div>
             </div>
 
@@ -138,7 +123,7 @@ export default function LayananSurat() {
               </p>
               <Link
                 to="/kontak"
-                className="mt-3 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary-hover active:bg-primary-active"
+                className="mt-3 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-hover active:bg-primary-active"
               >
                 <FontAwesomeIcon
                   icon={faComments}
@@ -153,20 +138,20 @@ export default function LayananSurat() {
 
         {/* Akordeon Daftar Jenis Surat */}
         <section aria-labelledby="judul-daftar-jenis-surat">
-          <div className="mb-6 flex flex-wrap items-center gap-2.5">
+          <div className="mb-6">
+            <p className="kicker-editorial">Daftar Persyaratan</p>
             <h2
               id="judul-daftar-jenis-surat"
-              className="text-2xl font-bold tracking-tight text-content sm:text-3xl"
+              className="mt-2 text-2xl font-bold tracking-tight text-content sm:text-3xl"
             >
               Persyaratan per Jenis Surat
             </h2>
-            <DummyBadge />
           </div>
 
           {memuatSurat ? (
             <div
               role="status"
-              className="card-surface rounded-2xl p-8 text-center text-base text-content-muted"
+              className="card-surface rounded-md p-8 text-center text-base text-content-muted"
             >
               Memuat daftar persyaratan surat...
             </div>
@@ -183,8 +168,8 @@ export default function LayananSurat() {
               onMuatUlang={muatData}
             />
           ) : (
-            <div className="space-y-4">
-              {daftarSurat.map((surat) => {
+            <div className="divide-y divide-border-subtle overflow-hidden rounded-md border border-border-subtle bg-surface">
+              {daftarSurat.map((surat, indeks) => {
                 const terbuka = idTerbuka === surat.id;
                 const idPanel = `panel-surat-${surat.id}`;
                 const idTombol = `tombol-surat-${surat.id}`;
@@ -192,10 +177,8 @@ export default function LayananSurat() {
                 return (
                   <div
                     key={surat.id}
-                    className={`overflow-hidden rounded-2xl border bg-surface transition-all ${
-                      terbuka
-                        ? 'border-border-strong shadow-sm'
-                        : 'border-border-subtle'
+                    className={`border-l-[3px] transition-colors ${
+                      terbuka ? 'border-l-primary' : 'border-l-transparent'
                     }`}
                   >
                     <h3>
@@ -205,39 +188,29 @@ export default function LayananSurat() {
                         onClick={() => toggleAkordeon(surat.id)}
                         aria-expanded={terbuka}
                         aria-controls={idPanel}
-                        className="flex min-h-[72px] w-full items-center justify-between gap-4 p-5 text-left transition-colors hover:bg-surface-subtle active:bg-surface-muted sm:px-6"
+                        className="flex min-h-[72px] w-full items-center justify-between gap-4 p-5 text-left transition-colors hover:bg-surface-subtle/60 sm:px-6"
                       >
-                        <span className="flex min-w-0 items-start gap-4 sm:items-center">
-                          <span
-                            className={`mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl transition-colors sm:mt-0 ${
-                              terbuka
-                                ? 'bg-primary text-primary-foreground'
-                                : 'bg-primary-soft text-primary-text'
-                            }`}
-                          >
-                            <FontAwesomeIcon
-                              icon={faFileLines}
-                              className="h-5 w-5"
-                              aria-hidden="true"
-                            />
+                        <span className="flex min-w-0 items-start gap-4">
+                          <span className="font-editorial pt-0.5 text-sm font-bold text-primary-text">
+                            0{indeks + 1}
                           </span>
                           <span className="min-w-0">
                             <span className="block font-sans text-lg font-bold text-content">
                               {surat.nama_surat}
                             </span>
-                            <span className="mt-0.5 block font-sans text-base font-normal text-content-muted">
+                            <span className="mt-0.5 block font-sans text-sm font-normal text-content-muted sm:text-base">
                               {surat.deskripsi}
                             </span>
                           </span>
                         </span>
 
-                        <span className="flex shrink-0 items-center gap-1.5 rounded-xl border border-border-subtle bg-surface-subtle px-3 py-1.5 text-sm font-semibold text-primary-text">
+                        <span className="flex shrink-0 items-center gap-1.5 rounded border border-border-subtle bg-surface-subtle px-2.5 py-1 text-xs font-semibold text-content">
                           <span className="hidden sm:inline">
                             {terbuka ? 'Tutup' : 'Syarat'}
                           </span>
                           <FontAwesomeIcon
                             icon={faChevronDown}
-                            className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                            className={`h-3 w-3 text-primary-text transition-transform duration-200 ${
                               terbuka ? 'rotate-180' : ''
                             }`}
                             aria-hidden="true"
@@ -251,16 +224,16 @@ export default function LayananSurat() {
                         id={idPanel}
                         role="region"
                         aria-labelledby={idTombol}
-                        className="border-t border-border-subtle bg-surface-subtle px-5 py-6 sm:px-6 sm:py-7"
+                        className="border-t border-border-subtle bg-surface-subtle px-5 py-6 sm:px-6"
                       >
-                        <p className="text-base font-bold text-content">
+                        <p className="text-sm font-bold tracking-wide text-content uppercase">
                           Dokumen persyaratan yang perlu dibawa:
                         </p>
 
-                        <ul className="mt-4 max-w-[65ch] space-y-3">
-                          {surat.persyaratan.map((syarat, indeks) => (
+                        <ul className="mt-3.5 max-w-[65ch] space-y-2.5">
+                          {surat.persyaratan.map((syarat, idx) => (
                             <li
-                              key={indeks}
+                              key={idx}
                               className="flex items-start gap-3 text-base leading-relaxed text-content"
                             >
                               <FontAwesomeIcon
@@ -273,7 +246,7 @@ export default function LayananSurat() {
                           ))}
                         </ul>
 
-                        <div className="mt-6 space-y-2.5 rounded-xl border border-border-subtle bg-surface p-4 text-sm text-content-muted">
+                        <div className="mt-5 space-y-2 rounded border border-border-subtle bg-surface p-4 text-sm text-content-muted">
                           {surat.catatan && (
                             <p className="flex items-start gap-2.5">
                               <FontAwesomeIcon

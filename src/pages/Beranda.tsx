@@ -11,14 +11,13 @@ import DesaDalamAngkaSection from '../components/DesaDalamAngkaSection';
 import KontakLokasiSection from '../components/KontakLokasiSection';
 
 const DESKRIPSI_HERO_DEFAULT =
-  'Pusat informasi resmi, pengumuman kegiatan warga, dan panduan persyaratan layanan surat Pemerintah Desa Tanjungsari, Kecamatan Sukaresik, Kabupaten Tasikmalaya.';
-const FOTO_HERO_DEFAULT =
-  'https://picsum.photos/id/11/640/480.webp';
+  'Pusat informasi resmi, pengumuman kegiatan warga, potensi lokal, dan panduan persyaratan layanan surat Pemerintah Desa Tanjungsari, Kecamatan Sukaresik, Kabupaten Tasikmalaya.';
+const FOTO_HERO_DEFAULT = '/images/contoh/sawah-tasikmalaya.webp';
 
 export default function Beranda() {
   usePageMeta(
     'Beranda — Desa Tanjungsari',
-    'Website resmi Desa Tanjungsari, Kecamatan Sukaresik, Kabupaten Tasikmalaya. Informasi layanan surat, pengumuman terbaru, dan kontak kantor desa.',
+    'Website resmi Desa Tanjungsari, Kecamatan Sukaresik, Kabupaten Tasikmalaya. Informasi layanan surat, pengumuman terbaru, potensi lokal, dan kontak kantor desa.',
   );
 
   const [daftarBerita, setDaftarBerita] = useState<BeritaItem[]>([]);
@@ -88,9 +87,7 @@ export default function Beranda() {
     <div>
       <HeroBeranda
         deskripsi={infoDesa?.deskripsi_hero ?? DESKRIPSI_HERO_DEFAULT}
-        fotoUrl={
-          infoDesa ? infoDesa.foto_hero_url : FOTO_HERO_DEFAULT
-        }
+        fotoUrl={infoDesa ? infoDesa.foto_hero_url : FOTO_HERO_DEFAULT}
       />
 
       <AksesCepatSection />

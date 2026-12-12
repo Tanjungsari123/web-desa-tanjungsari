@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
+  faArrowRight,
   faCircleInfo,
   faClock,
   faComments,
@@ -12,8 +13,8 @@ import {
 import type { InfoDesa } from '../lib/types';
 import { buatTautanWhatsApp, getInfoDesa } from '../lib/infoDesa';
 import { usePageMeta } from '../lib/seo';
-import DummyBadge from '../components/DummyBadge';
 import StatusMuatData from '../components/StatusMuatData';
+import { VektorLanskapSawah } from '../components/VektorPedesaan';
 
 export default function Kontak() {
   usePageMeta(
@@ -52,18 +53,13 @@ export default function Kontak() {
   return (
     <div>
       {/* Kepala Halaman */}
-      <section className="border-b border-border-subtle bg-surface">
+      <section className="bg-pattern-anyaman border-b border-border-subtle bg-surface">
         <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-          <div className="flex flex-wrap items-center gap-2.5">
-            <span className="inline-block rounded-full border border-border-subtle bg-primary-soft px-3.5 py-1 text-sm font-semibold text-primary-text">
-              Hubungi Kami
-            </span>
-            <DummyBadge />
-          </div>
-          <h1 className="mt-4 text-3xl font-bold tracking-tight text-content sm:text-4xl lg:text-[2.75rem]">
+          <p className="kicker-editorial">Pelayanan Warga</p>
+          <h1 className="mt-3 text-3xl font-bold tracking-tight text-content sm:text-4xl lg:text-[2.65rem]">
             Kontak &amp; Lokasi Kantor Desa
           </h1>
-          <p className="mt-4 max-w-[65ch] text-base leading-[1.7] text-content-muted sm:text-lg">
+          <p className="mt-3 max-w-[65ch] text-base leading-[1.7] text-content-muted sm:text-lg">
             Informasi alamat balai desa, jam pelayanan warga, serta kontak
             WhatsApp resmi Pemerintah Desa Tanjungsari.
           </p>
@@ -74,7 +70,7 @@ export default function Kontak() {
         {sedangMemuat ? (
           <div
             role="status"
-            className="card-surface rounded-2xl p-8 text-center text-base text-content-muted"
+            className="card-surface rounded-md p-8 text-center text-base text-content-muted"
           >
             Memuat informasi kontak kantor desa...
           </div>
@@ -94,20 +90,17 @@ export default function Kontak() {
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
             {/* Kolom Kiri: Tombol WhatsApp, Alamat, dan Jam Pelayanan */}
             <div className="space-y-6 lg:col-span-6">
-              {/* Kartu Aksi Utama WhatsApp */}
               <section
                 aria-labelledby="judul-wa-desa"
-                className="card-elevated rounded-2xl p-6 sm:p-8"
+                className="card-surface rounded-md border-l-[3px] border-l-primary p-6 sm:p-8"
               >
-                <div className="flex flex-wrap items-center gap-2.5">
-                  <h2
-                    id="judul-wa-desa"
-                    className="text-xl font-bold text-content sm:text-2xl"
-                  >
-                    Layanan Pesan WhatsApp
-                  </h2>
-                  <DummyBadge />
-                </div>
+                <p className="kicker-editorial">Saluran Utama</p>
+                <h2
+                  id="judul-wa-desa"
+                  className="mt-2 text-xl font-bold text-content sm:text-2xl"
+                >
+                  Layanan Pesan WhatsApp
+                </h2>
 
                 <p className="mt-3 text-base leading-relaxed text-content-muted">
                   Gunakan WhatsApp untuk menanyakan persyaratan surat atau
@@ -120,11 +113,11 @@ export default function Kontak() {
                       href={tautanWa}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-xl bg-primary px-6 py-3 text-base font-semibold text-primary-foreground shadow-xs transition-colors hover:bg-primary-hover active:bg-primary-active sm:w-auto"
+                      className="inline-flex min-h-[46px] w-full items-center justify-center gap-2.5 rounded bg-primary px-6 py-2.5 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary-hover active:bg-primary-active sm:w-auto"
                     >
                       <FontAwesomeIcon
                         icon={faComments}
-                        className="h-5 w-5"
+                        className="h-4 w-4"
                         aria-hidden="true"
                       />
                       <span>Hubungi lewat WhatsApp</span>
@@ -133,18 +126,18 @@ export default function Kontak() {
                     <button
                       type="button"
                       onClick={() => setInfoPlaceholderWa(true)}
-                      className="inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-xl bg-primary px-6 py-3 text-base font-semibold text-primary-foreground shadow-xs transition-colors hover:bg-primary-hover active:bg-primary-active sm:w-auto"
+                      className="inline-flex min-h-[46px] w-full items-center justify-center gap-2.5 rounded bg-primary px-6 py-2.5 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary-hover active:bg-primary-active sm:w-auto"
                     >
                       <FontAwesomeIcon
                         icon={faComments}
-                        className="h-5 w-5"
+                        className="h-4 w-4"
                         aria-hidden="true"
                       />
                       <span>Hubungi lewat WhatsApp</span>
                     </button>
                   )}
 
-                  <p className="mt-3 break-words text-sm text-content-muted">
+                  <p className="mt-3 break-words text-xs text-content-muted">
                     Nomor resmi:{' '}
                     <span className="font-semibold text-content">
                       {infoDesa.nomor_whatsapp}
@@ -155,7 +148,7 @@ export default function Kontak() {
                 {infoPlaceholderWa && !tautanWa && (
                   <div
                     role="status"
-                    className="mt-5 flex items-start gap-2.5 rounded-xl border border-status-info-border bg-status-info-bg p-4 text-sm text-status-info-text"
+                    className="mt-5 flex items-start gap-2.5 rounded border border-status-info-border bg-status-info-bg p-4 text-sm text-status-info-text"
                   >
                     <FontAwesomeIcon
                       icon={faCircleInfo}
@@ -171,10 +164,9 @@ export default function Kontak() {
                 )}
               </section>
 
-              {/* Kartu Alamat & Jam Pelayanan */}
               <section
                 aria-labelledby="judul-alamat-jam"
-                className="card-surface space-y-5 rounded-2xl p-6 sm:p-8"
+                className="card-surface rounded-md p-6 sm:p-8"
               >
                 <h2
                   id="judul-alamat-jam"
@@ -183,50 +175,44 @@ export default function Kontak() {
                   Informasi Kunjungan Balai Desa
                 </h2>
 
-                <div className="flex items-start gap-3.5">
-                  <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary-text">
-                    <FontAwesomeIcon
-                      icon={faLocationDot}
-                      className="h-4 w-4"
-                      aria-hidden="true"
-                    />
-                  </div>
-                  <div className="min-w-0">
-                    <h3 className="font-sans text-base font-bold text-content">
-                      Alamat Kantor Desa
+                <div className="mt-5 divide-y divide-border-subtle">
+                  <div className="pb-4">
+                    <h3 className="flex items-center gap-2 font-sans text-xs font-bold tracking-wider text-primary-text uppercase">
+                      <FontAwesomeIcon
+                        icon={faLocationDot}
+                        className="h-3.5 w-3.5"
+                        aria-hidden="true"
+                      />
+                      <span>Alamat Kantor Desa</span>
                     </h3>
-                    <p className="mt-1 break-words text-base leading-relaxed text-content-muted">
+                    <p className="mt-1.5 break-words text-base leading-relaxed text-content">
                       {infoDesa.alamat_kantor}
                     </p>
                   </div>
-                </div>
 
-                <div className="flex items-start gap-3.5">
-                  <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary-text">
-                    <FontAwesomeIcon
-                      icon={faClock}
-                      className="h-4 w-4"
-                      aria-hidden="true"
-                    />
-                  </div>
-                  <div className="min-w-0">
-                    <h3 className="font-sans text-base font-bold text-content">
-                      Jam Pelayanan
+                  <div className="pt-4">
+                    <h3 className="flex items-center gap-2 font-sans text-xs font-bold tracking-wider text-primary-text uppercase">
+                      <FontAwesomeIcon
+                        icon={faClock}
+                        className="h-3.5 w-3.5"
+                        aria-hidden="true"
+                      />
+                      <span>Jam Pelayanan</span>
                     </h3>
-                    <p className="mt-1 break-words text-base leading-relaxed text-content-muted">
+                    <p className="mt-1.5 break-words text-base leading-relaxed text-content">
                       {infoDesa.jam_pelayanan}
                     </p>
                   </div>
                 </div>
 
-                <div className="border-t border-border-subtle pt-4">
+                <div className="mt-5 border-t border-border-subtle pt-4">
                   <Link
                     to="/layanan-surat"
-                    className="inline-flex min-h-[44px] items-center gap-2 text-base font-semibold text-primary-text underline-offset-4 hover:underline"
+                    className="inline-flex min-h-[40px] items-center gap-2 text-sm font-semibold text-primary-text underline-offset-4 hover:underline"
                   >
                     <FontAwesomeIcon
                       icon={faFileLines}
-                      className="h-4 w-4"
+                      className="h-3.5 w-3.5"
                       aria-hidden="true"
                     />
                     <span>Lihat daftar syarat layanan surat</span>
@@ -235,7 +221,7 @@ export default function Kontak() {
               </section>
             </div>
 
-            {/* Kolom Kanan: Peta Lokasi (Embed atau Placeholder) */}
+            {/* Kolom Kanan: Peta Lokasi */}
             <section
               aria-labelledby="judul-peta-desa"
               className="flex flex-col lg:col-span-6"
@@ -245,7 +231,7 @@ export default function Kontak() {
               </h2>
 
               {infoDesa.peta_embed_url ? (
-                <div className="card-surface h-full min-h-[340px] overflow-hidden rounded-2xl">
+                <div className="card-surface h-full min-h-[340px] overflow-hidden rounded-md">
                   <iframe
                     src={infoDesa.peta_embed_url}
                     title="Peta Lokasi Kantor Desa Tanjungsari"
@@ -255,25 +241,34 @@ export default function Kontak() {
                   />
                 </div>
               ) : (
-                <div
-                  role="img"
-                  aria-label="Placeholder peta lokasi Kantor Desa Tanjungsari"
-                  className="card-surface flex h-full min-h-[320px] w-full flex-col items-center justify-center rounded-2xl border-dashed border-border-strong p-8 text-center sm:min-h-[400px]"
-                >
-                  <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-primary-soft text-primary-text">
+                <div className="card-surface relative flex h-full min-h-[320px] w-full flex-col items-center justify-between overflow-hidden rounded-md p-8 text-center sm:min-h-[400px]">
+                  <div className="my-auto flex flex-col items-center">
                     <FontAwesomeIcon
                       icon={faMapLocationDot}
-                      className="h-7 w-7"
+                      className="h-7 w-7 text-primary-text"
                       aria-hidden="true"
                     />
+                    <p className="mt-3 text-lg font-bold text-content">
+                      Peta Lokasi &amp; Batas Desa Tanjungsari
+                    </p>
+                    <p className="mt-2 max-w-sm text-sm leading-relaxed text-content-muted">
+                      Peta interaktif lokasi balai desa beserta garis batas
+                      wilayah Desa Tanjungsari sedang disiapkan.
+                    </p>
+                    <Link
+                      to="/peta-desa"
+                      className="mt-5 inline-flex min-h-[42px] items-center gap-2 rounded border border-border-strong bg-surface px-4 py-2 text-sm font-semibold text-content transition-colors hover:bg-surface-subtle"
+                    >
+                      <span>Lihat halaman Peta Wilayah</span>
+                      <FontAwesomeIcon
+                        icon={faArrowRight}
+                        className="h-3.5 w-3.5 text-primary-text"
+                        aria-hidden="true"
+                      />
+                    </Link>
                   </div>
-                  <p className="mt-4 rounded-lg border border-border-subtle bg-surface-subtle px-4 py-2 text-base font-bold text-primary-text">
-                    [PETA: Lokasi Kantor Desa Tanjungsari]
-                  </p>
-                  <p className="mt-3 max-w-sm text-base leading-relaxed text-content-muted">
-                    Peta interaktif lokasi balai desa akan otomatis tampil di
-                    sini setelah tautan koordinat resmi dimasukkan ke data desa.
-                  </p>
+
+                  <VektorLanskapSawah className="-mx-8 -mb-8 w-[115%] max-w-none text-primary-text opacity-55" />
                 </div>
               )}
             </section>

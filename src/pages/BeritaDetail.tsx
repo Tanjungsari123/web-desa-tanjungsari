@@ -11,7 +11,6 @@ import {
 import type { BeritaItem } from '../lib/types';
 import { formatTanggalIndonesia, getBeritaById } from '../lib/berita';
 import { usePageMeta } from '../lib/seo';
-import DummyBadge from '../components/DummyBadge';
 import FotoDesa from '../components/FotoDesa';
 import StatusMuatData from '../components/StatusMuatData';
 
@@ -73,11 +72,11 @@ export default function BeritaDetail() {
       <div className="mb-6">
         <Link
           to="/berita"
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-border-strong bg-surface px-4 py-2 text-base font-semibold text-primary-text transition-colors hover:bg-surface-subtle active:bg-surface-muted"
+          className="inline-flex min-h-[42px] items-center gap-2 rounded border border-border-strong bg-surface px-3.5 py-1.5 text-sm font-semibold text-content transition-colors hover:bg-surface-subtle"
         >
           <FontAwesomeIcon
             icon={faArrowLeft}
-            className="h-4 w-4"
+            className="h-3.5 w-3.5 text-primary-text"
             aria-hidden="true"
           />
           <span>Kembali ke daftar berita</span>
@@ -89,7 +88,7 @@ export default function BeritaDetail() {
         <div
           role="status"
           aria-live="polite"
-          className="card-surface rounded-2xl p-10 text-center"
+          className="card-surface rounded-md p-10 text-center"
         >
           <div className="inline-flex items-center gap-3 text-base font-semibold text-primary-text">
             <FontAwesomeIcon
@@ -115,11 +114,11 @@ export default function BeritaDetail() {
           <div className="text-center">
             <Link
               to="/berita"
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary-hover active:bg-primary-active"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-hover"
             >
               <FontAwesomeIcon
                 icon={faArrowLeft}
-                className="h-4 w-4"
+                className="h-3.5 w-3.5"
                 aria-hidden="true"
               />
               <span>Lihat semua pengumuman</span>
@@ -127,23 +126,26 @@ export default function BeritaDetail() {
           </div>
         </div>
       ) : (
-        <article className="card-surface overflow-hidden rounded-2xl p-6 sm:p-10">
+        <article className="card-surface overflow-hidden rounded-md p-6 sm:p-10">
           <header className="border-b border-border-subtle pb-6">
-            <div className="flex flex-wrap items-center gap-3">
-              <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary-text">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-bold tracking-wider text-primary-text uppercase">
+              <span>Pengumuman Desa</span>
+              <span aria-hidden="true" className="text-border-strong">
+                &bull;
+              </span>
+              <span className="inline-flex items-center gap-1.5 font-semibold text-content-muted normal-case tracking-normal">
                 <FontAwesomeIcon
                   icon={faCalendarDays}
-                  className="h-4 w-4"
+                  className="h-3.5 w-3.5 text-primary-text"
                   aria-hidden="true"
                 />
                 <time dateTime={berita.dibuat_pada}>
                   {formatTanggalIndonesia(berita.dibuat_pada)}
                 </time>
               </span>
-              <DummyBadge />
             </div>
 
-            <h1 className="mt-4 text-2xl font-bold leading-tight tracking-tight text-content sm:text-3xl lg:text-4xl">
+            <h1 className="mt-3 text-2xl font-bold leading-tight tracking-tight text-content sm:text-3xl lg:text-4xl">
               {berita.judul}
             </h1>
           </header>
@@ -152,11 +154,10 @@ export default function BeritaDetail() {
             <div className="mt-7">
               <FotoDesa
                 src={berita.gambar_url}
-                alt={`Ilustrasi untuk ${berita.judul}`}
-                width={960}
-                height={540}
+                alt={berita.judul}
+                width={880}
+                height={520}
                 aspectClass="aspect-[16/9]"
-                labelPlaceholder="Foto pengumuman belum tersedia"
               />
             </div>
           )}
@@ -167,11 +168,10 @@ export default function BeritaDetail() {
             ))}
           </div>
 
-          {/* Tautan Bantuan Lanjutan */}
           <footer className="mt-10 flex flex-col gap-3 border-t border-border-subtle pt-6 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
             <Link
               to="/layanan-surat"
-              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-border-strong bg-surface px-4 py-2 text-base font-semibold text-content transition-colors hover:bg-surface-subtle active:bg-surface-muted"
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded border border-border-strong bg-surface px-4 py-2 text-sm font-semibold text-content transition-colors hover:bg-surface-subtle"
             >
               <FontAwesomeIcon
                 icon={faFileLines}
@@ -183,7 +183,7 @@ export default function BeritaDetail() {
 
             <Link
               to="/kontak"
-              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-primary px-5 py-2 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary-hover active:bg-primary-active"
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-hover"
             >
               <FontAwesomeIcon
                 icon={faComments}
