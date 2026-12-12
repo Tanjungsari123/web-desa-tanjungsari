@@ -1,0 +1,58 @@
+[
+  {
+    "id": 1,
+    "nama": "[Nama Kepala Desa]",
+    "jabatan": "Kepala Desa",
+    "urutan": 1,
+    "foto_url": null
+  },
+  {
+    "id": 2,
+    "nama": "[Nama Sekretaris Desa]",
+    "jabatan": "Sekretaris Desa",
+    "urutan": 2,
+    "foto_url": null
+  },
+  {
+    "id": 3,
+    "nama": "[Nama Kaur Tata Usaha & Umum]",
+    "jabatan": "Kaur Tata Usaha & Umum",
+    "urutan": 3,
+    "foto_url": null
+  },
+  {
+    "id": 4,
+    "nama": "[Nama Kaur Keuangan]",
+    "jabatan": "Kaur Keuangan",
+    "urutan": 4,
+    "foto_url": null
+  },
+  {
+    "id": 5,
+    "nama": "[Nama Kaur Perencanaan]",
+    "jabatan": "Kaur Perencanaan",
+    "urutan": 5,
+    "foto_url": null
+  },
+  {
+    "id": 6,
+    "nama": "[Nama Kasi Pemerintahan]",
+    "jabatan": "Kasi Pemerintahan",
+    "urutan": 6,
+    "foto_url": null
+  },
+  {
+    "id": 7,
+    "nama": "[Nama Kasi Kesejahteraan]",
+    "jabatan": "Kasi Kesejahteraan",
+    "urutan": 7,
+    "foto_url": null
+  },
+  {
+    "id": 8,
+    "nama": "[Nama Kasi Pelayanan]",
+    "jabatan": "Kasi Pelayanan",
+    "urutan": 8,
+    "foto_url": null
+  }
+]

@@ -26,6 +26,19 @@ export async function getBeritaTerbit(batas?: number): Promise<BeritaItem[]> {
 }
 
 /**
+ * Mengambil satu berita yang berstatus terbit berdasarkan ID.
+ * Mengembalikan `null` bila berita tidak ditemukan atau masih berupa draf.
+ */
+export async function getBeritaById(id: number): Promise<BeritaItem | null> {
+  if (!Number.isFinite(id) || id <= 0) {
+    return null;
+  }
+
+  const daftar = await getBeritaTerbit();
+  return daftar.find((item) => item.id === id) ?? null;
+}
+
+/**
  * Memformat tanggal ISO menjadi format bahasa Indonesia yang mudah dibaca,
  * misalnya: "10 Desember 2026".
  */

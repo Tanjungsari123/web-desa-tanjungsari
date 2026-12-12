@@ -2,7 +2,7 @@
   {
     "id": 1,
     "judul": "Jadwal Pelayanan Administrasi Surat Warga di Balai Desa Tanjungsari",
-    "isi": "Pemerintah Desa Tanjungsari membuka pelayanan pengurusan surat pengantar dan keterangan warga di [Lokasi Ruang Pelayanan Balai Desa] pada hari kerja pukul [Jam Pelayanan]. Warga dimohon membawa dokumen persyaratan lengkap agar proses pelayanan berjalan cepat.",
+    "isi": "Pemerintah Desa Tanjungsari membuka pelayanan pengurusan surat pengantar dan keterangan warga di [Lokasi Ruang Pelayanan Balai Desa] pada hari kerja pukul [Jam Pelayanan].\n\nWarga yang hendak mengurus dokumen administrasi dimohon memeriksa daftar berkas persyaratan terlebih dahulu melalui menu Layanan Surat agar proses verifikasi di loket pelayanan dapat berjalan lebih cepat dan tertib.\n\nApabila terdapat pertanyaan terkait kelengkapan berkas khusus, warga dapat menghubungi kontak WhatsApp resmi kantor desa pada jam pelayanan.",
     "gambar_url": null,
     "terbit": true,
     "dibuat_pada": "2026-12-10T08:00:00+07:00"
@@ -10,7 +10,7 @@
   {
     "id": 2,
     "judul": "Kerja Bakti Kebersihan Lingkungan dan Saluran Air Antar-RW",
-    "isi": "Dihimbau kepada seluruh warga Desa Tanjungsari untuk berpartisipasi dalam kegiatan kerja bakti pembersihan lingkungan pada hari [Hari Kegiatan] mulai pukul [Jam Mulai] di wilayah RW masing-masing.",
+    "isi": "Dihimbau kepada seluruh warga Desa Tanjungsari untuk berpartisipasi dalam kegiatan kerja bakti pembersihan lingkungan dan normalisasi saluran air menjelang musim penghujan.\n\nKegiatan akan dilaksanakan secara serentak pada hari [Hari Kegiatan] mulai pukul [Jam Mulai] hingga selesai di wilayah RW masing-masing di bawah koordinasi Ketua RT dan Ketua RW setempat.\n\nWarga diharapkan membawa peralatan kebersihan mandiri dari rumah masing-masing.",
     "gambar_url": null,
     "terbit": true,
     "dibuat_pada": "2026-12-07T09:00:00+07:00"
@@ -18,17 +18,33 @@
   {
     "id": 3,
     "judul": "Pelaksanaan Posyandu Rutin Balita dan Pemeriksaan Kesehatan Lansia",
-    "isi": "Kegiatan pelayanan kesehatan Posyandu bulanan akan dilaksanakan di [Lokasi Posyandu Dusun] sesuai jadwal tiap wilayah. Warga diharapkan membawa buku KIA atau kartu pemeriksaan.",
+    "isi": "Kegiatan pelayanan kesehatan masyarakat melalui Posyandu bulanan untuk penimbangan balita, pemberian makanan tambahan, serta pemeriksaan kesehatan lansia kembali dilaksanakan pada bulan ini.\n\nLokasi pelaksanaan bertempat di [Lokasi Posyandu Dusun] sesuai jadwal bergilir tiap kedusunan mulai pukul [Jam Kegiatan].\n\nPara orang tua diharapkan membawa buku KIA (Kesehatan Ibu dan Anak), sedangkan warga lansia cukup membawa kartu identitas atau kartu pemeriksaan rutin.",
     "gambar_url": null,
     "terbit": true,
     "dibuat_pada": "2026-12-03T08:30:00+07:00"
   },
   {
     "id": 4,
-    "judul": "Pendataan Pembaruan Data produk UMKM dan Potensi Lokal Desa",
-    "isi": "Bagi warga pelaku usaha mikro dan kerajinan rumah tangga di Desa Tanjungsari yang ingin didata dalam direktori desa, silakan menghubungi perangkat wilayah atau datang ke kantor desa pada jam kerja.",
+    "judul": "Pendataan Pembaruan Produk UMKM dan Potensi Lokal Desa Tanjungsari",
+    "isi": "Pemerintah Desa Tanjungsari sedang melakukan pembaruan data pelaku Usaha Mikro, Kecil, dan Menengah (UMKM), produk olahan pangan, pertanian, serta kerajinan warga.\n\nPendataan ini bertujuan memetakan potensi ekonomi lokal desa agar lebih mudah dikenalkan kepada masyarakat luas maupun program pendampingan dari kecamatan dan kabupaten.\n\nBagi warga pemilik usaha yang belum tercatat, silakan menyampaikan informasi jenis usaha ke perangkat wilayah masing-masing atau datang langsung ke kantor desa pada jam kerja.",
     "gambar_url": null,
     "terbit": true,
     "dibuat_pada": "2026-11-28T10:00:00+07:00"
+  },
+  {
+    "id": 5,
+    "judul": "Musyawarah Perencanaan Kegiatan Pembangunan Lingkungan Dusun",
+    "isi": "Pemerintah Desa Tanjungsari mengundang perwakilan tokoh masyarakat, pengurus RT/RW, kader PKK, dan pemuda dalam pertemuan penjaringan aspirasi pembangunan lingkungan dusun yang akan diselenggarakan di [Aula Balai Desa Tanjungsari] pada tanggal [Tanggal Kegiatan].\n\nMasukan dari tiap wilayah akan dihimpun sebagai bahan penyusunan prioritas kerja tahun anggaran berikutnya.",
+    "gambar_url": null,
+    "terbit": true,
+    "dibuat_pada": "2026-11-20T13:00:00+07:00"
+  },
+  {
+    "id": 6,
+    "judul": "[Draf Contoh] Rencana Jadwal Kegiatan Bulan Depan",
+    "isi": "Item ini berstatus terbit = false untuk memastikan draf internal tidak tampil di halaman publik.",
+    "gambar_url": null,
+    "terbit": false,
+    "dibuat_pada": "2026-12-11T10:00:00+07:00"
   }
 ]

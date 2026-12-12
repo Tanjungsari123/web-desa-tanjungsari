@@ -23,5 +23,29 @@ export interface InfoDesa {
   alamat_kantor: string;
   jam_pelayanan: string;
   nomor_whatsapp: string;
+  peta_embed_url: string | null;
   terakhir_diperbarui: string;
+}
+
+export interface ProfilDesa {
+  sejarah: string[];
+  visi: string;
+  misi: string[];
+}
+
+export interface PerangkatDesaItem {
+  id: number;
+  nama: string;
+  jabatan: string;
+  urutan: number;
+  foto_url: string | null;
+}
+
+export interface LayananSuratItem {
+  id: number;
+  nama_surat: string;
+  deskripsi: string;
+  persyaratan: string[];
+  catatan?: string;
+  urutan: number;
 }

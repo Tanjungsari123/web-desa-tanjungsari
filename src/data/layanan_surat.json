@@ -1,0 +1,67 @@
+[
+  {
+    "id": 1,
+    "nama_surat": "Surat Pengantar KTP-el dan Kartu Keluarga (KK)",
+    "deskripsi": "Pengantar desa untuk perekaman baru, pembaruan data, atau penggantian KTP-el dan KK.",
+    "persyaratan": [
+      "Surat pengantar dari RT dan RW setempat.",
+      "Fotokopi Kartu Keluarga (KK) lama atau KK orang tua.",
+      "Fotokopi Akta Kelahiran atau ijazah terakhir (untuk perekaman baru atau perbaikan data).",
+      "Surat keterangan kehilangan dari kepolisian (khusus penggantian dokumen yang hilang)."
+    ],
+    "catatan": "Pastikan penulisan nama dan tanggal lahir pada dokumen pendukung sudah sesuai.",
+    "urutan": 1
+  },
+  {
+    "id": 2,
+    "nama_surat": "Surat Keterangan Tidak Mampu (SKTM)",
+    "deskripsi": "Keterangan bagi warga yang membutuhkan keringanan biaya pendidikan, kesehatan, atau bantuan sosial.",
+    "persyaratan": [
+      "Surat pengantar dari RT dan RW setempat.",
+      "Fotokopi KTP-el pemohon atau orang tua/wali.",
+      "Fotokopi Kartu Keluarga (KK).",
+      "Keterangan tujuan penggunaan SKTM (misalnya nama sekolah, kampus, atau fasilitas kesehatan)."
+    ],
+    "catatan": "Verifikasi lapangan atau konfirmasi perangkat wilayah dapat dilakukan sesuai ketentuan desa.",
+    "urutan": 2
+  },
+  {
+    "id": 3,
+    "nama_surat": "Surat Keterangan Usaha (SKU)",
+    "deskripsi": "Keterangan resmi kepemilikan usaha warga di wilayah Desa Tanjungsari.",
+    "persyaratan": [
+      "Surat pengantar dari RT dan RW lokasi tempat usaha.",
+      "Fotokopi KTP-el pemohon yang masih berlaku.",
+      "Fotokopi Kartu Keluarga (KK).",
+      "Informasi jenis usaha, nama usaha (bila ada), dan alamat lokasi usaha di desa."
+    ],
+    "catatan": "Pemohon diharapkan membawa foto tempat atau produk usaha jika diperlukan petugas pelayanan.",
+    "urutan": 3
+  },
+  {
+    "id": 4,
+    "nama_surat": "Surat Keterangan Domisili",
+    "deskripsi": "Keterangan tempat tinggal warga atau kedudukan lembaga/kelompok di wilayah desa.",
+    "persyaratan": [
+      "Surat pengantar dari RT dan RW setempat.",
+      "Fotokopi KTP-el dan Kartu Keluarga (KK) pemohon.",
+      "Pasfoto ukuran 3x4 (1 lembar) apabila disyaratkan oleh instansi tujuan."
+    ],
+    "catatan": "Untuk domisili penduduk pendatang sementara, sertakan identitas asal dan konfirmasi pemilik tempat tinggal.",
+    "urutan": 4
+  },
+  {
+    "id": 5,
+    "nama_surat": "Surat Pengantar Nikah (Model N1–N4)",
+    "deskripsi": "Berkas pengantar dari desa untuk pendaftaran pernikahan ke Kantor Urusan Agama (KUA).",
+    "persyaratan": [
+      "Surat pengantar dari RT dan RW setempat.",
+      "Fotokopi KTP-el dan Kartu Keluarga (KK) calon pengantin serta kedua orang tua.",
+      "Fotokopi Akta Kelahiran dan ijazah terakhir calon pengantin.",
+      "Pasfoto latar biru ukuran 2x3 (4 lembar) dan 4x6 (2 lembar).",
+      "Akta cerai atau surat kematian pasangan terdahulu (bagi yang berstatus duda/janda)."
+    ],
+    "catatan": "Sebaiknya diajukan paling lambat 14 hari kerja sebelum rencana pendaftaran ke KUA.",
+    "urutan": 5
+  }
+]
