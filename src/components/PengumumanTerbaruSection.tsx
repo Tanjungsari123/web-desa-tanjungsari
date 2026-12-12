@@ -108,20 +108,25 @@ export default function PengumumanTerbaruSection({
                 </div>
 
                 <h3 className="mt-4 text-xl font-bold leading-snug text-content sm:text-2xl">
-                  {pengumumanUtama.judul}
+                  <Link
+                    to={`/berita/${pengumumanUtama.id}`}
+                    className="transition-colors hover:text-primary"
+                  >
+                    {pengumumanUtama.judul}
+                  </Link>
                 </h3>
 
-                <p className="mt-3 text-base leading-relaxed text-content-muted">
-                  {pengumumanUtama.isi}
+                <p className="mt-3 line-clamp-4 text-base leading-relaxed text-content-muted">
+                  {pengumumanUtama.isi.replace(/\s+/g, ' ').trim()}
                 </p>
               </div>
 
               <div className="mt-6 border-t border-border-subtle pt-4">
                 <Link
-                  to="/berita"
+                  to={`/berita/${pengumumanUtama.id}`}
                   className="inline-flex min-h-[44px] items-center gap-2 text-base font-semibold text-primary transition-colors hover:text-primary-dark"
                 >
-                  <span>Baca di halaman Berita</span>
+                  <span>Baca selengkapnya</span>
                   <FontAwesomeIcon
                     icon={faArrowRight}
                     className="h-4 w-4"
@@ -146,7 +151,7 @@ export default function PengumumanTerbaruSection({
                   {daftarPengumumanLain.map((item) => (
                     <li key={item.id} className="py-3.5 first:pt-2 last:pb-1">
                       <Link
-                        to="/berita"
+                        to={`/berita/${item.id}`}
                         className="group block min-h-[44px] rounded-lg py-1 transition-colors"
                       >
                         <div className="flex items-center gap-1.5 text-sm font-medium text-content-muted">
