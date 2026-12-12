@@ -2,7 +2,6 @@ import { Link } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faFileLines, faPhone } from '@fortawesome/free-solid-svg-icons';
 import FotoDesa from './FotoDesa';
-import { VektorLanskapSawah } from './VektorPedesaan';
 
 interface HeroBerandaProps {
   deskripsi: string;
@@ -12,9 +11,6 @@ interface HeroBerandaProps {
 export default function HeroBeranda({ deskripsi, fotoUrl }: HeroBerandaProps) {
   return (
     <section className="bg-pattern-topo relative overflow-hidden border-b border-border-subtle bg-surface">
-      {/* Ornamen Vektor Siluet Pedesaan di Tepi Bawah Hero */}
-      <VektorLanskapSawah className="absolute right-0 bottom-0 w-[520px] max-w-full text-primary-text opacity-60 lg:w-[620px]" />
-
       <div className="relative mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-18 lg:px-8 lg:py-22">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Kolom Teks & Aksi */}

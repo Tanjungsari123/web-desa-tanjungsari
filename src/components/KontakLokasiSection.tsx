@@ -10,7 +10,6 @@ import {
 import type { InfoDesa } from '../lib/types';
 import { buatTautanWhatsApp } from '../lib/infoDesa';
 import StatusMuatData from './StatusMuatData';
-import { VektorLanskapSawah } from './VektorPedesaan';
 
 interface KontakLokasiSectionProps {
   infoDesa: InfoDesa | null;
@@ -152,35 +151,31 @@ export default function KontakLokasiSection({
                   />
                 </div>
               ) : (
-                <div className="card-surface relative flex h-full min-h-[280px] w-full flex-col items-center justify-between overflow-hidden rounded-md p-6 text-center sm:min-h-[320px] sm:p-8">
-                  <div className="my-auto flex flex-col items-center">
+                <div className="card-surface flex h-full min-h-[280px] w-full flex-col items-center justify-center rounded-md p-6 text-center sm:min-h-[320px] sm:p-8">
+                  <FontAwesomeIcon
+                    icon={faMapLocationDot}
+                    className="h-6 w-6 text-primary-text"
+                    aria-hidden="true"
+                  />
+                  <p className="mt-3 text-base font-bold text-content">
+                    Peta Wilayah &amp; Balai Desa Tanjungsari
+                  </p>
+                  <p className="mt-1.5 max-w-sm text-sm leading-relaxed text-content-muted">
+                    Peta batas wilayah desa dan titik fasilitas umum sedang
+                    disiapkan. Koordinat balai desa akan diverifikasi bersama
+                    perangkat desa.
+                  </p>
+                  <Link
+                    to="/peta-desa"
+                    className="mt-4 inline-flex min-h-[40px] items-center gap-2 rounded border border-border-strong bg-surface px-4 py-1.5 text-sm font-semibold text-content transition-colors hover:bg-surface-subtle"
+                  >
+                    <span>Buka halaman Peta Wilayah</span>
                     <FontAwesomeIcon
-                      icon={faMapLocationDot}
-                      className="h-6 w-6 text-primary-text"
+                      icon={faArrowRight}
+                      className="h-3.5 w-3.5 text-primary-text"
                       aria-hidden="true"
                     />
-                    <p className="mt-3 text-base font-bold text-content">
-                      Peta Wilayah &amp; Balai Desa Tanjungsari
-                    </p>
-                    <p className="mt-1.5 max-w-sm text-sm leading-relaxed text-content-muted">
-                      Peta batas wilayah desa dan titik fasilitas umum sedang
-                      disiapkan. Koordinat balai desa akan diverifikasi bersama
-                      perangkat desa.
-                    </p>
-                    <Link
-                      to="/peta-desa"
-                      className="mt-4 inline-flex min-h-[40px] items-center gap-2 rounded border border-border-strong bg-surface px-4 py-1.5 text-sm font-semibold text-content transition-colors hover:bg-surface-subtle"
-                    >
-                      <span>Buka halaman Peta Wilayah</span>
-                      <FontAwesomeIcon
-                        icon={faArrowRight}
-                        className="h-3.5 w-3.5 text-primary-text"
-                        aria-hidden="true"
-                      />
-                    </Link>
-                  </div>
-
-                  <VektorLanskapSawah className="-mx-8 -mb-8 w-[115%] max-w-none text-primary-text opacity-55" />
+                  </Link>
                 </div>
               )}
             </div>

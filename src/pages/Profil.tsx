@@ -7,7 +7,6 @@ import {
 } from '../lib/profil';
 import { usePageMeta } from '../lib/seo';
 import StatusMuatData from '../components/StatusMuatData';
-import { VektorLanskapSawah } from '../components/VektorPedesaan';
 
 export default function Profil() {
   usePageMeta(
@@ -61,9 +60,8 @@ export default function Profil() {
   return (
     <div>
       {/* Kepala Halaman */}
-      <section className="bg-pattern-anyaman relative overflow-hidden border-b border-border-subtle bg-surface">
-        <VektorLanskapSawah className="absolute right-0 bottom-0 hidden w-[460px] text-primary-text opacity-45 md:block" />
-        <div className="relative mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+      <section className="bg-pattern-anyaman border-b border-border-subtle bg-surface">
+        <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
           <p className="kicker-editorial">Tentang Desa</p>
           <h1 className="mt-3 text-3xl font-bold tracking-tight text-content sm:text-4xl lg:text-[2.65rem]">
             Profil Desa Tanjungsari
