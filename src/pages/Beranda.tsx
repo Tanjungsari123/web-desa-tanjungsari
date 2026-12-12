@@ -1,24 +1,113 @@
-import { useEffect } from 'react';
+import { useCallback, useEffect, useState } from 'react';
+import type { BeritaItem, InfoDesa, StatistikDesa } from '../lib/types';
+import { getBeritaTerbit } from '../lib/berita';
+import { getStatistikDesa } from '../lib/statistik';
+import { getInfoDesa } from '../lib/infoDesa';
+import HeroBeranda from '../components/HeroBeranda';
+import AksesCepatSection from '../components/AksesCepatSection';
+import PengumumanTerbaruSection from '../components/PengumumanTerbaruSection';
+import DesaDalamAngkaSection from '../components/DesaDalamAngkaSection';
+import KontakLokasiSection from '../components/KontakLokasiSection';
+
+const DESKRIPSI_HERO_DEFAULT =
+  'Pusat informasi resmi, pengumuman kegiatan warga, dan panduan persyaratan layanan surat Pemerintah Desa Tanjungsari, Kecamatan Sukaresik, Kabupaten Tasikmalaya.';
 
 export default function Beranda() {
+  const [daftarBerita, setDaftarBerita] = useState<BeritaItem[]>([]);
+  const [memuatBerita, setMemuatBerita] = useState(true);
+  const [galatBerita, setGalatBerita] = useState<string | null>(null);
+
+  const [statistik, setStatistik] = useState<StatistikDesa | null>(null);
+  const [memuatStatistik, setMemuatStatistik] = useState(true);
+  const [galatStatistik, setGalatStatistik] = useState<string | null>(null);
+
+  const [infoDesa, setInfoDesa] = useState<InfoDesa | null>(null);
+  const [memuatInfo, setMemuatInfo] = useState(true);
+  const [galatInfo, setGalatInfo] = useState<string | null>(null);
+
   useEffect(() => {
     document.title = 'Beranda — Desa Tanjungsari';
   }, []);
 
+  const muatBerita = useCallback(async () => {
+    setMemuatBerita(true);
+    setGalatBerita(null);
+    try {
+      const data = await getBeritaTerbit(4);
+      setDaftarBerita(data);
+    } catch {
+      setGalatBerita(
+        'Pengumuman terbaru tidak dapat dimuat saat ini. Silakan coba muat ulang.',
+      );
+    } finally {
+      setMemuatBerita(false);
+    }
+  }, []);
+
+  const muatStatistik = useCallback(async () => {
+    setMemuatStatistik(true);
+    setGalatStatistik(null);
+    try {
+      const data = await getStatistikDesa();
+      setStatistik(data);
+    } catch {
+      setGalatStatistik(
+        'Data statistik penduduk tidak dapat dimuat saat ini. Silakan coba muat ulang.',
+      );
+    } finally {
+      setMemuatStatistik(false);
+    }
+  }, []);
+
+  const muatInfoDesa = useCallback(async () => {
+    setMemuatInfo(true);
+    setGalatInfo(null);
+    try {
+      const data = await getInfoDesa();
+      setInfoDesa(data);
+    } catch {
+      setGalatInfo(
+        'Informasi alamat dan kontak kantor desa gagal dimuat. Silakan coba muat ulang.',
+      );
+    } finally {
+      setMemuatInfo(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    void muatBerita();
+    void muatStatistik();
+    void muatInfoDesa();
+  }, [muatBerita, muatStatistik, muatInfoDesa]);
+
   return (
-    <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
-      <div className="rounded-2xl border border-border-subtle bg-white p-8 shadow-xs sm:p-10">
-        <span className="inline-block rounded-full bg-primary-light px-3 py-1 text-sm font-semibold text-primary">
-          Portal Resmi Desa
-        </span>
-        <h1 className="mt-3 text-3xl font-bold tracking-tight text-content sm:text-4xl">
-          Beranda
-        </h1>
-        <p className="mt-4 max-w-2xl text-base text-content-muted">
-          Halaman Beranda Desa Tanjungsari telah siap. Konten utama beranda akan
-          ditambahkan pada tahap berikutnya.
-        </p>
-      </div>
-    </section>
+    <div>
+      <HeroBeranda
+        deskripsi={infoDesa?.deskripsi_hero ?? DESKRIPSI_HERO_DEFAULT}
+      />
+
+      <AksesCepatSection />
+
+      <PengumumanTerbaruSection
+        daftarBerita={daftarBerita}
+        sedangMemuat={memuatBerita}
+        pesanGalat={galatBerita}
+        onMuatUlang={muatBerita}
+      />
+
+      <DesaDalamAngkaSection
+        statistik={statistik}
+        sedangMemuat={memuatStatistik}
+        pesanGalat={galatStatistik}
+        onMuatUlang={muatStatistik}
+      />
+
+      <KontakLokasiSection
+        infoDesa={infoDesa}
+        sedangMemuat={memuatInfo}
+        pesanGalat={galatInfo}
+        onMuatUlang={muatInfoDesa}
+      />
+    </div>
   );
 }

@@ -1,4 +1,7 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import type { InfoDesa } from '../lib/types';
+import { getInfoDesa } from '../lib/infoDesa';
 
 const TAUTAN_CEPAT = [
   { label: 'Beranda', path: '/' },
@@ -9,6 +12,23 @@ const TAUTAN_CEPAT = [
 ];
 
 export default function Footer() {
+  const [infoDesa, setInfoDesa] = useState<InfoDesa | null>(null);
+
+  useEffect(() => {
+    getInfoDesa()
+      .then((data) => setInfoDesa(data))
+      .catch(() => {
+        setInfoDesa(null);
+      });
+  }, []);
+
+  const alamat =
+    infoDesa?.alamat_kantor ?? '[Alamat Kantor Desa Tanjungsari]';
+  const jamPelayanan =
+    infoDesa?.jam_pelayanan ?? '[Jam Pelayanan Desa]';
+  const terakhirDiperbarui =
+    infoDesa?.terakhir_diperbarui ?? '[TANGGAL]';
+
   return (
     <footer className="mt-auto border-t border-primary/20 bg-primary-dark text-white">
       <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
@@ -53,22 +73,25 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Kolom 3: Informasi Kantor (Placeholder) */}
+          {/* Kolom 3: Informasi Kantor */}
           <div>
             <h2 className="text-base font-bold tracking-wide text-surface-cream">
               Kantor Desa
             </h2>
-            <div className="mt-3 space-y-2 text-base text-surface-cream/85">
-              <p>[Alamat Kantor Desa Tanjungsari]</p>
-              <p>Jam pelayanan: [Jam Pelayanan Desa]</p>
+            <div className="mt-3 space-y-2 break-words text-base text-surface-cream/85">
+              <p>{alamat}</p>
+              <p>Jam pelayanan: {jamPelayanan}</p>
             </div>
           </div>
         </div>
 
-        <div className="mt-8 border-t border-white/15 pt-6 text-sm text-surface-cream/75">
+        <div className="mt-8 flex flex-col gap-2 border-t border-white/15 pt-6 text-sm text-surface-cream/80 sm:flex-row sm:items-center sm:justify-between">
           <p>
             &copy; Pemerintah Desa Tanjungsari, Kecamatan Sukaresik, Kabupaten
             Tasikmalaya.
+          </p>
+          <p className="font-medium text-surface-cream">
+            Terakhir diperbarui: {terakhirDiperbarui}
           </p>
         </div>
       </div>

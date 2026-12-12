@@ -28,26 +28,26 @@ export default function Header() {
         <Link
           to="/"
           onClick={tutupMenu}
-          className="flex min-h-[44px] items-center gap-3 rounded-lg py-1 pr-2 transition-opacity hover:opacity-90"
+          className="flex min-h-[44px] min-w-0 items-center gap-3 rounded-lg py-1 pr-2 transition-opacity hover:opacity-90"
         >
           <div
             aria-label="Placeholder Logo Desa Tanjungsari"
-            className="flex h-11 min-w-[56px] items-center justify-center rounded-xl border border-primary/30 bg-primary-light px-2.5 text-xs font-bold tracking-wider text-primary"
+            className="flex h-11 min-w-[56px] shrink-0 items-center justify-center rounded-xl border border-primary/30 bg-primary-light px-2.5 text-xs font-bold tracking-wider text-primary"
           >
             [LOGO]
           </div>
-          <div>
-            <span className="block text-lg font-bold leading-tight text-content sm:text-xl">
+          <div className="min-w-0">
+            <span className="block truncate text-lg font-bold leading-tight text-content sm:text-xl">
               Desa Tanjungsari
             </span>
-            <span className="block text-xs font-medium text-content-muted">
+            <span className="block truncate text-xs font-medium text-content-muted">
               Kec. Sukaresik, Kab. Tasikmalaya
             </span>
           </div>
         </Link>
 
         {/* Navigasi Desktop */}
-        <nav aria-label="Navigasi utama" className="hidden md:flex md:items-center md:gap-1.5">
+        <nav aria-label="Navigasi utama" className="hidden lg:flex lg:items-center lg:gap-1.5">
           {MENU_NAVIGASI.map((item) => (
             <NavLink
               key={item.path}
@@ -66,13 +66,13 @@ export default function Header() {
           ))}
         </nav>
 
-        {/* Tombol Menu di HP */}
+        {/* Tombol Menu di HP & Tablet */}
         <button
           type="button"
           onClick={() => setMenuTerbuka((prev) => !prev)}
           aria-expanded={menuTerbuka}
           aria-controls="menu-utama-mobile"
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-border-subtle bg-surface-card px-3.5 text-base font-semibold text-content transition-colors hover:bg-primary-light md:hidden"
+          className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-lg border border-border-subtle bg-surface-card px-3.5 text-base font-semibold text-content transition-colors hover:bg-primary-light lg:hidden"
         >
           <FontAwesomeIcon
             icon={menuTerbuka ? faXmark : faBars}
@@ -83,12 +83,12 @@ export default function Header() {
         </button>
       </div>
 
-      {/* Daftar Menu di HP */}
+      {/* Daftar Menu di HP & Tablet */}
       {menuTerbuka && (
         <nav
           id="menu-utama-mobile"
           aria-label="Navigasi utama perangkat seluler"
-          className="border-t border-border-subtle bg-white px-4 py-3 shadow-md md:hidden"
+          className="border-t border-border-subtle bg-white px-4 py-3 shadow-md lg:hidden"
         >
           <ul className="flex flex-col gap-1.5">
             {MENU_NAVIGASI.map((item) => (
