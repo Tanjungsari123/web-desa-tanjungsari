@@ -20,6 +20,7 @@ export interface InfoDesa {
   kecamatan: string;
   kabupaten: string;
   deskripsi_hero: string;
+  foto_hero_url?: string | null;
   alamat_kantor: string;
   jam_pelayanan: string;
   nomor_whatsapp: string;

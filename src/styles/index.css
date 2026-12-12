@@ -1,51 +1,239 @@
 @import "tailwindcss";
 
 /*
- * Variabel palet warna awal Desa Tanjungsari.
- * Mudah diganti di satu tempat saat penyesuaian desain (Tahap 3).
+ * Design Tokens Website Resmi Desa Tanjungsari
+ * Struktur 60-30-10 + Skala Brand Sage (50–950) + Netral Bertint + Adaptive Dark Mode
+ * Memenuhi rasio kontras WCAG 2.2 AA (>= 4.5:1 teks normal, >= 3:1 teks besar & batas UI).
  */
 :root {
-  --color-desa-hijau: #2F5D3A;
-  --color-desa-hijau-gelap: #1E3D26;
-  --color-desa-hijau-muda: #E8F0EA;
-  --color-desa-krem: #F6F1E7;
-  --color-desa-krem-terang: #FCF9F4;
-  --color-desa-teks: #1F2A22;
-  --color-desa-teks-sekunder: #4A5A4E;
-  --color-desa-aksen: #C2571A;
-  --color-desa-aksen-gelap: #A14512;
-  --color-desa-garis: #D8DFD8;
+  color-scheme: light dark;
+
+  /* Skala Warna Brand (Sage / Hijau Hutan Desa) */
+  --brand-50: oklch(0.968 0.012 152);
+  --brand-100: oklch(0.932 0.022 152);
+  --brand-200: oklch(0.868 0.04 152);
+  --brand-300: oklch(0.775 0.062 152);
+  --brand-400: oklch(0.67 0.08 152);
+  --brand-500: oklch(0.555 0.086 152);
+  --brand-600: oklch(0.46 0.082 152);
+  --brand-700: oklch(0.39 0.072 152);
+  --brand-800: oklch(0.32 0.06 152);
+  --brand-900: oklch(0.25 0.048 152);
+  --brand-950: oklch(0.18 0.036 152);
+
+  /* Mode Terang (Default 60-30-10) */
+  --bg: #FAFBF9;                  /* 60% Latar utama off-white bertint sage */
+  --surface: #FFFFFF;             /* 30% Permukaan kartu & header */
+  --surface-subtle: #F1F5F2;      /* 30% Seksi bergantian & area sekunder */
+  --surface-muted: #E6EDE8;       /* Permukaan interaktif lembut */
+  --text: #131B16;                /* Teks utama kontras tinggi */
+  --muted: #4B5B51;               /* Teks sekunder (>= 4.5:1 di atas putih & subtle) */
+  --border: #DCE4DE;              /* Garis batas kartu tipis */
+  --border-strong: #6E8275;       /* Batas kontrol UI (>= 3:1) */
+
+  /* 10% Warna Aksi Utama & Aksen Terkendali */
+  --primary: #1F5137;
+  --primary-hover: #173D29;
+  --primary-active: #102B1D;
+  --primary-foreground: #FFFFFF;
+  --primary-soft: #E9F2EC;
+  --primary-text: #1A4730;
+
+  --accent: #A94B17;
+  --accent-soft: #FDF1E8;
+  --accent-text: #8C3D12;
+
+  /* Footer Institusional */
+  --footer-bg: #12241A;
+  --footer-text: #F1F5F2;
+  --footer-muted: #C2D0C7;
+  --footer-border: rgba(241, 245, 242, 0.16);
+
+  /* Warna Semantik Khusus Status (bukan dekorasi) */
+  --status-success-bg: #ECFDF3;
+  --status-success-border: #86EFAC;
+  --status-success-text: #166534;
+
+  --status-warning-bg: #FFFBEB;
+  --status-warning-border: #FCD34D;
+  --status-warning-text: #92400E;
+
+  --status-error-bg: #FEF2F2;
+  --status-error-border: #FCA5A5;
+  --status-error-text: #991B1B;
+
+  --status-info-bg: #EFF6FF;
+  --status-info-border: #93C5FD;
+  --status-info-text: #1E40AF;
+
+  /* Bayangan Difus Ringan */
+  --shadow-card: 0 1px 2px rgba(19, 27, 22, 0.04), 0 4px 16px rgba(19, 27, 22, 0.03);
+  --shadow-elevated: 0 4px 20px rgba(19, 27, 22, 0.06), 0 1px 3px rgba(19, 27, 22, 0.04);
+
+  /* Tipografi */
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, sans-serif;
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0F1411;
+    --surface: #171E1A;
+    --surface-subtle: #1D2621;
+    --surface-muted: #26312B;
+    --text: #F1F5F2;
+    --muted: #A4B5AA;
+    --border: #2B362F;
+    --border-strong: #647A6C;
+
+    /* Saturasi aksen diturunkan agar nyaman dibaca pada latar gelap */
+    --primary: #4EA879;
+    --primary-hover: #63BA8D;
+    --primary-active: #3D9467;
+    --primary-foreground: #08120C;
+    --primary-soft: #1B2D23;
+    --primary-text: #7AD1A3;
+
+    --accent: #DF8A52;
+    --accent-soft: #2B1E17;
+    --accent-text: #F0AC7E;
+
+    --footer-bg: #0A0F0C;
+    --footer-text: #F1F5F2;
+    --footer-muted: #A9BAB0;
+    --footer-border: rgba(241, 245, 242, 0.12);
+
+    --status-success-bg: #11261A;
+    --status-success-border: #2A6F45;
+    --status-success-text: #86EFAC;
+
+    --status-warning-bg: #292011;
+    --status-warning-border: #855A16;
+    --status-warning-text: #FCD34D;
+
+    --status-error-bg: #2B1517;
+    --status-error-border: #993232;
+    --status-error-text: #FCA5A5;
+
+    --status-info-bg: #142033;
+    --status-info-border: #2E5A9E;
+    --status-info-text: #93C5FD;
+
+    --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.28);
+    --shadow-elevated: 0 8px 28px rgba(0, 0, 0, 0.36);
+  }
 }
 
 @theme inline {
-  --color-primary: var(--color-desa-hijau);
-  --color-primary-dark: var(--color-desa-hijau-gelap);
-  --color-primary-light: var(--color-desa-hijau-muda);
-  --color-surface-cream: var(--color-desa-krem);
-  --color-surface-card: var(--color-desa-krem-terang);
-  --color-content: var(--color-desa-teks);
-  --color-content-muted: var(--color-desa-teks-sekunder);
-  --color-accent: var(--color-desa-aksen);
-  --color-accent-dark: var(--color-desa-aksen-gelap);
-  --color-border-subtle: var(--color-desa-garis);
+  --color-canvas: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-surface-muted: var(--surface-muted);
+  --color-content: var(--text);
+  --color-content-muted: var(--muted);
+  --color-border-subtle: var(--border);
+  --color-border-strong: var(--border-strong);
+
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-active: var(--primary-active);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-text: var(--primary-text);
+
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-text: var(--accent-text);
+
+  --color-footer-bg: var(--footer-bg);
+  --color-footer-text: var(--footer-text);
+  --color-footer-muted: var(--footer-muted);
+
+  --color-status-success-bg: var(--status-success-bg);
+  --color-status-success-border: var(--status-success-border);
+  --color-status-success-text: var(--status-success-text);
+
+  --color-status-warning-bg: var(--status-warning-bg);
+  --color-status-warning-border: var(--status-warning-border);
+  --color-status-warning-text: var(--status-warning-text);
+
+  --color-status-error-bg: var(--status-error-bg);
+  --color-status-error-border: var(--status-error-border);
+  --color-status-error-text: var(--status-error-text);
+
+  --color-status-info-bg: var(--status-info-bg);
+  --color-status-info-border: var(--status-info-border);
+  --color-status-info-text: var(--status-info-text);
+
+  --font-sans: var(--font-sans);
+  --font-display: var(--font-display);
 }
 
 @layer base {
   html {
     font-size: 16px;
     scroll-behavior: smooth;
+    background-color: var(--bg);
+    color: var(--text);
   }
 
   body {
     min-height: 100vh;
     overflow-x: hidden;
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-      "Helvetica Neue", Arial, sans-serif;
-    line-height: 1.6;
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    line-height: 1.65;
+  }
+
+  h1,
+  h2,
+  .font-editorial {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
   }
 
   :focus-visible {
-    outline: 3px solid var(--color-desa-aksen);
-    outline-offset: 2px;
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+}
+
+.card-surface {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+}
+
+.card-elevated {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-elevated);
+}
+
+/* Gerak masuk halus untuk elemen utama */
+@keyframes revealUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reveal-up {
+  animation: revealUp 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal-up {
+    animation: none;
   }
 }
