@@ -34,12 +34,38 @@ export interface ProfilDesa {
   misi: string[];
 }
 
+export type KategoriJabatanPerangkat =
+  | 'kepala_desa'
+  | 'sekretariat'
+  | 'pelaksana_teknis'
+  | 'kewilayahan';
+
 export interface PerangkatDesaItem {
   id: number;
   nama: string;
   jabatan: string;
+  kategori_jabatan: KategoriJabatanPerangkat;
+  masa_jabatan: string;
+  tupoksi: string[];
   urutan: number;
   foto_url: string | null;
+}
+
+export interface PengurusLembagaItem {
+  jabatan: string;
+  nama: string;
+}
+
+export interface LembagaDesaItem {
+  id: number;
+  singkatan: string;
+  nama_lembaga: string;
+  kategori: string;
+  deskripsi: string;
+  tugas_pokok: string[];
+  pengurus: PengurusLembagaItem[];
+  jadwal_pelayanan: string;
+  urutan: number;
 }
 
 export interface LayananSuratItem {

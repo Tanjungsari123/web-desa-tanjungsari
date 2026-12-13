@@ -1,11 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { PerangkatDesaItem, ProfilDesa } from '../lib/types';
-import {
-  ambilInisialPerangkat,
-  getPerangkatDesa,
-  getProfilDesa,
-} from '../lib/profil';
+import { getPerangkatDesa, getProfilDesa } from '../lib/profil';
 import { usePageMeta } from '../lib/seo';
+import BaganPerangkatDesa from '../components/BaganPerangkatDesa';
 import StatusMuatData from '../components/StatusMuatData';
 
 export default function Profil() {
@@ -184,23 +181,24 @@ export default function Profil() {
           </>
         )}
 
-        {/* Bagian Daftar Perangkat Desa (disiapkan menjadi Bagan Pohon pada Tahap 4) */}
+        {/* Bagian Struktur Organisasi & Bagan Pohon Perangkat Desa */}
         <section
           id="perangkat-desa"
           aria-labelledby="judul-perangkat-desa"
           className="scroll-mt-24"
         >
-          <div className="mb-8 max-w-[65ch]">
+          <div className="mb-8 max-w-[68ch]">
             <p className="kicker-editorial">Pemerintahan Desa</p>
             <h2
               id="judul-perangkat-desa"
               className="mt-2.5 text-2xl font-bold tracking-tight text-content sm:text-3xl"
             >
-              Perangkat Desa
+              Struktur Organisasi Perangkat Desa
             </h2>
             <p className="mt-2 text-base leading-relaxed text-content-muted">
-              Susunan perangkat Pemerintah Desa Tanjungsari yang melayani
-              masyarakat.
+              Bagan susunan perangkat Pemerintah Desa Tanjungsari. Pilih salah
+              satu kotak jabatan untuk membaca masa jabatan serta rincian tugas
+              pokok dan fungsi pelayanan (tupoksi).
             </p>
           </div>
 
@@ -209,7 +207,7 @@ export default function Profil() {
               role="status"
               className="card-surface rounded-md p-8 text-center text-base text-content-muted"
             >
-              Memuat daftar perangkat desa...
+              Memuat struktur perangkat desa...
             </div>
           ) : galatPerangkat ? (
             <StatusMuatData
@@ -224,48 +222,7 @@ export default function Profil() {
               onMuatUlang={muatPerangkat}
             />
           ) : (
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {perangkat.map((orang) => {
-                const inisial = ambilInisialPerangkat(
-                  orang.nama,
-                  orang.jabatan,
-                );
-
-                return (
-                  <article
-                    key={orang.id}
-                    className="card-surface flex items-center gap-4 rounded-md border-l-[3px] border-l-primary p-5"
-                  >
-                    {orang.foto_url ? (
-                      <img
-                        src={orang.foto_url}
-                        alt={`Foto ${orang.nama}, ${orang.jabatan}`}
-                        width={56}
-                        height={56}
-                        loading="lazy"
-                        className="h-14 w-14 shrink-0 rounded border border-border-subtle object-cover"
-                      />
-                    ) : (
-                      <div
-                        aria-label={`Avatar inisial ${orang.jabatan}`}
-                        className="font-editorial flex h-14 w-14 shrink-0 items-center justify-center rounded border border-border-subtle bg-surface-subtle text-lg font-bold tracking-wide text-primary-text"
-                      >
-                        {inisial}
-                      </div>
-                    )}
-
-                    <div className="min-w-0">
-                      <p className="text-xs font-bold tracking-wider text-primary-text uppercase">
-                        {orang.jabatan}
-                      </p>
-                      <h3 className="mt-1 break-words font-sans text-base font-bold leading-snug text-content">
-                        {orang.nama}
-                      </h3>
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
+            <BaganPerangkatDesa daftarPerangkat={perangkat} />
           )}
         </section>
       </div>

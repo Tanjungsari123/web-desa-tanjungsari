@@ -3,6 +3,14 @@
     "id": 1,
     "nama": "[Nama Kepala Desa]",
     "jabatan": "Kepala Desa",
+    "kategori_jabatan": "kepala_desa",
+    "masa_jabatan": "[Periode Masa Jabatan Kepala Desa]",
+    "tupoksi": [
+      "Memimpin penyelenggaraan Pemerintahan Desa Tanjungsari berdasarkan kebijakan yang ditetapkan bersama BPD.",
+      "Membina kehidupan masyarakat desa, ketenteraman, serta ketertiban lingkungan warga.",
+      "Mengkoordinasikan pembangunan desa secara partisipatif dan membina perekonomian desa.",
+      "Mewakili desa di dalam dan di luar pengadilan sesuai ketentuan peraturan perundang-undangan."
+    ],
     "urutan": 1,
     "foto_url": null
   },
@@ -10,6 +18,14 @@
     "id": 2,
     "nama": "[Nama Sekretaris Desa]",
     "jabatan": "Sekretaris Desa",
+    "kategori_jabatan": "sekretariat",
+    "masa_jabatan": "[Masa Jabatan Sesuai SK Pengangkatan]",
+    "tupoksi": [
+      "Membantu Kepala Desa dalam bidang administrasi pemerintahan dan tata kelola sekretariat desa.",
+      "Mengkoordinasikan pelaksanaan tugas para Kepala Urusan (Kaur), Kepala Seksi (Kasi), dan Kepala Dusun.",
+      "Menyusun rancangan regulasi desa, rencana anggaran (APBDes), serta laporan penyelenggaraan pemerintahan desa.",
+      "Memastikan pelayanan administrasi warga di kantor desa berjalan tertib dan tepat waktu."
+    ],
     "urutan": 2,
     "foto_url": null
   },
@@ -17,6 +33,13 @@
     "id": 3,
     "nama": "[Nama Kaur Tata Usaha & Umum]",
     "jabatan": "Kaur Tata Usaha & Umum",
+    "kategori_jabatan": "sekretariat",
+    "masa_jabatan": "[Masa Jabatan Sesuai SK Pengangkatan]",
+    "tupoksi": [
+      "Melaksanakan urusan ketatausahaan seperti tata naskah surat-menyurat, arsip, dan ekspedisi kantor desa.",
+      "Mengelola penataan administrasi perangkat desa serta penyediaan prasarana kantor.",
+      "Mengurus inventarisasi aset peralatan kantor dan persiapan rapat atau kegiatan resmi desa."
+    ],
     "urutan": 3,
     "foto_url": null
   },
@@ -24,6 +47,13 @@
     "id": 4,
     "nama": "[Nama Kaur Keuangan]",
     "jabatan": "Kaur Keuangan",
+    "kategori_jabatan": "sekretariat",
+    "masa_jabatan": "[Masa Jabatan Sesuai SK Pengangkatan]",
+    "tupoksi": [
+      "Melaksanakan urusan kebendaharaan desa meliputi pengurusan administrasi dan sumber-sumber pendapatan desa.",
+      "Melakukan verifikasi administrasi keuangan, penatausahaan belanja, dan pencatatan buku kas desa.",
+      "Menyiapkan laporan pertanggungjawaban pelaksanaan keuangan desa secara tertib dan transparan."
+    ],
     "urutan": 4,
     "foto_url": null
   },
@@ -31,6 +61,13 @@
     "id": 5,
     "nama": "[Nama Kaur Perencanaan]",
     "jabatan": "Kaur Perencanaan",
+    "kategori_jabatan": "sekretariat",
+    "masa_jabatan": "[Masa Jabatan Sesuai SK Pengangkatan]",
+    "tupoksi": [
+      "Mengkoordinasikan penyusunan rencana pembangunan desa (RPJMDes dan RKPDes) berdasarkan aspirasi warga.",
+      "Menginventarisasi data profil desa dan data pembangunan di tingkat dusun.",
+      "Melakukan pemantauan serta evaluasi tahapan pelaksanaan program kerja pemerintah desa."
+    ],
     "urutan": 5,
     "foto_url": null
   },
@@ -38,6 +75,13 @@
     "id": 6,
     "nama": "[Nama Kasi Pemerintahan]",
     "jabatan": "Kasi Pemerintahan",
+    "kategori_jabatan": "pelaksana_teknis",
+    "masa_jabatan": "[Masa Jabatan Sesuai SK Pengangkatan]",
+    "tupoksi": [
+      "Melaksanakan manajemen tata praja pemerintahan dan pembinaan ketenteraman serta ketertiban masyarakat.",
+      "Melayani administrasi kependudukan warga seperti pengantar KTP, Kartu Keluarga, pindah datang, dan pencatatan sipil.",
+      "Membantu penataan administrasi pertanahan desa serta pendataan batas wilayah."
+    ],
     "urutan": 6,
     "foto_url": null
   },
@@ -45,6 +89,13 @@
     "id": 7,
     "nama": "[Nama Kasi Kesejahteraan]",
     "jabatan": "Kasi Kesejahteraan",
+    "kategori_jabatan": "pelaksana_teknis",
+    "masa_jabatan": "[Masa Jabatan Sesuai SK Pengangkatan]",
+    "tupoksi": [
+      "Melaksanakan pembangunan sarana prasarana perdesaan di bidang pendidikan, kesehatan, dan lingkungan.",
+      "Mengelola pendataan serta fasilitasi penyaluran bantuan sosial dan pemberdayaan ekonomi masyarakat.",
+      "Mendampingi kegiatan sosial kemasyarakatan, kepemudaan, dan pemberdayaan UMKM warga."
+    ],
     "urutan": 7,
     "foto_url": null
   },
@@ -52,7 +103,70 @@
     "id": 8,
     "nama": "[Nama Kasi Pelayanan]",
     "jabatan": "Kasi Pelayanan",
+    "kategori_jabatan": "pelaksana_teknis",
+    "masa_jabatan": "[Masa Jabatan Sesuai SK Pengangkatan]",
+    "tupoksi": [
+      "Melaksanakan penyuluhan dan motivasi terhadap pelaksanaan hak serta kewajiban warga desa.",
+      "Melayani pengurusan surat keterangan umum warga, kegiatan keagamaan, sosial budaya, dan ketenagakerjaan.",
+      "Meningkatkan partisipasi masyarakat dalam kegiatan gotong royong dan pelestarian tradisi desa."
+    ],
     "urutan": 8,
+    "foto_url": null
+  },
+  {
+    "id": 9,
+    "nama": "[Nama Kepala Dusun I]",
+    "jabatan": "Kepala Dusun I",
+    "kategori_jabatan": "kewilayahan",
+    "masa_jabatan": "[Masa Jabatan Sesuai SK Pengangkatan]",
+    "tupoksi": [
+      "Membina ketenteraman, ketertiban, dan kerukunan warga di wilayah Dusun I bersama Ketua RT dan RW.",
+      "Mengawasi pelaksanaan pembangunan fisik maupun program kemasyarakatan di lingkungan Dusun I.",
+      "Menjembatani aspirasi, pendataan warga, serta pengantar pelayanan administrasi masyarakat Dusun I ke kantor desa."
+    ],
+    "urutan": 9,
+    "foto_url": null
+  },
+  {
+    "id": 10,
+    "nama": "[Nama Kepala Dusun II]",
+    "jabatan": "Kepala Dusun II",
+    "kategori_jabatan": "kewilayahan",
+    "masa_jabatan": "[Masa Jabatan Sesuai SK Pengangkatan]",
+    "tupoksi": [
+      "Membina ketenteraman, ketertiban, dan kerukunan warga di wilayah Dusun II bersama Ketua RT dan RW.",
+      "Mengawasi pelaksanaan pembangunan fisik maupun program kemasyarakatan di lingkungan Dusun II.",
+      "Menjembatani aspirasi, pendataan warga, serta pengantar pelayanan administrasi masyarakat Dusun II ke kantor desa."
+    ],
+    "urutan": 10,
+    "foto_url": null
+  },
+  {
+    "id": 11,
+    "nama": "[Nama Kepala Dusun III]",
+    "jabatan": "Kepala Dusun III",
+    "kategori_jabatan": "kewilayahan",
+    "masa_jabatan": "[Masa Jabatan Sesuai SK Pengangkatan]",
+    "tupoksi": [
+      "Membina ketenteraman, ketertiban, dan kerukunan warga di wilayah Dusun III bersama Ketua RT dan RW.",
+      "Mengawasi pelaksanaan pembangunan fisik maupun program kemasyarakatan di lingkungan Dusun III.",
+      "Menjembatani aspirasi, pendataan warga, serta pengantar pelayanan administrasi masyarakat Dusun III ke kantor desa."
+    ],
+    "urutan": 11,
+    "foto_url": null
+  },
+  {
+    "id": 12,
+    "nama": "[Nama Kepala Dusun IV]",
+    "jabatan": "Kepala Dusun IV",
+    "kategori_jabatan": "kewilayahan",
+    "masa_jabatan": "[Masa Jabatan Sesuai SK Pengangkatan]",
+    "tupoksi": [
+      "Membina ketenteraman, ketertiban, dan kerukunan warga di wilayah Dusun IV bersama Ketua RT dan RW.",
+      "Mengawasi pelaksanaan pembangunan fisik maupun program kemasyarakatan di lingkungan Dusun IV.",
+      "Menjembatani aspirasi, pendataan warga, serta pengantar pelayanan administrasi masyarakat Dusun IV ke kantor desa."
+    ],
+    "urutan": 12,
     "foto_url": null
   }
 ]
