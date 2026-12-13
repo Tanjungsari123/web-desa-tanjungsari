@@ -1,0 +1,130 @@
+[
+  {
+    "id": 1,
+    "singkatan": "BPD",
+    "nama_lembaga": "Badan Permusyawaratan Desa",
+    "kategori": "Mitra Pemerintahan Desa",
+    "deskripsi": "Lembaga yang melaksanakan fungsi pemerintahan di tingkat desa sebagai mitra Kepala Desa dalam menampung aspirasi warga, membahas rancangan peraturan desa, serta mengawasi kinerja pemerintahan desa.",
+    "tugas_pokok": [
+      "Menggali, menampung, menghimpun, dan menyalurkan aspirasi masyarakat Desa Tanjungsari dari setiap dusun.",
+      "Membahas dan menyepakati Rancangan Peraturan Desa (Perdes) bersama Kepala Desa, termasuk APBDes.",
+      "Menyelenggarakan musyawarah desa (Musdes) untuk menetapkan kebijakan strategis pembangunan desa.",
+      "Melakukan pengawasan terhadap kinerja Kepala Desa dalam pelaksanaan program kerja tahunan."
+    ],
+    "pengurus": [
+      { "jabatan": "Ketua BPD", "nama": "[Nama Ketua BPD]" },
+      { "jabatan": "Wakil Ketua", "nama": "[Nama Wakil Ketua BPD]" },
+      { "jabatan": "Sekretaris", "nama": "[Nama Sekretaris BPD]" },
+      { "jabatan": "Anggota Perwakilan Wilayah", "nama": "[Daftar Anggota Perwakilan Dusun]" }
+    ],
+    "jadwal_pelayanan": "Sekretariat BPD di Kompleks Balai Desa Tanjungsari (koordinasi aspirasi pada jam kerja kantor desa atau melalui perwakilan dusun).",
+    "urutan": 1
+  },
+  {
+    "id": 2,
+    "singkatan": "LPM",
+    "nama_lembaga": "Lembaga Pemberdayaan Masyarakat",
+    "kategori": "Pemberdayaan & Pembangunan",
+    "deskripsi": "Wadah partisipasi warga dalam merencanakan, menggerakkan swadaya gotong royong, dan mengawal pelaksanaan pembangunan fisik maupun pemberdayaan masyarakat di lingkungan desa.",
+    "tugas_pokok": [
+      "Menyusun usulan rencana pembangunan partisipatif yang bersumber dari musyawarah tingkat RT, RW, dan dusun.",
+      "Menggerakkan semangat gotong royong dan swadaya masyarakat dalam kegiatan kerja bakti serta pemeliharaan fasilitas umum.",
+      "Mendampingi pelaksanaan pembangunan sarana prasarana desa agar tepat manfaat bagi warga.",
+      "Menjalin kerja sama antarlembaga kemasyarakatan dalam peningkatan keterampilan warga desa."
+    ],
+    "pengurus": [
+      { "jabatan": "Ketua LPM", "nama": "[Nama Ketua LPM]" },
+      { "jabatan": "Sekretaris", "nama": "[Nama Sekretaris LPM]" },
+      { "jabatan": "Bendahara", "nama": "[Nama Bendahara LPM]" },
+      { "jabatan": "Bidang Pembangunan & Swadaya", "nama": "[Nama Koordinator Pembangunan]" }
+    ],
+    "jadwal_pelayanan": "Koordinasi kegiatan pembangunan warga dilaksanakan melalui pengurus LPM desa dan Kepala Dusun setempat.",
+    "urutan": 2
+  },
+  {
+    "id": 3,
+    "singkatan": "TP-PKK",
+    "nama_lembaga": "Tim Penggerak Pemberdayaan dan Kesejahteraan Keluarga",
+    "kategori": "Kesejahteraan Keluarga",
+    "deskripsi": "Gerakan kemasyarakatan yang memberdayakan keluarga di Desa Tanjungsari melalui 10 Program Pokok PKK, meliputi pendidikan keluarga, ketahanan pangan rumah tangga, kesehatan, dan kerajinan.",
+    "tugas_pokok": [
+      "Menggerakkan kelompok Dasawisma dan kader PKK di tiap RW dan dusun dalam pelaksanaan 10 Program Pokok PKK.",
+      "Mendampingi penyuluhan gizi keluarga, pemanfaatan pekarangan rumah, serta kebersihan lingkungan tempat tinggal.",
+      "Membina keterampilan ekonomi kreatif rumah tangga, pengolahan pangan lokal, dan kerajinan warga.",
+      "Mendukung pendataan keluarga serta pelaksanaan kegiatan Posyandu bersama kader kesehatan desa."
+    ],
+    "pengurus": [
+      { "jabatan": "Ketua TP-PKK", "nama": "[Nama Ketua TP-PKK Desa]" },
+      { "jabatan": "Wakil Ketua", "nama": "[Nama Wakil Ketua TP-PKK]" },
+      { "jabatan": "Sekretaris", "nama": "[Nama Sekretaris TP-PKK]" },
+      { "jabatan": "Bendahara", "nama": "[Nama Bendahara TP-PKK]" },
+      { "jabatan": "Kelompok Kerja (Pokja I - IV)", "nama": "[Nama Koordinator Pokja I s.d. IV]" }
+    ],
+    "jadwal_pelayanan": "Pertemuan rutin kader PKK desa dan pembinaan kelompok Dasawisma sesuai jadwal tiap dusun.",
+    "urutan": 3
+  },
+  {
+    "id": 4,
+    "singkatan": "KT",
+    "nama_lembaga": "Karang Taruna Desa Tanjungsari",
+    "kategori": "Kepemudaan & Sosial",
+    "deskripsi": "Organisasi sosial kepemudaan sebagai wadah pengembangan generasi muda desa di bidang olahraga, kesenian, kewirausahaan pemuda, dan aksi tanggap sosial kemasyarakatan.",
+    "tugas_pokok": [
+      "Menyelenggarakan kegiatan pembinaan kepemudaan, olahraga warga, kesenian lokal, serta peringatan hari besar di desa.",
+      "Mengembangkan minat wirausaha muda, literasi digital, dan promosi potensi lokal Desa Tanjungsari.",
+      "Berperan aktif dalam kegiatan bakti sosial, kerelawanan kebencanaan, dan kepedulian lingkungan desa.",
+      "Mempererat persatuan pemuda lintas dusun untuk menjaga lingkungan desa yang aman dan produktif."
+    ],
+    "pengurus": [
+      { "jabatan": "Ketua Karang Taruna", "nama": "[Nama Ketua Karang Taruna]" },
+      { "jabatan": "Wakil Ketua", "nama": "[Nama Wakil Ketua Karang Taruna]" },
+      { "jabatan": "Sekretaris", "nama": "[Nama Sekretaris Karang Taruna]" },
+      { "jabatan": "Bendahara", "nama": "[Nama Bendahara Karang Taruna]" }
+    ],
+    "jadwal_pelayanan": "Koordinasi kegiatan kepemudaan di Balai Desa Tanjungsari dan unit Karang Taruna tiap dusun.",
+    "urutan": 4
+  },
+  {
+    "id": 5,
+    "singkatan": "BUMDes",
+    "nama_lembaga": "Badan Usaha Milik Desa",
+    "kategori": "Ekonomi & Usaha Desa",
+    "deskripsi": "Badan usaha desa yang dikelola bersama masyarakat dan pemerintah desa untuk mengoptimalkan potensi ekonomi lokal, mendukung pemasaran UMKM, serta memperkuat pendapatan asli desa.",
+    "tugas_pokok": [
+      "Mengelola unit-unit usaha produktif desa secara transparan, akuntabel, dan berorientasi pada manfaat warga.",
+      "Menjadi mitra pengembangan usaha mikro, pertanian, dan produk unggulan masyarakat Desa Tanjungsari.",
+      "Membuka peluang kerja sama ekonomi desa dan memperluas akses layanan usaha bagi warga setempat.",
+      "Menyampaikan laporan pengelolaan usaha secara berkala dalam musyawarah desa."
+    ],
+    "pengurus": [
+      { "jabatan": "Penasihat (Ex-Officio)", "nama": "Kepala Desa Tanjungsari" },
+      { "jabatan": "Direktur / Ketua BUMDes", "nama": "[Nama Direktur BUMDes]" },
+      { "jabatan": "Sekretaris", "nama": "[Nama Sekretaris BUMDes]" },
+      { "jabatan": "Bendahara", "nama": "[Nama Bendahara BUMDes]" },
+      { "jabatan": "Pengawas", "nama": "[Nama Pengawas BUMDes]" }
+    ],
+    "jadwal_pelayanan": "Layanan informasi kemitraan usaha mengikuti jam operasional pengelola BUMDes di Desa Tanjungsari.",
+    "urutan": 5
+  },
+  {
+    "id": 6,
+    "singkatan": "POSYANDU",
+    "nama_lembaga": "Pos Pelayanan Terpadu",
+    "kategori": "Kesehatan Ibu, Anak, & Lansia",
+    "deskripsi": "Layanan kesehatan dasar berbasis masyarakat yang dikelola kader desa bersama tenaga kesehatan Puskesmas untuk pemantauan tumbuh kembang balita, kesehatan ibu hamil, serta pemeriksaan lansia.",
+    "tugas_pokok": [
+      "Melaksanakan penimbangan rutin balita, pengukuran tinggi badan, serta pencatatan tumbuh kembang pada buku KIA.",
+      "Memfasilitasi layanan imunisasi dasar, pemberian vitamin, dan makanan tambahan penyuluhan (PMT) untuk pencegahan stunting.",
+      "Mendampingi pemeriksaan kesehatan ibu hamil, ibu menyusui, serta pemantauan kesehatan warga lanjut usia.",
+      "Memberikan edukasi perilaku hidup bersih dan sehat (PHBS) bagi keluarga di setiap dusun."
+    ],
+    "pengurus": [
+      { "jabatan": "Koordinator Kader Posyandu Desa", "nama": "[Nama Koordinator Posyandu]" },
+      { "jabatan": "Sekretaris Kader", "nama": "[Nama Sekretaris Kader Posyandu]" },
+      { "jabatan": "Bidan Desa Pendamping", "nama": "[Nama Bidan Desa]" },
+      { "jabatan": "Kader Posyandu Tiap Dusun", "nama": "[Kader Posyandu Dusun I s.d. IV]" }
+    ],
+    "jadwal_pelayanan": "Buka rutin setiap bulan secara bergilir di pos pelayanan masing-masing dusun (jadwal bulanan diumumkan melalui berita desa dan kader RW).",
+    "urutan": 6
+  }
+]
