@@ -31,9 +31,9 @@ export default function PengumumanTerbaruSection({
       aria-labelledby="judul-pengumuman-terbaru"
       className="border-y border-border-subtle bg-surface-subtle"
     >
-      <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-18 lg:px-8 lg:py-22">
+      <div className="mx-auto max-w-6xl px-4 py-9 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
         {/* Kepala Section */}
-        <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div className="mb-6 flex flex-col gap-3 sm:mb-8 sm:flex-row sm:items-end sm:justify-between sm:gap-4">
           <div className="max-w-[60ch]">
             <p className="kicker-editorial">Kabar &amp; Kegiatan Warga</p>
             <h2

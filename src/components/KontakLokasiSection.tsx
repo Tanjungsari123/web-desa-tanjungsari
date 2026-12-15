@@ -34,8 +34,8 @@ export default function KontakLokasiSection({
       aria-labelledby="judul-kontak-lokasi"
       className="bg-pattern-anyaman border-t border-border-subtle bg-surface-subtle"
     >
-      <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-18 lg:px-8 lg:py-22">
-        <div className="mb-8 max-w-[65ch]">
+      <div className="mx-auto max-w-6xl px-4 py-9 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+        <div className="mb-6 max-w-[65ch] sm:mb-8">
           <p className="kicker-editorial">Pelayanan Balai Desa</p>
           <h2
             id="judul-kontak-lokasi"
@@ -151,7 +151,7 @@ export default function KontakLokasiSection({
                   />
                 </div>
               ) : (
-                <div className="card-surface flex h-full min-h-[280px] w-full flex-col items-center justify-center rounded-md p-6 text-center sm:min-h-[320px] sm:p-8">
+                <div className="card-surface flex h-full min-h-[210px] w-full flex-col items-center justify-center rounded-md p-5 text-center sm:min-h-[300px] sm:p-8">
                   <FontAwesomeIcon
                     icon={faMapLocationDot}
                     className="h-6 w-6 text-primary-text"

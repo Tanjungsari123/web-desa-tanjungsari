@@ -54,9 +54,9 @@ export default function AksesCepatSection() {
   return (
     <section
       aria-labelledby="judul-akses-cepat"
-      className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-18 lg:px-8 lg:py-22"
+      className="mx-auto max-w-6xl px-4 py-9 sm:px-6 sm:py-16 lg:px-8 lg:py-20"
     >
-      <div className="mb-8 max-w-[65ch]">
+      <div className="mb-6 max-w-[65ch] sm:mb-8">
         <p className="kicker-editorial">Pintasan Layanan</p>
         <h2
           id="judul-akses-cepat"
@@ -87,7 +87,7 @@ export default function AksesCepatSection() {
                   {item.nomor}
                 </span>
                 <div className="min-w-0">
-                  <h3 className="flex items-center gap-2 font-sans text-lg font-bold text-content transition-colors group-hover:text-primary-text">
+                  <h3 className="flex items-center gap-2 font-sans text-base font-bold text-content transition-colors group-hover:text-primary-text sm:text-lg">
                     <FontAwesomeIcon
                       icon={item.ikon}
                       className="h-4 w-4 shrink-0 text-primary-text"
@@ -95,13 +95,13 @@ export default function AksesCepatSection() {
                     />
                     <span>{item.judul}</span>
                   </h3>
-                  <p className="mt-1 text-base leading-relaxed text-content-muted">
+                  <p className="mt-1 text-sm leading-relaxed text-content-muted sm:text-base">
                     {item.deskripsi}
                   </p>
                 </div>
               </div>
 
-              <span className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center text-content-muted transition-all duration-200 group-hover:translate-x-1 group-hover:text-primary-text">
+              <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center text-content-muted transition-all duration-200 group-hover:translate-x-1 group-hover:text-primary-text sm:mt-1 sm:h-8 sm:w-8">
                 <FontAwesomeIcon
                   icon={faArrowRight}
                   className="h-4 w-4"
@@ -111,7 +111,7 @@ export default function AksesCepatSection() {
             </>
           );
 
-          const kelasBaris = `group flex min-h-[96px] w-full items-start justify-between gap-4 border-l-[3px] border-l-transparent p-5 transition-colors hover:border-l-primary hover:bg-surface-subtle/60 sm:p-6 ${batasGridDesktop}`;
+          const kelasBaris = `group flex w-full items-start justify-between gap-3 border-l-[3px] border-l-transparent p-4 transition-colors hover:border-l-primary hover:bg-surface-subtle/60 sm:min-h-[96px] sm:gap-4 sm:p-6 ${batasGridDesktop}`;
 
           if (item.apakahAnchorLokal) {
             return (

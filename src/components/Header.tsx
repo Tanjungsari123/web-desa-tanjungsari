@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
+  faArrowRight,
   faBars,
   faChevronDown,
   faMoon,
@@ -35,8 +36,8 @@ const STRUKTUR_MENU: NavGroupItem[] = [
       },
       {
         label: 'Struktur Perangkat Desa',
-        deskripsi: 'Susunan pemerintahan Desa Tanjungsari',
-        path: '/profil#perangkat-desa',
+        deskripsi: 'Bagan pemerintahan Desa Tanjungsari',
+        path: '/perangkat-desa',
       },
       {
         label: 'Lembaga Masyarakat',
@@ -84,14 +85,18 @@ const STRUKTUR_MENU: NavGroupItem[] = [
   { label: 'Kontak', path: '/kontak' },
 ];
 
+function apakahSubMenuAktif(subPath: string, pathname: string): boolean {
+  return (
+    pathname === subPath ||
+    (subPath !== '/' && pathname.startsWith(`${subPath}/`))
+  );
+}
+
 function apakahGrupAktif(
   children: SubMenuItem[],
   pathname: string,
 ): boolean {
-  return children.some((sub) => {
-    const base = sub.path.split('#')[0];
-    return pathname === base || (base !== '/' && pathname.startsWith(`${base}/`));
-  });
+  return children.some((sub) => apakahSubMenuAktif(sub.path, pathname));
 }
 
 export default function Header() {
@@ -99,13 +104,13 @@ export default function Header() {
   const [dropdownDesktop, setDropdownDesktop] = useState<string | null>(null);
   const [akordeonMobile, setAkordeonMobile] = useState<string | null>(null);
   const headerRef = useRef<HTMLElement>(null);
-  const { pathname, hash } = useLocation();
+  const { pathname } = useLocation();
   const { theme, toggleTheme } = useTheme();
 
   useEffect(() => {
     setDropdownDesktop(null);
     setMenuMobileTerbuka(false);
-  }, [pathname, hash]);
+  }, [pathname]);
 
   useEffect(() => {
     const tanganiKlikLuar = (event: MouseEvent) => {
@@ -218,33 +223,51 @@ export default function Header() {
                   <div
                     role="menu"
                     aria-label={`Submenu ${item.label}`}
-                    className="card-elevated absolute top-full left-0 z-50 mt-1.5 w-72 rounded-md p-1.5"
+                    className="card-elevated absolute top-full left-0 z-50 mt-1.5 w-72 divide-y divide-border-subtle/70 rounded-md p-1.5"
                   >
                     {item.children.map((sub) => {
-                      const base = sub.path.split('#')[0];
-                      const subHash = sub.path.includes('#')
-                        ? `#${sub.path.split('#')[1]}`
-                        : '';
-                      const aktif = subHash
-                        ? pathname === base && hash === subHash
-                        : pathname === base && !hash;
+                      const aktif = apakahSubMenuAktif(sub.path, pathname);
 
                       return (
                         <Link
                           key={sub.path}
                           to={sub.path}
                           role="menuitem"
+                          aria-current={aktif ? 'page' : undefined}
                           onClick={() => setDropdownDesktop(null)}
-                          className={`block rounded px-3 py-2.5 transition-colors ${
-                            aktif
-                              ? 'border-l-2 border-primary bg-primary-soft/70 text-primary-text'
-                              : 'text-content hover:bg-surface-subtle'
-                          }`}
+                          className="group block rounded px-3 py-2.5 transition-colors hover:bg-surface-subtle"
                         >
-                          <span className="block text-sm font-bold leading-snug">
-                            {sub.label}
+                          <span className="flex items-center justify-between gap-2">
+                            <span
+                              className={`inline-flex items-center gap-2 text-sm font-bold leading-snug transition-colors ${
+                                aktif
+                                  ? 'text-primary-text'
+                                  : 'text-content group-hover:text-primary-text'
+                              }`}
+                            >
+                              {aktif && (
+                                <span
+                                  aria-hidden="true"
+                                  className="h-1.5 w-1.5 shrink-0 rounded-full bg-primary"
+                                />
+                              )}
+                              <span>{sub.label}</span>
+                            </span>
+
+                            {aktif && (
+                              <FontAwesomeIcon
+                                icon={faArrowRight}
+                                className="h-3 w-3 shrink-0 text-primary-text"
+                                aria-hidden="true"
+                              />
+                            )}
                           </span>
-                          <span className="mt-0.5 block text-xs text-content-muted">
+
+                          <span
+                            className={`mt-0.5 block text-xs text-content-muted ${
+                              aktif ? 'pl-3.5' : ''
+                            }`}
+                          >
                             {sub.deskripsi}
                           </span>
                         </Link>
@@ -298,44 +321,63 @@ export default function Header() {
         <nav
           id="menu-utama-mobile"
           aria-label="Navigasi utama perangkat seluler"
-          className="border-t border-border-subtle bg-surface px-4 py-3 shadow-md lg:hidden"
+          className="border-t border-border-subtle bg-surface px-4 py-2.5 shadow-md lg:hidden"
         >
           <ul className="divide-y divide-border-subtle">
             {STRUKTUR_MENU.map((item) => {
               if (!item.children) {
                 return (
-                  <li key={item.path} className="py-1">
+                  <li key={item.path} className="py-0.5">
                     <NavLink
                       to={item.path!}
                       end={item.path === '/'}
                       className={({ isActive }) =>
-                        `flex min-h-[46px] items-center rounded px-3 text-base font-semibold transition-colors ${
-                          isActive
-                            ? 'border-l-2 border-primary bg-primary-soft/70 text-primary-text'
-                            : 'text-content hover:bg-surface-subtle'
+                        `flex min-h-[44px] items-center justify-between rounded px-2.5 text-[15px] font-semibold transition-colors hover:bg-surface-subtle ${
+                          isActive ? 'text-primary-text' : 'text-content'
                         }`
                       }
                     >
-                      {item.label}
+                      {({ isActive }) => (
+                        <>
+                          <span className="inline-flex items-center gap-2">
+                            {isActive && (
+                              <span
+                                aria-hidden="true"
+                                className="h-1.5 w-1.5 shrink-0 rounded-full bg-primary"
+                              />
+                            )}
+                            <span>{item.label}</span>
+                          </span>
+                          {isActive && (
+                            <FontAwesomeIcon
+                              icon={faArrowRight}
+                              className="h-3 w-3 text-primary-text"
+                              aria-hidden="true"
+                            />
+                          )}
+                        </>
+                      )}
                     </NavLink>
                   </li>
                 );
               }
 
+              const grupAktif = apakahGrupAktif(item.children, pathname);
               const terbuka =
                 akordeonMobile === item.label ||
-                (akordeonMobile === null &&
-                  apakahGrupAktif(item.children, pathname));
+                (akordeonMobile === null && grupAktif);
 
               return (
-                <li key={item.label} className="py-1">
+                <li key={item.label} className="py-0.5">
                   <button
                     type="button"
                     onClick={() =>
                       setAkordeonMobile(terbuka ? '' : item.label)
                     }
                     aria-expanded={terbuka}
-                    className="flex min-h-[46px] w-full items-center justify-between rounded px-3 text-left text-base font-semibold text-content transition-colors hover:bg-surface-subtle"
+                    className={`flex min-h-[44px] w-full items-center justify-between rounded px-2.5 text-left text-[15px] font-semibold transition-colors hover:bg-surface-subtle ${
+                      grupAktif ? 'text-primary-text' : 'text-content'
+                    }`}
                   >
                     <span>{item.label}</span>
                     <FontAwesomeIcon
@@ -348,22 +390,51 @@ export default function Header() {
                   </button>
 
                   {terbuka && (
-                    <ul className="mt-1 mb-2 ml-3 space-y-1 border-l-2 border-border-subtle pl-3">
-                      {item.children.map((sub) => (
-                        <li key={sub.path}>
-                          <Link
-                            to={sub.path}
-                            className="block min-h-[44px] rounded px-3 py-2 text-sm font-medium text-content transition-colors hover:bg-surface-subtle hover:text-primary-text"
-                          >
-                            <span className="block font-semibold">
-                              {sub.label}
-                            </span>
-                            <span className="block text-xs text-content-muted">
-                              {sub.deskripsi}
-                            </span>
-                          </Link>
-                        </li>
-                      ))}
+                    <ul className="mt-0.5 mb-2 ml-3 space-y-0.5 border-l-2 border-border-subtle pl-3">
+                      {item.children.map((sub) => {
+                        const aktif = apakahSubMenuAktif(sub.path, pathname);
+
+                        return (
+                          <li key={sub.path}>
+                            <Link
+                              to={sub.path}
+                              aria-current={aktif ? 'page' : undefined}
+                              className="block min-h-[44px] rounded px-2.5 py-1.5 transition-colors hover:bg-surface-subtle"
+                            >
+                              <span className="flex items-center justify-between gap-2">
+                                <span
+                                  className={`inline-flex items-center gap-2 text-sm font-semibold ${
+                                    aktif ? 'text-primary-text' : 'text-content'
+                                  }`}
+                                >
+                                  {aktif && (
+                                    <span
+                                      aria-hidden="true"
+                                      className="h-1.5 w-1.5 shrink-0 rounded-full bg-primary"
+                                    />
+                                  )}
+                                  <span>{sub.label}</span>
+                                </span>
+
+                                {aktif && (
+                                  <FontAwesomeIcon
+                                    icon={faArrowRight}
+                                    className="h-3 w-3 shrink-0 text-primary-text"
+                                    aria-hidden="true"
+                                  />
+                                )}
+                              </span>
+                              <span
+                                className={`block text-xs text-content-muted ${
+                                  aktif ? 'pl-3.5' : ''
+                                }`}
+                              >
+                                {sub.deskripsi}
+                              </span>
+                            </Link>
+                          </li>
+                        );
+                      })}
                     </ul>
                   )}
                 </li>

@@ -30,7 +30,7 @@ function KotakPejabat({ pejabat, utama = false, onPilih }: KotakPejabatProps) {
       type="button"
       onClick={() => onPilih(pejabat)}
       aria-haspopup="dialog"
-      className={`card-surface group flex w-full items-start gap-3.5 rounded-md p-4 text-left transition-colors hover:border-border-strong hover:bg-surface-subtle sm:p-4.5 ${
+      className={`card-surface group flex w-full items-start gap-3 rounded-md p-3.5 text-left transition-colors hover:border-border-strong hover:bg-surface-subtle sm:gap-3.5 sm:p-4.5 ${
         utama
           ? 'border-t-[3px] border-t-primary'
           : 'border-l-[3px] border-l-primary'
@@ -43,12 +43,12 @@ function KotakPejabat({ pejabat, utama = false, onPilih }: KotakPejabatProps) {
           width={52}
           height={52}
           loading="lazy"
-          className="h-12 w-12 shrink-0 rounded border border-border-subtle object-cover sm:h-13 sm:w-13"
+          className="h-11 w-11 shrink-0 rounded border border-border-subtle object-cover sm:h-13 sm:w-13"
         />
       ) : (
         <div
           aria-hidden="true"
-          className={`font-editorial flex h-12 w-12 shrink-0 items-center justify-center rounded border text-base font-bold tracking-wide sm:h-13 sm:w-13 ${
+          className={`font-editorial flex h-11 w-11 shrink-0 items-center justify-center rounded border text-sm font-bold tracking-wide sm:h-13 sm:w-13 sm:text-base ${
             utama
               ? 'border-primary bg-primary text-primary-foreground'
               : 'border-border-subtle bg-surface-subtle text-primary-text'
@@ -62,10 +62,10 @@ function KotakPejabat({ pejabat, utama = false, onPilih }: KotakPejabatProps) {
         <p className="text-xs font-bold tracking-wider text-primary-text uppercase">
           {pejabat.jabatan}
         </p>
-        <p className="mt-1 break-words font-sans text-sm font-bold leading-snug text-content sm:text-[15px]">
+        <p className="mt-0.5 break-words font-sans text-sm font-bold leading-snug text-content sm:mt-1 sm:text-[15px]">
           {pejabat.nama}
         </p>
-        <span className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-content-muted transition-colors group-hover:text-primary-text">
+        <span className="mt-1.5 inline-flex items-center gap-1.5 text-xs font-semibold text-content-muted transition-colors group-hover:text-primary-text sm:mt-2">
           <span>Lihat tupoksi</span>
           <FontAwesomeIcon
             icon={faChevronRight}

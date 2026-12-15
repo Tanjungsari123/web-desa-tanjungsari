@@ -63,9 +63,9 @@ export default function DesaDalamAngkaSection({
   return (
     <section
       aria-labelledby="judul-desa-dalam-angka"
-      className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-18 lg:px-8 lg:py-22"
+      className="mx-auto max-w-6xl px-4 py-9 sm:px-6 sm:py-16 lg:px-8 lg:py-20"
     >
-      <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <div className="mb-6 flex flex-col gap-3 sm:mb-8 sm:flex-row sm:items-end sm:justify-between sm:gap-4">
         <div className="max-w-[65ch]">
           <p className="kicker-editorial">Data &amp; Demografi</p>
           <h2
@@ -110,28 +110,28 @@ export default function DesaDalamAngkaSection({
         />
       ) : (
         <>
-          <div className="grid grid-cols-1 divide-y divide-border-subtle overflow-hidden rounded-md border border-border-subtle bg-surface sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
+          <div className="grid grid-cols-2 overflow-hidden rounded-md border border-border-subtle bg-surface lg:grid-cols-4 lg:divide-x lg:divide-border-subtle">
             {daftarKartu.map((item, idx) => (
               <div
                 key={item.label}
-                className={`flex flex-col justify-between p-6 ${
-                  idx < 2 ? 'sm:border-b sm:border-border-subtle lg:border-b-0' : ''
-                } ${idx % 2 === 0 ? 'sm:border-r sm:border-border-subtle lg:border-r' : ''}`}
+                className={`flex flex-col justify-between p-4 sm:p-6 ${
+                  idx < 2 ? 'border-b border-border-subtle lg:border-b-0' : ''
+                } ${idx % 2 === 0 ? 'border-r border-border-subtle lg:border-r' : ''}`}
               >
-                <div className="flex items-center gap-2 text-sm font-semibold text-content-muted">
+                <div className="flex items-center gap-1.5 text-xs font-semibold text-content-muted sm:gap-2 sm:text-sm">
                   <FontAwesomeIcon
                     icon={item.ikon}
-                    className="h-3.5 w-3.5 text-primary-text"
+                    className="h-3.5 w-3.5 shrink-0 text-primary-text"
                     aria-hidden="true"
                   />
-                  <span>{item.label}</span>
+                  <span className="truncate">{item.label}</span>
                 </div>
 
-                <div className="mt-4 flex items-baseline gap-2">
-                  <span className="font-editorial text-3xl font-bold tracking-tight text-content sm:text-4xl">
+                <div className="mt-3 flex flex-wrap items-baseline gap-1.5 sm:mt-4 sm:gap-2">
+                  <span className="font-editorial text-2xl font-bold tracking-tight text-content sm:text-4xl">
                     {item.nilai.toLocaleString('id-ID')}
                   </span>
-                  <span className="text-sm font-semibold text-primary-text">
+                  <span className="text-xs font-semibold text-primary-text sm:text-sm">
                     {item.satuan}
                   </span>
                 </div>
