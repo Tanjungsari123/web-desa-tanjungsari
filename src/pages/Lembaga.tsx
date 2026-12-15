@@ -10,6 +10,7 @@ import {
 import type { LembagaDesaItem } from '../lib/types';
 import { getLembagaDesa } from '../lib/lembaga';
 import { usePageMeta } from '../lib/seo';
+import KepalaHalaman from '../components/KepalaHalaman';
 import ModalDetail from '../components/ModalDetail';
 import StatusMuatData from '../components/StatusMuatData';
 
@@ -47,25 +48,17 @@ export default function Lembaga() {
 
   return (
     <div>
-      {/* Kepala Halaman */}
-      <section className="bg-pattern-anyaman border-b border-border-subtle bg-surface">
-        <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-          <p className="kicker-editorial">Kelembagaan Desa</p>
-          <h1 className="mt-3 text-3xl font-bold tracking-tight text-content sm:text-4xl lg:text-[2.65rem]">
-            Lembaga Masyarakat Desa Tanjungsari
-          </h1>
-          <p className="mt-3 max-w-[65ch] text-base leading-[1.7] text-content-muted sm:text-lg">
-            Mengenal peran pelayanan, fungsi kemitraan warga, serta susunan
-            pengurus lembaga kemasyarakatan dan badan usaha di lingkungan Desa
-            Tanjungsari.
-          </p>
-        </div>
-      </section>
+      <KepalaHalaman
+        kicker="Kelembagaan Desa"
+        judul="Lembaga Masyarakat Desa Tanjungsari"
+        deskripsi="Mengenal peran pelayanan, fungsi kemitraan warga, serta susunan pengurus lembaga kemasyarakatan dan badan usaha di lingkungan Desa Tanjungsari."
+        identitas="lembaga"
+      />
 
       {/* Daftar Lembaga */}
       <section
         aria-labelledby="judul-daftar-lembaga"
-        className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20"
+        className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-14 lg:px-8 lg:py-18"
       >
         <h2 id="judul-daftar-lembaga" className="sr-only">
           Daftar Lembaga Masyarakat Desa

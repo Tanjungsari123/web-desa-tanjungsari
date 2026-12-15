@@ -13,6 +13,7 @@ export default function Umkm() {
       judul="UMKM Unggulan Desa Tanjungsari"
       deskripsi="Direktori produk usaha mikro, olahan kuliner, hasil pertanian, dan kerajinan tangan warga Desa Tanjungsari."
       keteranganTahap="Katalog produk UMKM lengkap dengan filter kategori, modal detail produk, dan tombol pemesanan WhatsApp penjual akan dibangun pada Tahap 7."
+      identitas="umkm"
     />
   );
 }

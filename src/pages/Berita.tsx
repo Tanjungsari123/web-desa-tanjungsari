@@ -12,6 +12,7 @@ import { SHOW_DUMMY_LABEL } from '../lib/config';
 import { formatTanggalIndonesia, getBeritaTerbit } from '../lib/berita';
 import { usePageMeta } from '../lib/seo';
 import FotoDesa from '../components/FotoDesa';
+import KepalaHalaman from '../components/KepalaHalaman';
 import StatusMuatData from '../components/StatusMuatData';
 
 type ModeTampilan = 'normal' | 'memuat' | 'kosong' | 'gagal';
@@ -67,21 +68,14 @@ export default function Berita() {
 
   return (
     <div>
-      {/* Kepala Halaman */}
-      <section className="bg-pattern-anyaman border-b border-border-subtle bg-surface">
-        <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-          <p className="kicker-editorial">Informasi Publik</p>
-          <h1 className="mt-3 text-3xl font-bold tracking-tight text-content sm:text-4xl lg:text-[2.65rem]">
-            Berita &amp; Pengumuman Desa
-          </h1>
-          <p className="mt-3 max-w-[65ch] text-base leading-[1.7] text-content-muted sm:text-lg">
-            Informasi kegiatan warga, jadwal pelayanan, serta pengumuman resmi
-            Pemerintah Desa Tanjungsari.
-          </p>
-        </div>
-      </section>
+      <KepalaHalaman
+        kicker="Informasi Publik"
+        judul="Berita & Pengumuman Desa"
+        deskripsi="Informasi kegiatan warga, jadwal pelayanan, serta pengumuman resmi Pemerintah Desa Tanjungsari."
+        identitas="berita"
+      />
 
-      <div className="mx-auto max-w-6xl space-y-8 px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+      <div className="mx-auto max-w-6xl space-y-8 px-4 py-8 sm:px-6 sm:py-14 lg:px-8">
         {/* Panel Pratinjau Variasi Status Data (hanya muncul selama mode data contoh aktif) */}
         {SHOW_DUMMY_LABEL && (
           <div

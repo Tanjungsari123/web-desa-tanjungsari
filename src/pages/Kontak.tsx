@@ -13,6 +13,7 @@ import {
 import type { InfoDesa } from '../lib/types';
 import { buatTautanWhatsApp, getInfoDesa } from '../lib/infoDesa';
 import { usePageMeta } from '../lib/seo';
+import KepalaHalaman from '../components/KepalaHalaman';
 import StatusMuatData from '../components/StatusMuatData';
 
 export default function Kontak() {
@@ -51,21 +52,14 @@ export default function Kontak() {
 
   return (
     <div>
-      {/* Kepala Halaman */}
-      <section className="bg-pattern-anyaman border-b border-border-subtle bg-surface">
-        <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-          <p className="kicker-editorial">Pelayanan Warga</p>
-          <h1 className="mt-3 text-3xl font-bold tracking-tight text-content sm:text-4xl lg:text-[2.65rem]">
-            Kontak &amp; Lokasi Kantor Desa
-          </h1>
-          <p className="mt-3 max-w-[65ch] text-base leading-[1.7] text-content-muted sm:text-lg">
-            Informasi alamat balai desa, jam pelayanan warga, serta kontak
-            WhatsApp resmi Pemerintah Desa Tanjungsari.
-          </p>
-        </div>
-      </section>
+      <KepalaHalaman
+        kicker="Pelayanan Warga"
+        judul="Kontak & Lokasi Kantor Desa"
+        deskripsi="Informasi alamat balai desa, jam pelayanan warga, serta kontak WhatsApp resmi Pemerintah Desa Tanjungsari."
+        identitas="kontak"
+      />
 
-      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+      <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-14 lg:px-8">
         {sedangMemuat ? (
           <div
             role="status"

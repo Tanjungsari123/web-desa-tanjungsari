@@ -13,6 +13,7 @@ import type { InfoDesa, LayananSuratItem } from '../lib/types';
 import { getLayananSurat } from '../lib/layananSurat';
 import { getInfoDesa } from '../lib/infoDesa';
 import { usePageMeta } from '../lib/seo';
+import KepalaHalaman from '../components/KepalaHalaman';
 import StatusMuatData from '../components/StatusMuatData';
 
 export default function LayananSurat() {
@@ -66,21 +67,14 @@ export default function LayananSurat() {
 
   return (
     <div>
-      {/* Kepala Halaman */}
-      <section className="bg-pattern-anyaman border-b border-border-subtle bg-surface">
-        <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-          <p className="kicker-editorial">Administrasi Warga</p>
-          <h1 className="mt-3 text-3xl font-bold tracking-tight text-content sm:text-4xl lg:text-[2.65rem]">
-            Layanan Surat Desa
-          </h1>
-          <p className="mt-3 max-w-[65ch] text-base leading-[1.7] text-content-muted sm:text-lg">
-            Pilih jenis surat di bawah ini untuk melihat berkas persyaratan yang
-            perlu disiapkan sebelum datang ke loket pelayanan kantor desa.
-          </p>
-        </div>
-      </section>
+      <KepalaHalaman
+        kicker="Administrasi Warga"
+        judul="Layanan Surat Desa"
+        deskripsi="Pilih jenis surat di bawah ini untuk melihat berkas persyaratan yang perlu disiapkan sebelum datang ke loket pelayanan kantor desa."
+        identitas="surat"
+      />
 
-      <div className="mx-auto max-w-6xl space-y-10 px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+      <div className="mx-auto max-w-6xl space-y-8 px-4 py-8 sm:space-y-10 sm:px-6 sm:py-14 lg:px-8">
         {/* Kartu Informasi Jam Pelayanan & Lokasi */}
         <section
           aria-label="Jam dan lokasi pelayanan surat"

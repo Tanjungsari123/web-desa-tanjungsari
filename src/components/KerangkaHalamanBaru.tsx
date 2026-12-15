@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faArrowLeft } from '@fortawesome/free-solid-svg-icons';
+import KepalaHalaman, { type JenisIdentitasHalaman } from './KepalaHalaman';
 import { VektorBalaiDesa } from './VektorPedesaan';
 
 interface KerangkaHalamanBaruProps {
@@ -8,35 +9,32 @@ interface KerangkaHalamanBaruProps {
   judul: string;
   deskripsi: string;
   keteranganTahap: string;
+  identitas: JenisIdentitasHalaman;
 }
 
 /**
  * Kerangka halaman sementara yang rapi untuk rute baru pada menu dropdown
- * sebelum konten interaktifnya diisi pada Tahap 4-7.
+ * sebelum konten interaktifnya diisi pada Tahap 5-7.
  */
 export default function KerangkaHalamanBaru({
   kicker,
   judul,
   deskripsi,
   keteranganTahap,
+  identitas,
 }: KerangkaHalamanBaruProps) {
   return (
     <div>
-      <section className="bg-pattern-anyaman border-b border-border-subtle bg-surface">
-        <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-          <p className="kicker-editorial">{kicker}</p>
-          <h1 className="mt-3 text-3xl font-bold tracking-tight text-content sm:text-4xl">
-            {judul}
-          </h1>
-          <p className="mt-3 max-w-[65ch] text-base leading-[1.7] text-content-muted sm:text-lg">
-            {deskripsi}
-          </p>
-        </div>
-      </section>
+      <KepalaHalaman
+        kicker={kicker}
+        judul={judul}
+        deskripsi={deskripsi}
+        identitas={identitas}
+      />
 
-      <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-        <div className="card-surface rounded-md p-8 text-center sm:p-12">
-          <VektorBalaiDesa className="mx-auto h-24 w-44 text-primary-text" />
+      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+        <div className="card-surface rounded-md p-7 text-center sm:p-12">
+          <VektorBalaiDesa className="mx-auto h-20 w-40 text-primary-text sm:h-24 sm:w-44" />
           <h2 className="mt-4 text-xl font-bold text-content sm:text-2xl">
             Halaman sedang disiapkan
           </h2>

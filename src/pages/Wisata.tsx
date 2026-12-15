@@ -13,6 +13,7 @@ export default function Wisata() {
       judul="Wisata Desa Tanjungsari"
       deskripsi="Daya tarik bentang alam perdesaan, agrowisata, dan kegiatan budaya masyarakat Desa Tanjungsari."
       keteranganTahap="Katalog destinasi wisata desa beserta informasi fasilitas, modal detail, dan integrasi titik lokasi ke Peta Desa akan dibangun pada Tahap 7."
+      identitas="wisata"
     />
   );
 }
