@@ -1,0 +1,72 @@
+{
+  "luas_hektare": 407.74,
+  "ketinggian_mdpl": 500,
+  "jumlah_dusun": 4,
+  "jumlah_rw": 8,
+  "pusat_peta": [-7.1475, 108.1945],
+  "zoom_default": 15,
+  "catatan_data": "Poligon garis batas wilayah dan koordinat titik merupakan simulasi terukur di area Desa Tanjungsari, Kec. Sukaresik yang siap diganti file GeoJSON resmi pemerintah desa.",
+  "batas_administratif": [
+    {
+      "arah": "Utara",
+      "berbatasan_dengan": "Desa Puteran / Desa Tanjungkerta",
+      "wilayah_induk": "Kecamatan Pagerageung, Kab. Tasikmalaya",
+      "penanda_batas": "Jalur punggungan lahan pertanian & patok batas desa"
+    },
+    {
+      "arah": "Timur",
+      "berbatasan_dengan": "Wilayah Kecamatan Panumbangan",
+      "wilayah_induk": "Kabupaten Ciamis",
+      "penanda_batas": "Aliran Sungai Citanduy"
+    },
+    {
+      "arah": "Selatan",
+      "berbatasan_dengan": "Desa di Wilayah Kecamatan Sukaresik",
+      "wilayah_induk": "Kecamatan Sukaresik, Kab. Tasikmalaya",
+      "penanda_batas": "Aliran Sungai Cikidang & jaringan irigasi"
+    },
+    {
+      "arah": "Barat",
+      "berbatasan_dengan": "Desa Sukamaju / Desa Sukapancar",
+      "wilayah_induk": "Kecamatan Pagerageung, Kab. Tasikmalaya",
+      "penanda_batas": "Hamparan pesawahan barat & jalan penghubung desa"
+    }
+  ],
+  "geojson_batas": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "properties": {
+          "nama_desa": "Desa Tanjungsari",
+          "kecamatan": "Sukaresik",
+          "kabupaten": "Tasikmalaya",
+          "status_data": "Poligon simulasi siap ganti GeoJSON resmi"
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [108.1872, -7.1412],
+              [108.1915, -7.1398],
+              [108.1968, -7.1401],
+              [108.2012, -7.1410],
+              [108.2031, -7.1428],
+              [108.2033, -7.1462],
+              [108.2029, -7.1496],
+              [108.2024, -7.1526],
+              [108.1998, -7.1548],
+              [108.1952, -7.1554],
+              [108.1906, -7.1549],
+              [108.1870, -7.1534],
+              [108.1858, -7.1502],
+              [108.1860, -7.1465],
+              [108.1864, -7.1434],
+              [108.1872, -7.1412]
+            ]
+          ]
+        }
+      }
+    ]
+  }
+}

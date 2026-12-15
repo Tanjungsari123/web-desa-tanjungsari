@@ -1,0 +1,110 @@
+[
+  {
+    "id": 1,
+    "nama": "Balai Desa & Kantor Kepala Desa Tanjungsari",
+    "kategori": "pemerintahan",
+    "dusun": "Pusat Desa",
+    "koordinat": [-7.1474, 108.1944],
+    "deskripsi": "Pusat pelayanan administrasi surat warga, sekretariat pemerintah desa, aula musyawarah desa, dan sekretariat BPD.",
+    "keterangan_lokasi": "[Titik simulasi pusat pemerintahan desa]"
+  },
+  {
+    "id": 2,
+    "nama": "Wilayah Permukiman Dusun I",
+    "kategori": "dusun",
+    "dusun": "Dusun I",
+    "koordinat": [-7.1434, 108.1912],
+    "deskripsi": "Kawasan permukiman warga dan lahan pertanian bagian barat-utara Desa Tanjungsari.",
+    "keterangan_lokasi": "Wilayah kerja Kepala Dusun I"
+  },
+  {
+    "id": 3,
+    "nama": "Wilayah Permukiman Dusun II",
+    "kategori": "dusun",
+    "dusun": "Dusun II",
+    "koordinat": [-7.1438, 108.1982],
+    "deskripsi": "Kawasan permukiman warga serta hamparan pesawahan irigasi di bagian timur-utara desa.",
+    "keterangan_lokasi": "Wilayah kerja Kepala Dusun II"
+  },
+  {
+    "id": 4,
+    "nama": "Wilayah Permukiman Dusun III",
+    "kategori": "dusun",
+    "dusun": "Dusun III",
+    "koordinat": [-7.1510, 108.1904],
+    "deskripsi": "Kawasan permukiman warga dan sentra kerajinan rumah tangga di bagian barat-selatan desa.",
+    "keterangan_lokasi": "Wilayah kerja Kepala Dusun III"
+  },
+  {
+    "id": 5,
+    "nama": "Wilayah Permukiman Dusun IV",
+    "kategori": "dusun",
+    "dusun": "Dusun IV",
+    "koordinat": [-7.1514, 108.1986],
+    "deskripsi": "Kawasan permukiman warga bagian tenggara yang berdekatan dengan aliran Sungai Citanduy.",
+    "keterangan_lokasi": "Wilayah kerja Kepala Dusun IV"
+  },
+  {
+    "id": 6,
+    "nama": "Poskesdes & Posyandu Terpadu Tanjungsari",
+    "kategori": "fasilitas",
+    "dusun": "Pusat Desa",
+    "koordinat": [-7.1466, 108.1932],
+    "deskripsi": "Layanan kesehatan dasar warga, pemeriksaan ibu hamil, imunisasi balita, dan pemantauan kesehatan lansia.",
+    "keterangan_lokasi": "Fasilitas Kesehatan Desa"
+  },
+  {
+    "id": 7,
+    "nama": "Masjid Jami Desa Tanjungsari",
+    "kategori": "fasilitas",
+    "dusun": "Pusat Desa",
+    "koordinat": [-7.1479, 108.1953],
+    "deskripsi": "Sarana ibadah utama dan pusat kegiatan keagamaan masyarakat Desa Tanjungsari.",
+    "keterangan_lokasi": "Fasilitas Ibadah"
+  },
+  {
+    "id": 8,
+    "nama": "SD Negeri Wilayah Tanjungsari",
+    "kategori": "fasilitas",
+    "dusun": "Dusun II",
+    "koordinat": [-7.1455, 108.1964],
+    "deskripsi": "Sarana pendidikan dasar bagi anak-anak usia sekolah di lingkungan Desa Tanjungsari.",
+    "keterangan_lokasi": "Fasilitas Pendidikan"
+  },
+  {
+    "id": 9,
+    "nama": "Sentra Kerajinan Anyaman Warga",
+    "kategori": "umkm",
+    "dusun": "Dusun III",
+    "koordinat": [-7.1494, 108.1924],
+    "deskripsi": "Kelompok pengrajin anyaman bambu dan perlengkapan rumah tangga khas perdesaan Tasikmalaya.",
+    "keterangan_lokasi": "Titik Potensi UMKM Kerajinan"
+  },
+  {
+    "id": 10,
+    "nama": "Sentra Olahan Pangan & Hasil Tani",
+    "kategori": "umkm",
+    "dusun": "Dusun I",
+    "koordinat": [-7.1449, 108.1902],
+    "deskripsi": "Unit usaha warga yang mengolah camilan tradisional, beras lokal, dan hasil kebun masyarakat.",
+    "keterangan_lokasi": "Titik Potensi UMKM Kuliner & Tani"
+  },
+  {
+    "id": 11,
+    "nama": "Agrowisata Bentang Sawah Tanjungsari",
+    "kategori": "wisata",
+    "dusun": "Dusun II",
+    "koordinat": [-7.1426, 108.1950],
+    "deskripsi": "Hamparan pesawahan hijau dengan jalur jalan sehat pagi dan pemandangan perbukitan Priangan Timur.",
+    "keterangan_lokasi": "Potensi Agrowisata Desa"
+  },
+  {
+    "id": 12,
+    "nama": "Tepian Sungai & Lanskap Timur Desa",
+    "kategori": "wisata",
+    "dusun": "Dusun IV",
+    "koordinat": [-7.1486, 108.2012],
+    "deskripsi": "Kawasan ruang terbuka hijau di sisi timur desa dekat aliran Sungai Citanduy yang sejuk dan asri.",
+    "keterangan_lokasi": "Potensi Wisata Alam"
+  }
+]

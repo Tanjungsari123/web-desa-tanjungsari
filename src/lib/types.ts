@@ -76,3 +76,56 @@ export interface LayananSuratItem {
   catatan?: string;
   urutan: number;
 }
+
+export type KategoriTitikPeta =
+  | 'pemerintahan'
+  | 'dusun'
+  | 'fasilitas'
+  | 'umkm'
+  | 'wisata';
+
+export interface TitikPetaItem {
+  id: number;
+  nama: string;
+  kategori: KategoriTitikPeta;
+  dusun: string;
+  koordinat: [number, number];
+  deskripsi: string;
+  keterangan_lokasi: string;
+}
+
+export interface BatasAdministratifItem {
+  arah: 'Utara' | 'Timur' | 'Selatan' | 'Barat';
+  berbatasan_dengan: string;
+  wilayah_induk: string;
+  penanda_batas: string;
+}
+
+export interface GeoJsonPoligonDesa {
+  type: 'FeatureCollection';
+  features: Array<{
+    type: 'Feature';
+    properties: {
+      nama_desa: string;
+      kecamatan: string;
+      kabupaten: string;
+      status_data: string;
+    };
+    geometry: {
+      type: 'Polygon';
+      coordinates: number[][][];
+    };
+  }>;
+}
+
+export interface DataWilayahDesa {
+  luas_hektare: number;
+  ketinggian_mdpl: number;
+  jumlah_dusun: number;
+  jumlah_rw: number;
+  pusat_peta: [number, number];
+  zoom_default: number;
+  catatan_data: string;
+  batas_administratif: BatasAdministratifItem[];
+  geojson_batas: GeoJsonPoligonDesa;
+}

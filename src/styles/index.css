@@ -266,6 +266,31 @@
   box-shadow: var(--shadow-elevated);
 }
 
+/* Penyesuaian Editorial Komponen Peta Leaflet */
+.leaflet-container img.leaflet-tile,
+.leaflet-container img.leaflet-image-layer {
+  max-width: none !important;
+  max-height: none !important;
+}
+
+.pin-peta-desa {
+  background: transparent;
+  border: 0;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 6px !important;
+  border: 1px solid #D7E0DA;
+  box-shadow: 0 6px 20px rgba(19, 27, 22, 0.14) !important;
+}
+
+.leaflet-bar {
+  border: 1px solid var(--border-strong) !important;
+  border-radius: 4px !important;
+  overflow: hidden;
+  box-shadow: var(--shadow-card) !important;
+}
+
 /* Pattern Latar Grid Kotak */
 .bg-pattern-anyaman {
   background-image: var(--pattern-desa);
