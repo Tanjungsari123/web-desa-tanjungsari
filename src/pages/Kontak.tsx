@@ -2,18 +2,17 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
-  faArrowRight,
   faCircleInfo,
   faClock,
   faComments,
   faFileLines,
   faLocationDot,
-  faMapLocationDot,
 } from '@fortawesome/free-solid-svg-icons';
 import type { InfoDesa } from '../lib/types';
 import { buatTautanWhatsApp, getInfoDesa } from '../lib/infoDesa';
 import { usePageMeta } from '../lib/seo';
 import KepalaHalaman from '../components/KepalaHalaman';
+import RingkasanPetaDesa from '../components/RingkasanPetaDesa';
 import StatusMuatData from '../components/StatusMuatData';
 
 export default function Kontak() {
@@ -234,31 +233,10 @@ export default function Kontak() {
                   />
                 </div>
               ) : (
-                <div className="card-surface flex h-full min-h-[320px] w-full flex-col items-center justify-center rounded-md p-8 text-center sm:min-h-[400px]">
-                  <FontAwesomeIcon
-                    icon={faMapLocationDot}
-                    className="h-7 w-7 text-primary-text"
-                    aria-hidden="true"
-                  />
-                  <p className="mt-3 text-lg font-bold text-content">
-                    Peta Lokasi &amp; Batas Desa Tanjungsari
-                  </p>
-                  <p className="mt-2 max-w-sm text-sm leading-relaxed text-content-muted">
-                    Peta interaktif lokasi balai desa beserta garis batas
-                    wilayah Desa Tanjungsari sedang disiapkan.
-                  </p>
-                  <Link
-                    to="/peta-desa"
-                    className="mt-5 inline-flex min-h-[42px] items-center gap-2 rounded border border-border-strong bg-surface px-4 py-2 text-sm font-semibold text-content transition-colors hover:bg-surface-subtle"
-                  >
-                    <span>Lihat halaman Peta Wilayah</span>
-                    <FontAwesomeIcon
-                      icon={faArrowRight}
-                      className="h-3.5 w-3.5 text-primary-text"
-                      aria-hidden="true"
-                    />
-                  </Link>
-                </div>
+                <RingkasanPetaDesa
+                  tundaHinggaTerlihat={false}
+                  idTitikFokusAwal={1}
+                />
               )}
             </section>
           </div>
