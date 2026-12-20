@@ -9,6 +9,7 @@ import {
   faUsers,
 } from '@fortawesome/free-solid-svg-icons';
 import type { StatistikDesa } from '../lib/types';
+import { hitungPersen } from '../lib/statistik';
 import StatusMuatData from './StatusMuatData';
 
 interface DesaDalamAngkaSectionProps {
@@ -60,6 +61,14 @@ export default function DesaDalamAngkaSection({
       ]
     : [];
 
+  const totalGender = statistik?.gender
+    ? statistik.gender.laki_laki + statistik.gender.perempuan
+    : 0;
+  const lebarPersenLaki =
+    statistik?.gender && totalGender > 0
+      ? (statistik.gender.laki_laki / totalGender) * 100
+      : 50;
+
   return (
     <section
       aria-labelledby="judul-desa-dalam-angka"
@@ -75,7 +84,8 @@ export default function DesaDalamAngkaSection({
             Desa dalam angka
           </h2>
           <p className="mt-2 text-base leading-relaxed text-content-muted">
-            Ringkasan agregat kependudukan dan pembagian wilayah Desa Tanjungsari.
+            Ringkasan agregat kependudukan dan pembagian wilayah Desa
+            Tanjungsari.
           </p>
         </div>
 
@@ -138,6 +148,64 @@ export default function DesaDalamAngkaSection({
               </div>
             ))}
           </div>
+
+          {/* Pita Perbandingan Ringkas Laki-laki vs Perempuan */}
+          {statistik.gender && totalGender > 0 && (
+            <div className="card-surface mt-3 rounded-md px-4 py-3 sm:px-5">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+                <span className="inline-flex items-center gap-2 text-content">
+                  <span
+                    aria-hidden="true"
+                    className="h-2.5 w-2.5 shrink-0 rounded-[2px] bg-primary"
+                  />
+                  <span className="text-content-muted">Laki-laki:</span>
+                  <strong className="font-bold text-content">
+                    {statistik.gender.laki_laki.toLocaleString('id-ID')}
+                  </strong>
+                  <span className="text-content-muted">
+                    ({hitungPersen(statistik.gender.laki_laki, totalGender)})
+                  </span>
+                </span>
+
+                <span className="inline-flex items-center gap-2 text-content">
+                  <span className="text-content-muted">Perempuan:</span>
+                  <strong className="font-bold text-content">
+                    {statistik.gender.perempuan.toLocaleString('id-ID')}
+                  </strong>
+                  <span className="text-content-muted">
+                    ({hitungPersen(statistik.gender.perempuan, totalGender)})
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="h-2.5 w-2.5 shrink-0 rounded-[2px] bg-accent"
+                  />
+                </span>
+              </div>
+
+              <svg
+                viewBox="0 0 100 4"
+                preserveAspectRatio="none"
+                role="img"
+                aria-label={`Proporsi Laki-laki ${hitungPersen(statistik.gender.laki_laki, totalGender)} dan Perempuan ${hitungPersen(statistik.gender.perempuan, totalGender)}`}
+                className="mt-2 h-2 w-full overflow-hidden rounded-[2px]"
+              >
+                <rect
+                  x="0"
+                  y="0"
+                  width={Math.max(0, lebarPersenLaki - 0.35)}
+                  height="4"
+                  fill="var(--primary)"
+                />
+                <rect
+                  x={Math.min(100, lebarPersenLaki + 0.35)}
+                  y="0"
+                  width={Math.max(0, 100 - lebarPersenLaki - 0.35)}
+                  height="4"
+                  fill="var(--accent)"
+                />
+              </svg>
+            </div>
+          )}
 
           {statistik.keterangan && (
             <p className="mt-3 text-xs text-content-muted">
