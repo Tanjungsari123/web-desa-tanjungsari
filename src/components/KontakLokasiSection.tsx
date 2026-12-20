@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react';
 import { Link } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
@@ -7,8 +8,9 @@ import {
 } from '@fortawesome/free-solid-svg-icons';
 import type { InfoDesa } from '../lib/types';
 import { buatTautanWhatsApp } from '../lib/infoDesa';
-import RingkasanPetaDesa from './RingkasanPetaDesa';
 import StatusMuatData from './StatusMuatData';
+
+const RingkasanPetaDesa = lazy(() => import('./RingkasanPetaDesa'));
 
 interface KontakLokasiSectionProps {
   infoDesa: InfoDesa | null;
@@ -150,7 +152,15 @@ export default function KontakLokasiSection({
                   />
                 </div>
               ) : (
-                <RingkasanPetaDesa tundaHinggaTerlihat={true} />
+                <Suspense
+                  fallback={
+                    <div className="card-surface flex min-h-[340px] items-center justify-center rounded-md p-6 text-sm text-content-muted">
+                      Menyiapkan ringkasan peta wilayah...
+                    </div>
+                  }
+                >
+                  <RingkasanPetaDesa tundaHinggaTerlihat={true} />
+                </Suspense>
               )}
             </div>
           </div>

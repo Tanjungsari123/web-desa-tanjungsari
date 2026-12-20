@@ -167,6 +167,7 @@ export default function Berita() {
                       height={450}
                       aspectClass="aspect-[16/10]"
                       zoomSaatHover={true}
+                      prioritasUtama={true}
                     />
                   </Link>
                 </div>

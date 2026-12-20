@@ -61,7 +61,11 @@ export default function Layout() {
       <DummyNoticeBar />
       <Header />
 
-      <main id="konten-utama" tabIndex={-1} className="flex-1 outline-none">
+      <main
+        id="konten-utama"
+        tabIndex={-1}
+        className="min-h-[100svh] flex-1 outline-none"
+      >
         <Suspense fallback={<IndikatorMuatHalaman />}>
           <div key={pathname} className="transisi-halaman">
             <Outlet />

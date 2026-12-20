@@ -43,8 +43,7 @@ export default function FotoDesa({
           width={width}
           height={height}
           loading={prioritasUtama ? 'eager' : 'lazy'}
-          decoding={prioritasUtama ? 'sync' : 'async'}
-          fetchPriority={prioritasUtama ? 'high' : 'auto'}
+          decoding="async"
           onError={() => setGagalMuat(true)}
           className={`h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
             zoomSaatHover ? 'group-hover:scale-[1.03]' : ''

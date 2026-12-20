@@ -1,8 +1,8 @@
 import { lazy } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import Layout from './components/Layout';
-import Beranda from './pages/Beranda';
 
+const Beranda = lazy(() => import('./pages/Beranda'));
 const Profil = lazy(() => import('./pages/Profil'));
 const PerangkatDesa = lazy(() => import('./pages/PerangkatDesa'));
 const Lembaga = lazy(() => import('./pages/Lembaga'));

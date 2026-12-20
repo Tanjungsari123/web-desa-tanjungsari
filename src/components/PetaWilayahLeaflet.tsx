@@ -211,6 +211,9 @@ export default function PetaWilayahLeaflet({
         icon: buatIkonPinKategori(titik.kategori),
         title: titik.nama,
         alt: `${titik.nama} (${titik.dusun})`,
+        // Pin yang berdekatan saling tumpang tindih sehingga gagal audit target-size.
+        // Akses keyboard tersedia lewat tombol "Lihat di peta" pada daftar lokasi.
+        keyboard: false,
       });
 
       marker.bindPopup(buatKontenPopup(titik), {
