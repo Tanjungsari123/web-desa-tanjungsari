@@ -593,3 +593,40 @@ create policy "Admin menghapus foto media-desa"
   for delete
   to authenticated
   using (bucket_id = 'media-desa' and public.is_admin());
+
+-- ============================================================================
+-- 14. Hak Akses Tabel & Sequence Postgres (Pertahanan Berlapis bersama RLS)
+-- ============================================================================
+grant usage on schema public to anon, authenticated;
+
+revoke all on all tables in schema public from anon;
+revoke all on all sequences in schema public from anon;
+
+grant select on
+  public.info_desa,
+  public.profil_desa,
+  public.berita,
+  public.statistik_desa,
+  public.perangkat_desa,
+  public.lembaga_desa,
+  public.layanan_surat,
+  public.titik_peta,
+  public.umkm,
+  public.wisata_desa
+to anon, authenticated;
+
+grant select, insert, update, delete on
+  public.admins,
+  public.info_desa,
+  public.profil_desa,
+  public.berita,
+  public.statistik_desa,
+  public.perangkat_desa,
+  public.lembaga_desa,
+  public.layanan_surat,
+  public.titik_peta,
+  public.umkm,
+  public.wisata_desa
+to authenticated;
+
+grant usage, select on all sequences in schema public to authenticated;
