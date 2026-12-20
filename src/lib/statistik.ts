@@ -2,8 +2,8 @@ import statistikDummy from '../data/statistik.json';
 import type { StatistikDesa } from './types';
 
 /**
- * Mengambil rekap data agregat penduduk Desa Tanjungsari.
- * Pada Tahap 4, isi fungsi ini akan diganti dengan query ke Supabase.
+ * Mengambil rekap data agregat dan rincian demografi penduduk Desa Tanjungsari.
+ * Pada Tahap 8, isi fungsi ini akan diganti dengan query ke tabel `statistik_desa` di Supabase.
  */
 export async function getStatistikDesa(): Promise<StatistikDesa | null> {
   if (!statistikDummy || typeof statistikDummy !== 'object') {
@@ -22,4 +22,18 @@ export async function getStatistikDesa(): Promise<StatistikDesa | null> {
   }
 
   return data;
+}
+
+/**
+ * Menghitung persentase satu desimal (format Indonesia, contoh "50,6%").
+ */
+export function hitungPersen(nilai: number, total: number): string {
+  if (total <= 0 || nilai <= 0) {
+    return '0%';
+  }
+  const persen = (nilai / total) * 100;
+  return `${persen.toLocaleString('id-ID', {
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1,
+  })}%`;
 }

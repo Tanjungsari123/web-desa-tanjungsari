@@ -7,12 +7,37 @@ export interface BeritaItem {
   dibuat_pada: string;
 }
 
+export interface RincianKategoriStatistik {
+  label: string;
+  jumlah: number;
+  keterangan?: string;
+}
+
+export interface SebaranDusunStatistik {
+  dusun: string;
+  penduduk: number;
+  kk: number;
+  rw: number;
+}
+
+export interface StatistikGender {
+  laki_laki: number;
+  perempuan: number;
+}
+
 export interface StatistikDesa {
   jumlah_penduduk: number;
   jumlah_kk: number;
   jumlah_dusun: number;
   jumlah_rw: number;
+  luas_wilayah_ha?: number;
+  terakhir_diperbarui?: string;
   keterangan?: string;
+  gender?: StatistikGender;
+  kelompok_usia?: RincianKategoriStatistik[];
+  pekerjaan_utama?: RincianKategoriStatistik[];
+  tingkat_pendidikan?: RincianKategoriStatistik[];
+  sebaran_dusun?: SebaranDusunStatistik[];
 }
 
 export interface InfoDesa {

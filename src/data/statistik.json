@@ -3,5 +3,128 @@
   "jumlah_kk": 1677,
   "jumlah_dusun": 4,
   "jumlah_rw": 8,
-  "keterangan": "Angka simulasi sementara, wajib diverifikasi ke kantor desa sebelum dipublikasikan resmi."
+  "luas_wilayah_ha": 407.74,
+  "terakhir_diperbarui": "Semester II [Tahun Berjalan]",
+  "keterangan": "Angka simulasi sementara untuk peragaan struktur infografis, wajib diverifikasi bersama operator kependudukan desa sebelum dipublikasikan resmi.",
+  "gender": {
+    "laki_laki": 2742,
+    "perempuan": 2678
+  },
+  "kelompok_usia": [
+    {
+      "label": "0 - 14 Thn",
+      "jumlah": 1264,
+      "keterangan": "Usia anak-anak dan pelajar pendidikan dasar"
+    },
+    {
+      "label": "15 - 24 Thn",
+      "jumlah": 918,
+      "keterangan": "Usia remaja, pemuda, dan pendidikan menengah/tinggi"
+    },
+    {
+      "label": "25 - 44 Thn",
+      "jumlah": 1642,
+      "keterangan": "Kelompok usia produktif dewasa muda"
+    },
+    {
+      "label": "45 - 64 Thn",
+      "jumlah": 1116,
+      "keterangan": "Kelompok usia produktif dewasa madya"
+    },
+    {
+      "label": "65+ Thn",
+      "jumlah": 480,
+      "keterangan": "Warga lanjut usia (sasaran layanan Posyandu Lansia)"
+    }
+  ],
+  "sebaran_dusun": [
+    {
+      "dusun": "Dusun I",
+      "penduduk": 1485,
+      "kk": 462,
+      "rw": 2
+    },
+    {
+      "dusun": "Dusun II",
+      "penduduk": 1390,
+      "kk": 431,
+      "rw": 2
+    },
+    {
+      "dusun": "Dusun III",
+      "penduduk": 1315,
+      "kk": 405,
+      "rw": 2
+    },
+    {
+      "dusun": "Dusun IV",
+      "penduduk": 1230,
+      "kk": 379,
+      "rw": 2
+    }
+  ],
+  "tingkat_pendidikan": [
+    {
+      "label": "Belum / Tidak Sekolah",
+      "jumlah": 785,
+      "keterangan": "Termasuk usia balita dan anak pra-sekolah"
+    },
+    {
+      "label": "SD / Sederajat",
+      "jumlah": 1640,
+      "keterangan": "Tamat atau sedang menempuh pendidikan dasar"
+    },
+    {
+      "label": "SMP / Sederajat",
+      "jumlah": 1395,
+      "keterangan": "Tamat pendidikan menengah pertama / MTs"
+    },
+    {
+      "label": "SMA / SMK / Sederajat",
+      "jumlah": 1265,
+      "keterangan": "Tamat pendidikan menengah atas / kejuruan / MA"
+    },
+    {
+      "label": "Diploma & Sarjana",
+      "jumlah": 335,
+      "keterangan": "Lulusan perguruan tinggi (D1 hingga S1/S2)"
+    }
+  ],
+  "pekerjaan_utama": [
+    {
+      "label": "Petani & Pekebun",
+      "jumlah": 1490,
+      "keterangan": "Penggarap sawah padi dan kebun tanaman pangan"
+    },
+    {
+      "label": "Pelajar & Belum Bekerja",
+      "jumlah": 1700,
+      "keterangan": "Anak usia sekolah, mahasiswa, dan tanggungan keluarga"
+    },
+    {
+      "label": "Buruh Tani & Harian",
+      "jumlah": 640,
+      "keterangan": "Pekerja harian sektor pertanian dan bangunan desa"
+    },
+    {
+      "label": "Pedagang & Pelaku UMKM",
+      "jumlah": 585,
+      "keterangan": "Usaha warung, kuliner olahan, dan niaga hasil desa"
+    },
+    {
+      "label": "Karyawan Swasta & Jasa",
+      "jumlah": 495,
+      "keterangan": "Pekerja sektor usaha swasta, transportasi, dan jasa"
+    },
+    {
+      "label": "Pengrajin Rumah Tangga",
+      "jumlah": 345,
+      "keterangan": "Pengrajin anyaman bambu dan kerajinan lokal"
+    },
+    {
+      "label": "ASN, Guru, & Perangkat",
+      "jumlah": 165,
+      "keterangan": "Pendidik, tenaga kesehatan, aparatur sipil, dan perangkat desa"
+    }
+  ]
 }
