@@ -1,5 +1,7 @@
 /**
- * Ubah ke `false` saat seluruh data contoh sudah diganti
- * dengan data resmi dari Pemerintah Desa Tanjungsari.
+ * Secara bawaan bernilai `true` selama masa peragaan data contoh.
+ * Dapat dimatikan kapan saja lewat environment variable `VITE_SHOW_DUMMY_LABEL=false`
+ * saat seluruh data resmi Pemerintah Desa Tanjungsari sudah diverifikasi.
  */
-export const SHOW_DUMMY_LABEL = true;
+export const SHOW_DUMMY_LABEL =
+  import.meta.env.VITE_SHOW_DUMMY_LABEL !== 'false';

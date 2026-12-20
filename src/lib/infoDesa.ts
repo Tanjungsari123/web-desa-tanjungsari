@@ -1,16 +1,41 @@
 import infoDesaDummy from '../data/info_desa.json';
+import { jalankanQueryPublik } from './supabase';
 import type { InfoDesa } from './types';
 
-/**
- * Mengambil informasi umum kantor desa (alamat, jam pelayanan, kontak, tanggal pembaruan).
- * Pada Tahap 4, fungsi ini dapat dihubungkan ke pengaturan desa di Supabase.
- */
-export async function getInfoDesa(): Promise<InfoDesa> {
+function bacaInfoDesaLokal(): InfoDesa {
   if (!infoDesaDummy || typeof infoDesaDummy !== 'object') {
     throw new Error('Data informasi kantor desa tidak dapat dimuat.');
   }
-
   return infoDesaDummy as InfoDesa;
+}
+
+/**
+ * Mengambil informasi umum kantor desa (alamat, jam pelayanan, kontak, tanggal pembaruan).
+ * Membaca tabel `public.info_desa` di Supabase bila `.env` aktif.
+ */
+export async function getInfoDesa(): Promise<InfoDesa> {
+  return jalankanQueryPublik<InfoDesa>(
+    'info_desa',
+    async (client) => {
+      const { data, error } = await client
+        .from('info_desa')
+        .select(
+          'nama_desa, kecamatan, kabupaten, deskripsi_hero, foto_hero_url, alamat_kantor, jam_pelayanan, nomor_whatsapp, peta_embed_url, terakhir_diperbarui, tampilkan_pita_contoh',
+        )
+        .eq('id', 1)
+        .maybeSingle();
+
+      if (error) {
+        throw new Error(error.message);
+      }
+      if (!data) {
+        throw new Error('Pengaturan informasi desa belum diisi di database.');
+      }
+
+      return data as InfoDesa;
+    },
+    bacaInfoDesaLokal,
+  );
 }
 
 /**

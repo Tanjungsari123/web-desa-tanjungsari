@@ -1,15 +1,13 @@
 import profilDummy from '../data/profil_desa.json';
 import perangkatDummy from '../data/perangkat_desa.json';
+import { jalankanQueryPublik } from './supabase';
 import type {
   KategoriJabatanPerangkat,
   PerangkatDesaItem,
   ProfilDesa,
 } from './types';
 
-/**
- * Mengambil informasi sejarah singkat, visi, dan misi Desa Tanjungsari.
- */
-export async function getProfilDesa(): Promise<ProfilDesa> {
+function bacaProfilLokal(): ProfilDesa {
   if (
     !profilDummy ||
     !Array.isArray(profilDummy.sejarah) ||
@@ -18,21 +16,80 @@ export async function getProfilDesa(): Promise<ProfilDesa> {
   ) {
     throw new Error('Data profil desa belum lengkap atau tidak valid.');
   }
-
   return profilDummy as ProfilDesa;
 }
 
 /**
- * Mengambil daftar perangkat Desa Tanjungsari diurutkan sesuai struktur jabatan.
- * Pada Tahap 8, isi fungsi ini akan membaca tabel `perangkat_desa` di Supabase.
+ * Mengambil informasi sejarah singkat, visi, dan misi Desa Tanjungsari.
  */
-export async function getPerangkatDesa(): Promise<PerangkatDesaItem[]> {
+export async function getProfilDesa(): Promise<ProfilDesa> {
+  return jalankanQueryPublik<ProfilDesa>(
+    'profil_desa',
+    async (client) => {
+      const { data, error } = await client
+        .from('profil_desa')
+        .select('sejarah, visi, misi')
+        .eq('id', 1)
+        .maybeSingle();
+
+      if (error) {
+        throw new Error(error.message);
+      }
+      if (!data) {
+        return { sejarah: [], visi: '', misi: [] };
+      }
+
+      return {
+        sejarah: Array.isArray(data.sejarah) ? (data.sejarah as string[]) : [],
+        visi: typeof data.visi === 'string' ? data.visi : '',
+        misi: Array.isArray(data.misi) ? (data.misi as string[]) : [],
+      };
+    },
+    bacaProfilLokal,
+  );
+}
+
+function bacaPerangkatLokal(): PerangkatDesaItem[] {
   if (!Array.isArray(perangkatDummy)) {
     throw new Error('Format data perangkat desa tidak valid.');
   }
-
   return [...(perangkatDummy as PerangkatDesaItem[])].sort(
     (a, b) => a.urutan - b.urutan,
+  );
+}
+
+/**
+ * Mengambil daftar perangkat Desa Tanjungsari diurutkan sesuai struktur jabatan.
+ */
+export async function getPerangkatDesa(): Promise<PerangkatDesaItem[]> {
+  return jalankanQueryPublik<PerangkatDesaItem[]>(
+    'perangkat_desa',
+    async (client) => {
+      const { data, error } = await client
+        .from('perangkat_desa')
+        .select(
+          'id, nama, jabatan, kategori_jabatan, masa_jabatan, tupoksi, urutan, foto_url',
+        )
+        .order('urutan', { ascending: true });
+
+      if (error) {
+        throw new Error(error.message);
+      }
+
+      return (data ?? []).map((baris) => ({
+        id: Number(baris.id),
+        nama: String(baris.nama ?? ''),
+        jabatan: String(baris.jabatan ?? ''),
+        kategori_jabatan: baris.kategori_jabatan as KategoriJabatanPerangkat,
+        masa_jabatan: String(baris.masa_jabatan ?? ''),
+        tupoksi: Array.isArray(baris.tupoksi)
+          ? (baris.tupoksi as string[])
+          : [],
+        urutan: Number(baris.urutan ?? 1),
+        foto_url: baris.foto_url ? String(baris.foto_url) : null,
+      }));
+    },
+    bacaPerangkatLokal,
   );
 }
 
@@ -69,8 +126,6 @@ const PETA_ROMAWI_DUSUN: Record<string, string> = {
 
 /**
  * Menghasilkan 2 karakter inisial untuk avatar perangkat desa.
- * Jika nama masih berupa placeholder `[Nama ...]`, inisial diambil dari jabatan
- * agar avatar tetap informatif, dan otomatis memakai nama asli saat diisi nanti.
  */
 export function ambilInisialPerangkat(nama: string, jabatan: string): string {
   if (nama.includes('[') && /^kepala dusun\s+/i.test(jabatan)) {

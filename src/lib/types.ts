@@ -51,6 +51,7 @@ export interface InfoDesa {
   nomor_whatsapp: string;
   peta_embed_url: string | null;
   terakhir_diperbarui: string;
+  tampilkan_pita_contoh?: boolean;
 }
 
 export interface ProfilDesa {
