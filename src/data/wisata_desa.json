@@ -1,0 +1,74 @@
+[
+  {
+    "id": 1,
+    "nama_destinasi": "Agrowisata Bentang Sawah Tanjungsari",
+    "kategori": "Agrowisata",
+    "dusun": "Dusun II",
+    "foto_url": "/images/contoh/sawah-tasikmalaya.webp",
+    "ringkasan": "Hamparan pesawahan hijau khas Priangan Timur dengan jalur jalan santai pagi, udara perdesaan yang sejuk, serta aktivitas pertanian tradisional warga.",
+    "deskripsi_lengkap": "Kawasan pesawahan irigasi di Dusun II menawarkan panorama lanskap pertanian terbuka yang tenang dengan latar perbukitan Tasikmalaya utara. Pengunjung dapat menikmati jalan sehat pagi maupun sore di sepanjang pematang jalan usaha tani, menyaksikan musim tanam (tandur) dan panen padi, serta berinteraksi dengan kelompok tani setempat.",
+    "daya_tarik": [
+      "Jalur jalan santai dan bersepeda pagi membelah hamparan sawah hijau",
+      "Pemandangan matahari terbit dan suasana sejuk dataran Kecamatan Sukaresik",
+      "Pengenalan musim tanam padi tradisional (tandur) hingga pascapanen"
+    ],
+    "fasilitas": [
+      "Jalur jalan usaha tani yang dapat dilalui pejalan kaki & sepeda",
+      "Saung istirahat petani di tepi pematang",
+      "Akses dekat menuju permukiman warga & warung makan desa"
+    ],
+    "jam_kunjung": "Terbuka setiap hari (waktu terbaik pukul 06.00 - 09.30 WIB & 15.30 - 17.30 WIB)",
+    "tiket_masuk": "Gratis / terbuka untuk umum (tetap menjaga kebersihan & tanaman petani)",
+    "id_titik_peta": 11,
+    "sorotan_utama": true,
+    "urutan": 1
+  },
+  {
+    "id": 2,
+    "nama_destinasi": "Tepian Sungai & Lanskap Timur Desa",
+    "kategori": "Wisata Alam",
+    "dusun": "Dusun IV",
+    "foto_url": "/images/contoh/sungai-pedesaan-jabar.webp",
+    "ringkasan": "Ruang terbuka hijau alami di sisi timur desa dekat aliran Sungai Citanduy dengan pepohonan rindang dan suasana teduh untuk melepas penat.",
+    "deskripsi_lengkap": "Berada di koridor timur Desa Tanjungsari yang berbatasan langsung dengan aliran Sungai Citanduy, kawasan ini memiliki deretan pepohonan rimbun dan udara segar. Cocok sebagai tempat bersantai sore bersama keluarga sembari menikmati gemericik aliran sungai dari area tepian yang aman.",
+    "daya_tarik": [
+      "Panorama alami aliran sungai batas wilayah Tasikmalaya dan Ciamis",
+      "Pepohonan tepi sungai yang teduh dan udara sejuk perdesaan",
+      "Spot fotografi alam pedesaan pada pagi dan sore hari"
+    ],
+    "fasilitas": [
+      "Area tepian teduh untuk duduk santai",
+      "Akses jalan lingkungan dari Dusun IV",
+      "Dekat masjid dan warung warga setempat"
+    ],
+    "jam_kunjung": "Setiap hari pukul 06.30 - 17.00 WIB (memperhatikan kondisi cuaca)",
+    "tiket_masuk": "Gratis (pengunjung wajib mengutamakan keselamatan di sekitar tepian sungai)",
+    "id_titik_peta": 12,
+    "sorotan_utama": false,
+    "urutan": 2
+  },
+  {
+    "id": 3,
+    "nama_destinasi": "Kampung Edukasi Anyaman & Tradisi Desa",
+    "kategori": "Budaya & Edukasi",
+    "dusun": "Dusun III",
+    "foto_url": "/images/contoh/anyaman-tasikmalaya.webp",
+    "ringkasan": "Kunjungan edukasi melihat langsung proses meraut dan menganyam bambu di rumah-rumah pengrajin warga sekaligus membawa pulang buah tangan lokal.",
+    "deskripsi_lengkap": "Di lingkungan Dusun III, keterampilan menganyam bilah bambu menjadi boboko, nyiru, dan besek diwariskan lintas generasi. Rombongan pelajar, mahasiswa KKN, maupun wisatawan minat khusus dapat belajar dasar menganyam langsung bersama pengrajin desa setelah berkoordinasi lebih dulu dengan pengurus desa.",
+    "daya_tarik": [
+      "Praktik langsung dasar menganyam bilah bambu bersama pengrajin lokal",
+      "Belanja produk kerajinan tangan langsung dari rumah produksi warga",
+      "Mengenal budaya gotong royong dan keseharian masyarakat Sunda perdesaan"
+    ],
+    "fasilitas": [
+      "Serambi kerja kelompok pengrajin rumah tangga",
+      "Etalase pemesanan suvenir & kerajinan anyaman",
+      "Pendampingan warga lokal (dengan konfirmasi jadwal lebih dulu)"
+    ],
+    "jam_kunjung": "Senin - Sabtu pukul 08.30 - 15.30 WIB (disarankan konfirmasi ke kantor desa untuk rombongan)",
+    "tiket_masuk": "Kunjungan terbuka; paket praktik edukasi menyesuaikan kesepakatan kelompok pengrajin",
+    "id_titik_peta": 13,
+    "sorotan_utama": false,
+    "urutan": 3
+  }
+]

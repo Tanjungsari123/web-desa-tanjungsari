@@ -1,0 +1,116 @@
+[
+  {
+    "id": 1,
+    "nama_produk": "Anyaman Bambu & Boboko Khas Tanjungsari",
+    "kategori": "Kerajinan & Anyaman",
+    "kisaran_harga": "Rp25.000 - Rp85.000 / unit (contoh)",
+    "pelaku_usaha": "[Nama Pengrajin / Kelompok Anyaman Dusun III]",
+    "dusun": "Dusun III",
+    "nomor_whatsapp": "[Nomor WhatsApp Pelaku UMKM]",
+    "foto_url": "/images/contoh/anyaman-tasikmalaya.webp",
+    "ringkasan": "Kerajinan bakul nasi (boboko), besek, dan wadah serbaguna dari bilah bambu pilihan hasil keterampilan tangan warga.",
+    "deskripsi_lengkap": "Produk anyaman bambu tradisional khas perdesaan Tasikmalaya yang dikerjakan langsung oleh pengrajin rumah tangga di Desa Tanjungsari. Bilah bambu dikeringkan secara alami sehingga ulet, awet, aman untuk wadah makanan tradisional, maupun suvenir acara.",
+    "keunggulan": [
+      "Bahan bambu lokal pilihan yang lentur dan tahan lama",
+      "Menerima pesanan eceran maupun partai besar (besek hajatan & suvenir)",
+      "Dikerjakan secara rapi oleh kelompok ibu dan pengrajin desa"
+    ],
+    "id_titik_peta": 9,
+    "urutan": 1
+  },
+  {
+    "id": 2,
+    "nama_produk": "Gula Aren Cetak & Semut Murni",
+    "kategori": "Kuliner & Olahan Pangan",
+    "kisaran_harga": "Rp22.000 - Rp35.000 / kg (contoh)",
+    "pelaku_usaha": "[Nama Usaha Olahan Gula Aren Dusun I]",
+    "dusun": "Dusun I",
+    "nomor_whatsapp": "[Nomor WhatsApp Pelaku UMKM]",
+    "foto_url": "/images/contoh/gula-aren-desa.webp",
+    "ringkasan": "Olahan nira aren murni yang dimasak secara tradisional menghasilkan aroma karamel khas tanpa pemanis buatan.",
+    "deskripsi_lengkap": "Gula aren cetak dan gula semut hasil sadapan nira segar yang diolah di dapur produksi rumahan warga Desa Tanjungsari. Cocok untuk bahan baku minuman kopi, kudapan tradisional Sunda, maupun bumbu masakan sehari-hari.",
+    "keunggulan": [
+      "Diproses dari nira murni tanpa tambahan pengawet dan pewarna",
+      "Tersedia dalam bentuk batok cetak tradisional maupun bubuk gula semut",
+      "Dikemas bersih dan tahan simpan di suhu ruang kering"
+    ],
+    "id_titik_peta": 10,
+    "urutan": 2
+  },
+  {
+    "id": 3,
+    "nama_produk": "Beras Sawah Lokal Priangan",
+    "kategori": "Hasil Pertanian",
+    "kisaran_harga": "Rp68.000 - Rp75.000 / kemasan 5 kg (contoh)",
+    "pelaku_usaha": "[Nama Kelompok Tani / Gabungan Poktan Dusun II]",
+    "dusun": "Dusun II",
+    "nomor_whatsapp": "[Nomor WhatsApp Pelaku UMKM]",
+    "foto_url": "/images/contoh/sawah-tasikmalaya.webp",
+    "ringkasan": "Beras pulen hasil panen petak sawah irigasi Desa Tanjungsari yang digiling segar tanpa pemutih.",
+    "deskripsi_lengkap": "Dihasilkan dari lahan pesawahan subur Kecamatan Sukaresik yang mendapatkan pengairan alami dari jaringan sungai setempat. Gabah dikeringkan dengan sinar matahari dan digiling langsung di penggilingan padi desa agar kesegaran bulir beras terjaga.",
+    "keunggulan": [
+      "Hasil panen langsung petani Desa Tanjungsari tanpa pemutih beras",
+      "Tekstur nasi pulen dan beraroma alami khas beras Priangan Timur",
+      "Tersedia kemasan rumah tangga 5 kg hingga karung grosir 25 kg"
+    ],
+    "id_titik_peta": 10,
+    "urutan": 3
+  },
+  {
+    "id": 4,
+    "nama_produk": "Keripik Singkong & Olahan Camilan Desa",
+    "kategori": "Kuliner & Olahan Pangan",
+    "kisaran_harga": "Rp12.000 - Rp25.000 / bungkus (contoh)",
+    "pelaku_usaha": "[Nama Usaha Camilan Rumahan Dusun I]",
+    "dusun": "Dusun I",
+    "nomor_whatsapp": "[Nomor WhatsApp Pelaku UMKM]",
+    "foto_url": "/images/contoh/keripik-singkong.webp",
+    "ringkasan": "Irisan singkong kebun lokal yang digoreng renyah dengan varian bumbu asin gurih daun jeruk dan pedas manis.",
+    "deskripsi_lengkap": "Camilan ringan buatan kelompok usaha ibu rumah tangga Desa Tanjungsari yang memanfaatkan hasil panen singkong warga. Diiris tipis merata sehingga menghasilkan tekstur renyah untuk buah tangan maupun sajian tamu.",
+    "keunggulan": [
+      "Menggunakan umbi singkong segar hasil kebun warga setempat",
+      "Pilihan rasa gurih bawang, daun jeruk, dan balado rumahan",
+      "Tersedia kemasan oleh-oleh praktis siap kirim"
+    ],
+    "id_titik_peta": 10,
+    "urutan": 4
+  },
+  {
+    "id": 5,
+    "nama_produk": "Tampah, Nyiru, & Perkakas Dapur Bambu",
+    "kategori": "Kerajinan & Anyaman",
+    "kisaran_harga": "Rp30.000 - Rp65.000 / buah (contoh)",
+    "pelaku_usaha": "[Nama Pengrajin Perkakas Bambu Dusun III]",
+    "dusun": "Dusun III",
+    "nomor_whatsapp": "[Nomor WhatsApp Pelaku UMKM]",
+    "foto_url": "/images/contoh/anyaman-bambu-kalo.webp",
+    "ringkasan": "Perkakas dapur anyaman rapat seperti nyiru/tampah, saringan bambu, dan nampan saji bergaya alami.",
+    "deskripsi_lengkap": "Anyaman perkakas rumah tangga dengan ikatan bingkai rotan/bambu yang kuat. Selain dipakai warga untuk menampi beras dan menjemur olahan pangan, produk ini banyak diminati rumah makan Sunda sebagai nampan penyajian tumpeng dan liwet.",
+    "keunggulan": [
+      "Ikatan tepi kokoh dan pola anyaman rapat",
+      "Cocok untuk kebutuhan rumah tangga maupun penyajian kuliner Sunda",
+      "Ukuran diameter dapat dipesan menyesuaikan kebutuhan pembeli"
+    ],
+    "id_titik_peta": 9,
+    "urutan": 5
+  },
+  {
+    "id": 6,
+    "nama_produk": "Bibit Tanaman & Hasil Palawija Kebun",
+    "kategori": "Hasil Pertanian",
+    "kisaran_harga": "Rp10.000 - Rp45.000 / paket (contoh)",
+    "pelaku_usaha": "[Nama Kelompok Wanita Tani / Poktan Dusun IV]",
+    "dusun": "Dusun IV",
+    "nomor_whatsapp": "[Nomor WhatsApp Pelaku UMKM]",
+    "foto_url": "/images/contoh/tandur-padi-jabar.webp",
+    "ringkasan": "Hasil panen palawija musiman, sayuran pekarangan, serta bibit tanaman produktif dari kebun kelompok tani desa.",
+    "deskripsi_lengkap": "Dikelola bersama oleh petani dan Kelompok Wanita Tani (KWT) Desa Tanjungsari untuk mendukung ketahanan pangan keluarga sekaligus memasarkan kelebihan hasil panen kebun secara langsung dengan harga terjangkau.",
+    "keunggulan": [
+      "Dipetik segar langsung dari lahan kebun dan demplot pekarangan warga",
+      "Budidaya ramah lingkungan dengan pupuk kompos organik desa",
+      "Mendukung perputaran ekonomi kelompok tani lokal"
+    ],
+    "id_titik_peta": 10,
+    "urutan": 6
+  }
+]

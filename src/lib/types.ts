@@ -154,3 +154,46 @@ export interface DataWilayahDesa {
   batas_administratif: BatasAdministratifItem[];
   geojson_batas: GeoJsonPoligonDesa;
 }
+
+export type KategoriUmkm =
+  | 'Kuliner & Olahan Pangan'
+  | 'Kerajinan & Anyaman'
+  | 'Hasil Pertanian';
+
+export interface UmkmItem {
+  id: number;
+  nama_produk: string;
+  kategori: KategoriUmkm;
+  kisaran_harga: string;
+  pelaku_usaha: string;
+  dusun: string;
+  nomor_whatsapp: string;
+  foto_url: string | null;
+  ringkasan: string;
+  deskripsi_lengkap: string;
+  keunggulan: string[];
+  id_titik_peta?: number | null;
+  urutan: number;
+}
+
+export type KategoriWisata =
+  | 'Agrowisata'
+  | 'Wisata Alam'
+  | 'Budaya & Edukasi';
+
+export interface WisataDesaItem {
+  id: number;
+  nama_destinasi: string;
+  kategori: KategoriWisata;
+  dusun: string;
+  foto_url: string | null;
+  ringkasan: string;
+  deskripsi_lengkap: string;
+  daya_tarik: string[];
+  fasilitas: string[];
+  jam_kunjung: string;
+  tiket_masuk: string;
+  id_titik_peta: number;
+  sorotan_utama?: boolean;
+  urutan: number;
+}

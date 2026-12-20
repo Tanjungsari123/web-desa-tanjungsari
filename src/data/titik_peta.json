@@ -106,5 +106,14 @@
     "koordinat": [-7.1486, 108.2012],
     "deskripsi": "Kawasan ruang terbuka hijau di sisi timur desa dekat aliran Sungai Citanduy yang sejuk dan asri.",
     "keterangan_lokasi": "Potensi Wisata Alam"
+  },
+  {
+    "id": 13,
+    "nama": "Kampung Edukasi Anyaman & Tradisi Desa",
+    "kategori": "wisata",
+    "dusun": "Dusun III",
+    "koordinat": [-7.1501, 108.1936],
+    "deskripsi": "Wisata edukasi keterampilan menganyam bambu bersama pengrajin lokal serta pengenalan kesenian dan tradisi warga.",
+    "keterangan_lokasi": "Potensi Wisata Budaya & Edukasi"
   }
 ]

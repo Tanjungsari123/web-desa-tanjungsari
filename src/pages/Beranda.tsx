@@ -8,6 +8,7 @@ import HeroBeranda from '../components/HeroBeranda';
 import AksesCepatSection from '../components/AksesCepatSection';
 import PengumumanTerbaruSection from '../components/PengumumanTerbaruSection';
 import DesaDalamAngkaSection from '../components/DesaDalamAngkaSection';
+import PotensiDesaSection from '../components/PotensiDesaSection';
 import KontakLokasiSection from '../components/KontakLokasiSection';
 
 const DESKRIPSI_HERO_DEFAULT =
@@ -105,6 +106,8 @@ export default function Beranda() {
         pesanGalat={galatStatistik}
         onMuatUlang={muatStatistik}
       />
+
+      <PotensiDesaSection />
 
       <KontakLokasiSection
         infoDesa={infoDesa}
