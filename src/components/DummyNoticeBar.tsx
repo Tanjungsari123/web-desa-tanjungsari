@@ -1,16 +1,70 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faCircleInfo, faXmark } from '@fortawesome/free-solid-svg-icons';
 import { SHOW_DUMMY_LABEL } from '../lib/config';
+import { getInfoDesa } from '../lib/infoDesa';
+import { apakahSupabaseAktif } from '../lib/supabase';
+
+const KUNCI_STORAGE_PITA_CONTOH = 'desa-tanjungsari-pita-contoh';
+
+function bacaPreferensiPitaAwal(): boolean {
+  if (!SHOW_DUMMY_LABEL) {
+    return false;
+  }
+  try {
+    const tersimpan = localStorage.getItem(KUNCI_STORAGE_PITA_CONTOH);
+    if (tersimpan === 'false') {
+      return false;
+    }
+  } catch {
+    // Abaikan pembatasan localStorage
+  }
+  return true;
+}
 
 /**
  * Satu strip pemberitahuan tipis di tingkat situs selama masa pengembangan,
- * menggantikan belasan pill-badge kuning yang tersebar di kartu-kartu.
+ * yang dapat dimatikan langsung oleh perangkat desa lewat `/admin` tanpa menyentuh kode.
  */
 export default function DummyNoticeBar() {
-  const [ditutup, setDitutup] = useState(false);
+  const [ditutupSesiIni, setDitutupSesiIni] = useState(false);
+  const [aktifDariPengaturan, setAktifDariPengaturan] = useState<boolean>(
+    bacaPreferensiPitaAwal,
+  );
 
-  if (!SHOW_DUMMY_LABEL || ditutup) {
+  useEffect(() => {
+    if (!SHOW_DUMMY_LABEL || !apakahSupabaseAktif()) {
+      return;
+    }
+
+    let dibatalkan = false;
+    getInfoDesa()
+      .then((info) => {
+        if (dibatalkan) return;
+        const tampil =
+          info.tampilkan_pita_contoh !== undefined
+            ? Boolean(info.tampilkan_pita_contoh)
+            : true;
+        setAktifDariPengaturan(tampil);
+        try {
+          localStorage.setItem(
+            KUNCI_STORAGE_PITA_CONTOH,
+            tampil ? 'true' : 'false',
+          );
+        } catch {
+          // Abaikan pembatasan localStorage
+        }
+      })
+      .catch(() => {
+        // Pertahankan nilai awal bila pembacaan jaringan gagal
+      });
+
+    return () => {
+      dibatalkan = true;
+    };
+  }, []);
+
+  if (!SHOW_DUMMY_LABEL || !aktifDariPengaturan || ditutupSesiIni) {
     return null;
   }
 
@@ -38,7 +92,7 @@ export default function DummyNoticeBar() {
 
         <button
           type="button"
-          onClick={() => setDitutup(true)}
+          onClick={() => setDitutupSesiIni(true)}
           aria-label="Sembunyikan pemberitahuan data contoh"
           className="inline-flex h-7 shrink-0 items-center gap-1 rounded border border-border-subtle bg-surface px-2 text-xs font-medium text-content transition-colors hover:bg-surface-muted"
         >

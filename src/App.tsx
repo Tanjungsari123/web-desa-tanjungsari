@@ -1,4 +1,4 @@
-import { lazy } from 'react';
+import { Suspense, lazy } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import Layout from './components/Layout';
 
@@ -15,11 +15,30 @@ const Statistik = lazy(() => import('./pages/Statistik'));
 const LayananSurat = lazy(() => import('./pages/LayananSurat'));
 const Kontak = lazy(() => import('./pages/Kontak'));
 const NotFound = lazy(() => import('./pages/NotFound'));
+const HalamanAdmin = lazy(() => import('./pages/admin/HalamanAdmin'));
 
 export default function App() {
   return (
     <BrowserRouter>
       <Routes>
+        <Route
+          path="/admin"
+          element={
+            <Suspense
+              fallback={
+                <div
+                  role="status"
+                  className="flex min-h-screen items-center justify-center bg-canvas px-4 text-sm font-semibold text-content-muted"
+                >
+                  Memuat panel pengelola desa...
+                </div>
+              }
+            >
+              <HalamanAdmin />
+            </Suspense>
+          }
+        />
+
         <Route element={<Layout />}>
           <Route path="/" element={<Beranda />} />
           <Route path="/profil" element={<Profil />} />
