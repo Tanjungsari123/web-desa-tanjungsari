@@ -52,6 +52,7 @@ export interface InfoDesa {
   peta_embed_url: string | null;
   terakhir_diperbarui: string;
   tampilkan_pita_contoh?: boolean;
+  foto_bagan_struktur_url?: string | null;
 }
 
 export interface ProfilDesa {
@@ -91,6 +92,7 @@ export interface LembagaDesaItem {
   tugas_pokok: string[];
   pengurus: PengurusLembagaItem[];
   jadwal_pelayanan: string;
+  logo_url?: string | null;
   urutan: number;
 }
 

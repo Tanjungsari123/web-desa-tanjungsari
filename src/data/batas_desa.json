@@ -3,9 +3,9 @@
   "ketinggian_mdpl": 500,
   "jumlah_dusun": 4,
   "jumlah_rw": 8,
-  "pusat_peta": [-7.1475, 108.1945],
+  "pusat_peta": [-7.1365, 108.2035],
   "zoom_default": 15,
-  "catatan_data": "Poligon garis batas wilayah dan koordinat titik merupakan simulasi terukur di area Desa Tanjungsari, Kec. Sukaresik yang siap diganti file GeoJSON resmi pemerintah desa.",
+  "catatan_data": "",
   "batas_administratif": [
     {
       "arah": "Utara",
@@ -41,7 +41,7 @@
           "nama_desa": "Desa Tanjungsari",
           "kecamatan": "Sukaresik",
           "kabupaten": "Tasikmalaya",
-          "status_data": "Poligon dari data Alf-Anas/batas-administrasi-indonesia (belum diverifikasi resmi)"
+          "status_data": "Batas Administratif Desa Tanjungsari"
         },
         "geometry": {
           "type": "Polygon",

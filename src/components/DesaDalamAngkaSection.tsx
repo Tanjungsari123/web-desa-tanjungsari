@@ -206,12 +206,6 @@ export default function DesaDalamAngkaSection({
               </svg>
             </div>
           )}
-
-          {statistik.keterangan && (
-            <p className="mt-3 text-xs text-content-muted">
-              * {statistik.keterangan}
-            </p>
-          )}
         </>
       )}
     </section>

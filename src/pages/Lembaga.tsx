@@ -14,10 +14,51 @@ import KepalaHalaman from '../components/KepalaHalaman';
 import ModalDetail from '../components/ModalDetail';
 import StatusMuatData from '../components/StatusMuatData';
 
+function LogoLembaga({
+  logoUrl,
+  singkatan,
+  namaLembaga,
+  ukuran = 'kartu',
+}: {
+  logoUrl?: string | null;
+  singkatan: string;
+  namaLembaga: string;
+  ukuran?: 'kartu' | 'modal';
+}) {
+  const [gagalMuat, setGagalMuat] = useState(false);
+  const kelasDimensi =
+    ukuran === 'modal' ? 'h-16 w-16 text-sm' : 'h-14 w-14 text-xs';
+
+  if (logoUrl && !gagalMuat) {
+    return (
+      <div
+        className={`flex shrink-0 items-center justify-center overflow-hidden rounded border border-border-subtle bg-surface p-1.5 ${kelasDimensi}`}
+      >
+        <img
+          src={logoUrl}
+          alt={`Logo ${namaLembaga}`}
+          loading="lazy"
+          onError={() => setGagalMuat(true)}
+          className="h-full w-full object-contain"
+        />
+      </div>
+    );
+  }
+
+  return (
+    <div
+      aria-hidden="true"
+      className={`font-editorial flex shrink-0 items-center justify-center rounded border border-border-subtle bg-surface-subtle px-1 text-center font-bold tracking-tight text-primary-text ${kelasDimensi}`}
+    >
+      {singkatan.slice(0, 6)}
+    </div>
+  );
+}
+
 export default function Lembaga() {
   usePageMeta(
     'Lembaga Masyarakat | Desa Tanjungsari',
-    'Informasi lembaga kemasyarakatan Desa Tanjungsari: BPD, LPM, TP-PKK, Karang Taruna, BUMDes, dan Posyandu beserta fungsi pelayanan dan susunan pengurus.',
+    'Informasi lembaga kemasyarakatan Desa Tanjungsari: BPD, LPM, TP-PKK, Karang Taruna, BUMDes, dan Posyandu beserta logo, fungsi pelayanan, dan susunan pengurus.',
   );
 
   const [daftarLembaga, setDaftarLembaga] = useState<LembagaDesaItem[]>([]);
@@ -103,11 +144,18 @@ export default function Lembaga() {
                         </span>
                       </div>
 
-                      <h3 className="font-editorial mt-4 text-xl font-bold leading-snug text-content sm:text-2xl">
-                        {lembaga.nama_lembaga}
-                      </h3>
+                      <div className="mt-4 flex items-center gap-3.5">
+                        <LogoLembaga
+                          logoUrl={lembaga.logo_url}
+                          singkatan={lembaga.singkatan}
+                          namaLembaga={lembaga.nama_lembaga}
+                        />
+                        <h3 className="font-editorial min-w-0 text-xl font-bold leading-snug text-content sm:text-2xl">
+                          {lembaga.nama_lembaga}
+                        </h3>
+                      </div>
 
-                      <p className="mt-3 text-base leading-[1.7] text-content-muted">
+                      <p className="mt-3.5 text-base leading-[1.7] text-content-muted">
                         {lembaga.deskripsi}
                       </p>
                     </div>
@@ -184,10 +232,17 @@ export default function Lembaga() {
       >
         {lembagaDipilih && (
           <div className="space-y-6">
-            {/* Deskripsi Peran */}
-            <p className="text-base leading-[1.7] text-content-muted">
-              {lembagaDipilih.deskripsi}
-            </p>
+            <div className="flex items-start gap-4">
+              <LogoLembaga
+                logoUrl={lembagaDipilih.logo_url}
+                singkatan={lembagaDipilih.singkatan}
+                namaLembaga={lembagaDipilih.nama_lembaga}
+                ukuran="modal"
+              />
+              <p className="min-w-0 text-base leading-[1.7] text-content-muted">
+                {lembagaDipilih.deskripsi}
+              </p>
+            </div>
 
             {/* Rincian Tugas Pokok */}
             <div>
@@ -225,13 +280,13 @@ export default function Lembaga() {
 
             {/* Susunan Pengurus */}
             <div>
-              <h3 className="flex items-center gap-2 font-sans text-base font-bold text-content">
+              <h3 className="flex items-center gap-2 font-sans text-base text-content">
                 <FontAwesomeIcon
                   icon={faUsers}
                   className="h-4 w-4 text-primary-text"
                   aria-hidden="true"
                 />
-                <span>Susunan Pengurus</span>
+                <span className="font-bold">Susunan Pengurus</span>
               </h3>
 
               {lembagaDipilih.pengurus.length === 0 ? (

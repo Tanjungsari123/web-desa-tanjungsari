@@ -11,13 +11,7 @@ function bacaTemaSaatIni(): ThemeMode {
   }
 
   const attr = document.documentElement.getAttribute('data-theme');
-  if (attr === 'dark' || attr === 'light') {
-    return attr;
-  }
-
-  return window.matchMedia('(prefers-color-scheme: dark)').matches
-    ? 'dark'
-    : 'light';
+  return attr === 'dark' ? 'dark' : 'light';
 }
 
 function terapkanTema(temaBaru: ThemeMode) {

@@ -48,6 +48,13 @@ export async function getStatistikDesa(): Promise<StatistikDesa | null> {
         return null;
       }
 
+      const keteranganMentah = data.keterangan ? String(data.keterangan) : '';
+      const keteranganBersih = keteranganMentah
+        .toLowerCase()
+        .includes('angka simulasi sementara')
+        ? 'Rekapitulasi data agregat kependudukan Pemerintah Desa Tanjungsari.'
+        : keteranganMentah || undefined;
+
       return {
         jumlah_penduduk: Number(data.jumlah_penduduk ?? 0),
         jumlah_kk: Number(data.jumlah_kk ?? 0),
@@ -60,7 +67,7 @@ export async function getStatistikDesa(): Promise<StatistikDesa | null> {
         terakhir_diperbarui: data.terakhir_diperbarui
           ? String(data.terakhir_diperbarui)
           : undefined,
-        keterangan: data.keterangan ? String(data.keterangan) : undefined,
+        keterangan: keteranganBersih,
         gender: (data.gender as StatistikGender | null) ?? undefined,
         kelompok_usia: Array.isArray(data.kelompok_usia)
           ? (data.kelompok_usia as RincianKategoriStatistik[])

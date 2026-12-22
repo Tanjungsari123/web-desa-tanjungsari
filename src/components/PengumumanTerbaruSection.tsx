@@ -6,6 +6,7 @@ import {
 } from '@fortawesome/free-solid-svg-icons';
 import type { BeritaItem } from '../lib/types';
 import { formatTanggalIndonesia } from '../lib/berita';
+import { ekstrakTeksPolosBerita } from '../lib/formatBerita';
 import FotoDesa from './FotoDesa';
 import StatusMuatData from './StatusMuatData';
 
@@ -122,7 +123,7 @@ export default function PengumumanTerbaruSection({
                   </h3>
 
                   <p className="mt-3 line-clamp-3 max-w-[65ch] text-base leading-relaxed text-content-muted">
-                    {pengumumanUtama.isi.replace(/\s+/g, ' ').trim()}
+                    {ekstrakTeksPolosBerita(pengumumanUtama.isi)}
                   </p>
                 </div>
               </div>

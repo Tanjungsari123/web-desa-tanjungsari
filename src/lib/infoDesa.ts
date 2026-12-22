@@ -19,9 +19,7 @@ export async function getInfoDesa(): Promise<InfoDesa> {
     async (client) => {
       const { data, error } = await client
         .from('info_desa')
-        .select(
-          'nama_desa, kecamatan, kabupaten, deskripsi_hero, foto_hero_url, alamat_kantor, jam_pelayanan, nomor_whatsapp, peta_embed_url, terakhir_diperbarui, tampilkan_pita_contoh',
-        )
+        .select('*')
         .eq('id', 1)
         .maybeSingle();
 

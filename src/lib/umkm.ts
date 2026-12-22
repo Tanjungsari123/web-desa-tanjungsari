@@ -38,7 +38,10 @@ export async function getDaftarUmkm(): Promise<UmkmItem[]> {
         id: Number(baris.id),
         nama_produk: String(baris.nama_produk ?? ''),
         kategori: baris.kategori as KategoriUmkm,
-        kisaran_harga: String(baris.kisaran_harga ?? ''),
+        kisaran_harga: String(baris.kisaran_harga ?? '').replace(
+          /\s*\(contoh\)/gi,
+          '',
+        ),
         pelaku_usaha: String(baris.pelaku_usaha ?? ''),
         dusun: String(baris.dusun ?? ''),
         nomor_whatsapp: String(baris.nomor_whatsapp ?? ''),

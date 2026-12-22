@@ -14,6 +14,7 @@ import type {
 } from '../lib/types';
 import {
   ambilInfoKategoriPeta,
+  buatHtmlSvgPinKategori,
   DAFTAR_KATEGORI_PETA,
 } from '../lib/peta';
 
@@ -36,22 +37,12 @@ function loloskanHtml(teks: string): string {
 }
 
 function buatIkonPinKategori(kategori: KategoriTitikPeta): L.DivIcon {
-  const info = ambilInfoKategoriPeta(kategori);
-
-  const svgHtml = `
-    <svg width="34" height="42" viewBox="0 0 34 42" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path d="M17 40C17 40 30.5 26.4 30.5 15.5C30.5 8.04 24.46 2 17 2C9.54 2 3.5 8.04 3.5 15.5C3.5 26.4 17 40 17 40Z" fill="${info.warnaPin}" stroke="#FFFFFF" stroke-width="2"/>
-      <circle cx="17" cy="15.2" r="8.6" fill="#000000" fill-opacity="0.16"/>
-      <text x="17" y="18.6" text-anchor="middle" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.4">${info.singkatanPin}</text>
-    </svg>
-  `;
-
   return L.divIcon({
-    html: svgHtml,
+    html: buatHtmlSvgPinKategori(kategori),
     className: 'pin-peta-desa',
-    iconSize: [34, 42],
-    iconAnchor: [17, 40],
-    popupAnchor: [0, -36],
+    iconSize: [36, 44],
+    iconAnchor: [18, 42],
+    popupAnchor: [0, -38],
   });
 }
 
@@ -95,7 +86,6 @@ export default function PetaWilayahLeaflet({
   const refGrupMarker = useRef<L.LayerGroup | null>(null);
   const refPetaMarker = useRef<Map<number, L.Marker>>(new Map());
 
-  // Di layar sentuh / HP (< 1024px), kunci geser 1-jari secara awal agar tidak menghambat scroll halaman
   const [geserPetaAktif, setGeserPetaAktif] = useState<boolean>(() =>
     typeof window !== 'undefined' ? window.innerWidth >= 1024 : true,
   );
@@ -117,7 +107,6 @@ export default function PetaWilayahLeaflet({
     return daftarTitik.filter((t) => t.kategori === kategoriAktif);
   }, [daftarTitik, kategoriAktif]);
 
-  // Inisialisasi peta dasar OpenStreetMap & garis poligon batas desa
   useEffect(() => {
     const elemen = refKontainerPeta.current;
     if (!elemen || refMap.current) {
@@ -183,7 +172,6 @@ export default function PetaWilayahLeaflet({
     };
   }, [dataWilayah, modeRingkas]);
 
-  // Sinkronisasi kunci/buka geser peta (dragging)
   useEffect(() => {
     const peta = refMap.current;
     if (!peta) {
@@ -196,7 +184,6 @@ export default function PetaWilayahLeaflet({
     }
   }, [geserPetaAktif]);
 
-  // Perbarui marker saat filter kategori berubah
   useEffect(() => {
     const grup = refGrupMarker.current;
     if (!grup) {
@@ -211,8 +198,6 @@ export default function PetaWilayahLeaflet({
         icon: buatIkonPinKategori(titik.kategori),
         title: titik.nama,
         alt: `${titik.nama} (${titik.dusun})`,
-        // Pin yang berdekatan saling tumpang tindih sehingga gagal audit target-size.
-        // Akses keyboard tersedia lewat tombol "Lihat di peta" pada daftar lokasi.
         keyboard: false,
       });
 
@@ -225,7 +210,6 @@ export default function PetaWilayahLeaflet({
     }
   }, [titikTersaring]);
 
-  // Fokus otomatis ke titik tertentu jika dipilih dari daftar atau parameter URL
   useEffect(() => {
     if (!idTitikFokus || !refMap.current) {
       return;
@@ -256,15 +240,19 @@ export default function PetaWilayahLeaflet({
   };
 
   return (
-    <div className="card-surface overflow-hidden rounded-md">
-      {/* Baris Filter Kategori Titik */}
-      <div className="border-b border-border-subtle bg-surface px-3.5 py-3 sm:px-5">
-        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2" role="group" aria-label="Filter kategori titik peta">
+    <div className="card-surface flex h-full flex-col overflow-hidden rounded-md">
+      {/* Baris Filter Kategori Berikon */}
+      <div className="border-b border-border-subtle bg-surface px-3.5 py-3 sm:px-4">
+        <div
+          className="flex flex-wrap items-center gap-1.5"
+          role="group"
+          aria-label="Filter kategori titik peta"
+        >
           <button
             type="button"
             onClick={() => onUbahKategori('semua')}
             aria-pressed={kategoriAktif === 'semua'}
-            className={`inline-flex min-h-[38px] items-center gap-1.5 rounded border px-3 py-1.5 text-xs font-semibold transition-colors sm:min-h-[40px] sm:text-sm ${
+            className={`inline-flex min-h-[36px] items-center gap-1.5 rounded border px-2.5 py-1 text-xs font-semibold transition-colors sm:min-h-[38px] sm:px-3 ${
               kategoriAktif === 'semua'
                 ? 'border-primary bg-primary text-primary-foreground'
                 : 'border-border-strong bg-surface text-content hover:bg-surface-subtle'
@@ -282,7 +270,7 @@ export default function PetaWilayahLeaflet({
                 type="button"
                 onClick={() => onUbahKategori(kat.kode)}
                 aria-pressed={aktif}
-                className={`inline-flex min-h-[38px] items-center gap-1.5 rounded border px-2.5 py-1.5 text-xs font-semibold transition-colors sm:min-h-[40px] sm:px-3 sm:text-sm ${
+                className={`inline-flex min-h-[36px] items-center gap-1.5 rounded border px-2.5 py-1 text-xs font-semibold transition-colors sm:min-h-[38px] ${
                   aktif
                     ? 'border-primary bg-primary text-primary-foreground'
                     : 'border-border-subtle bg-surface text-content hover:border-border-strong hover:bg-surface-subtle'
@@ -290,9 +278,18 @@ export default function PetaWilayahLeaflet({
               >
                 <span
                   aria-hidden="true"
-                  className="inline-block h-2.5 w-2.5 shrink-0 rounded-[2px] border border-white/50"
-                  style={{ backgroundColor: kat.warnaPin }}
-                />
+                  className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-[3px] text-white"
+                  style={{
+                    backgroundColor: aktif ? 'rgba(255,255,255,0.22)' : kat.warnaPin,
+                  }}
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    className="h-2.5 w-2.5 fill-current"
+                  >
+                    <path d={kat.svgPathIkon} />
+                  </svg>
+                </span>
                 <span>{kat.label}</span>
                 {!modeRingkas && (
                   <span className="opacity-80">
@@ -305,8 +302,8 @@ export default function PetaWilayahLeaflet({
         </div>
       </div>
 
-      {/* Kanvas Peta Leaflet (isolate z-0 menjaga agar pane Leaflet tidak menutupi sticky Navbar) */}
-      <div className="relative isolate z-0">
+      {/* Kanvas Peta Leaflet */}
+      <div className="relative isolate z-0 flex-1">
         <div
           ref={refKontainerPeta}
           role="region"
@@ -315,11 +312,10 @@ export default function PetaWilayahLeaflet({
           className={`w-full bg-surface-subtle ${
             modeRingkas
               ? 'h-[280px] sm:h-[340px]'
-              : 'h-[340px] sm:h-[460px] lg:h-[520px]'
+              : 'h-[340px] sm:h-[440px] lg:h-[490px]'
           }`}
         />
 
-        {/* Kontrol Cepat di Sudut Kiri Atas Peta */}
         <div className="pointer-events-none absolute top-3 left-3 z-[450] flex flex-wrap items-center gap-2 pr-3">
           <button
             type="button"
@@ -356,9 +352,9 @@ export default function PetaWilayahLeaflet({
         </div>
       </div>
 
-      {/* Baris Legenda Peta */}
-      <div className="flex flex-col gap-2.5 border-t border-border-subtle bg-surface-subtle px-4 py-3 text-xs text-content-muted sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:px-5">
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+      {/* Baris Legenda Peta Berikon */}
+      <div className="flex flex-col gap-2 border-t border-border-subtle bg-surface-subtle px-4 py-2.5 text-xs text-content-muted sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+        <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1.5">
           <span className="font-bold tracking-wider text-content uppercase">
             Legenda:
           </span>
@@ -367,16 +363,18 @@ export default function PetaWilayahLeaflet({
               aria-hidden="true"
               className="inline-block h-2.5 w-5 rounded-[1px] border-2 border-dashed border-[#1F5137] bg-[#1F5137]/15"
             />
-            <span>Batas Wilayah Desa</span>
+            <span>Batas Wilayah</span>
           </span>
           {DAFTAR_KATEGORI_PETA.map((kat) => (
             <span key={kat.kode} className="inline-flex items-center gap-1.5">
               <span
                 aria-hidden="true"
-                className="inline-flex h-4 w-4 items-center justify-center rounded-[2px] text-[9px] font-bold text-white"
+                className="inline-flex h-5 w-5 items-center justify-center rounded-[3px] text-white"
                 style={{ backgroundColor: kat.warnaPin }}
               >
-                {kat.singkatanPin}
+                <svg viewBox="0 0 24 24" className="h-3 w-3 fill-current">
+                  <path d={kat.svgPathIkon} />
+                </svg>
               </span>
               <span>{kat.label}</span>
             </span>
@@ -384,7 +382,7 @@ export default function PetaWilayahLeaflet({
         </div>
 
         <span className="text-[11px] text-content-muted">
-          Klik penanda lokasi untuk info detail
+          Ketuk ikon pin untuk info detail
         </span>
       </div>
     </div>

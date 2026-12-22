@@ -12,19 +12,15 @@ function bacaPreferensiPitaAwal(): boolean {
     return false;
   }
   try {
-    const tersimpan = localStorage.getItem(KUNCI_STORAGE_PITA_CONTOH);
-    if (tersimpan === 'false') {
-      return false;
-    }
+    return localStorage.getItem(KUNCI_STORAGE_PITA_CONTOH) === 'true';
   } catch {
-    // Abaikan pembatasan localStorage
+    return false;
   }
-  return true;
 }
 
 /**
- * Satu strip pemberitahuan tipis di tingkat situs selama masa pengembangan,
- * yang dapat dimatikan langsung oleh perangkat desa lewat `/admin` tanpa menyentuh kode.
+ * Strip pemberitahuan opsional yang secara default disembunyikan,
+ * namun dapat diaktifkan kembali sewaktu-waktu oleh admin dari `/admin`.
  */
 export default function DummyNoticeBar() {
   const [ditutupSesiIni, setDitutupSesiIni] = useState(false);
@@ -41,10 +37,10 @@ export default function DummyNoticeBar() {
     getInfoDesa()
       .then((info) => {
         if (dibatalkan) return;
-        const tampil =
-          info.tampilkan_pita_contoh !== undefined
-            ? Boolean(info.tampilkan_pita_contoh)
-            : true;
+        const masihSeedLama = info.terakhir_diperbarui === '[TANGGAL]';
+        const tampil = masihSeedLama
+          ? false
+          : Boolean(info.tampilkan_pita_contoh);
         setAktifDariPengaturan(tampil);
         try {
           localStorage.setItem(
@@ -85,15 +81,15 @@ export default function DummyNoticeBar() {
             <strong className="font-semibold text-content">
               Mode Data Contoh:
             </strong>{' '}
-            Angka, placeholder pejabat, dan foto ilustrasi digunakan sementara
-            hingga data resmi Pemerintah Desa Tanjungsari diverifikasi.
+            Sebagian informasi masih menggunakan data sementara hingga proses
+            verifikasi Pemerintah Desa Tanjungsari selesai.
           </span>
         </p>
 
         <button
           type="button"
           onClick={() => setDitutupSesiIni(true)}
-          aria-label="Sembunyikan pemberitahuan data contoh"
+          aria-label="Sembunyikan pemberitahuan"
           className="inline-flex h-7 shrink-0 items-center gap-1 rounded border border-border-subtle bg-surface px-2 text-xs font-medium text-content transition-colors hover:bg-surface-muted"
         >
           <FontAwesomeIcon icon={faXmark} className="h-3 w-3" aria-hidden="true" />

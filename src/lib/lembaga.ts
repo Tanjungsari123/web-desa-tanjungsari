@@ -21,9 +21,7 @@ export async function getLembagaDesa(): Promise<LembagaDesaItem[]> {
     async (client) => {
       const { data, error } = await client
         .from('lembaga_desa')
-        .select(
-          'id, singkatan, nama_lembaga, kategori, deskripsi, tugas_pokok, pengurus, jadwal_pelayanan, urutan',
-        )
+        .select('*')
         .order('urutan', { ascending: true });
 
       if (error) {
@@ -43,6 +41,7 @@ export async function getLembagaDesa(): Promise<LembagaDesaItem[]> {
           ? (baris.pengurus as PengurusLembagaItem[])
           : [],
         jadwal_pelayanan: String(baris.jadwal_pelayanan ?? ''),
+        logo_url: baris.logo_url ? String(baris.logo_url) : null,
         urutan: Number(baris.urutan ?? 1),
       }));
     },

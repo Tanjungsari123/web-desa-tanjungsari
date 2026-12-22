@@ -10,6 +10,10 @@ import {
 } from '@fortawesome/free-solid-svg-icons';
 import type { BeritaItem } from '../lib/types';
 import { formatTanggalIndonesia, getBeritaById } from '../lib/berita';
+import {
+  ekstrakTeksPolosBerita,
+  sanitasiHtmlBerita,
+} from '../lib/formatBerita';
 import { usePageMeta } from '../lib/seo';
 import FotoDesa from '../components/FotoDesa';
 import StatusMuatData from '../components/StatusMuatData';
@@ -54,17 +58,12 @@ export default function BeritaDetail() {
       : 'Pengumuman Tidak Ditemukan | Desa Tanjungsari';
 
   const deskripsiHalaman = berita
-    ? berita.isi.replace(/\s+/g, ' ').trim().slice(0, 155)
+    ? ekstrakTeksPolosBerita(berita.isi).slice(0, 155)
     : 'Detail pengumuman dan kabar warga Pemerintah Desa Tanjungsari, Kecamatan Sukaresik, Kabupaten Tasikmalaya.';
 
   usePageMeta(judulHalaman, deskripsiHalaman);
 
-  const daftarParagraf = berita
-    ? berita.isi
-        .split(/\n\s*\n/)
-        .map((paragraf) => paragraf.trim())
-        .filter(Boolean)
-    : [];
+  const htmlIsiAman = berita ? sanitasiHtmlBerita(berita.isi) : '';
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
@@ -162,11 +161,10 @@ export default function BeritaDetail() {
             </div>
           )}
 
-          <div className="mt-7 max-w-[68ch] space-y-5 text-base leading-[1.75] text-content sm:text-[17px]">
-            {daftarParagraf.map((paragraf, indeks) => (
-              <p key={indeks}>{paragraf}</p>
-            ))}
-          </div>
+          <div
+            className="konten-berita-kaya mt-7 max-w-[68ch]"
+            dangerouslySetInnerHTML={{ __html: htmlIsiAman }}
+          />
 
           <footer className="mt-10 flex flex-col gap-3 border-t border-border-subtle pt-6 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
             <Link
