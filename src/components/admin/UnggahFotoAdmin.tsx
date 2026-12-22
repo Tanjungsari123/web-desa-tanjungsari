@@ -15,9 +15,12 @@ import {
 
 interface UnggahFotoAdminProps {
   label: string;
+  keterangan?: string;
   folder: FolderMediaDesa;
   fotoUrl: string | null;
   onChange: (urlBaru: string | null) => void;
+  lebarMaks?: number;
+  rasioKotak?: 'lanskap' | 'persegi';
 }
 
 /**
@@ -26,9 +29,12 @@ interface UnggahFotoAdminProps {
  */
 export default function UnggahFotoAdmin({
   label,
+  keterangan,
   folder,
   fotoUrl,
   onChange,
+  lebarMaks,
+  rasioKotak = 'lanskap',
 }: UnggahFotoAdminProps) {
   const idInput = useId();
   const [mengunggah, setMengunggah] = useState(false);
@@ -51,10 +57,11 @@ export default function UnggahFotoAdmin({
         folder,
         berkas,
         fotoUrl,
+        lebarMaks,
       );
       onChange(urlPublik);
       setInfoUkuran(
-        `Foto berhasil dikompres ke WebP (${ukuranKb} KB) dan diunggah.`,
+        `Gambar berhasil dikompres ke WebP (${ukuranKb} KB) dan diunggah.`,
       );
     } catch (err) {
       setGalat(terjemahkanGalatAdmin(err));
@@ -70,33 +77,44 @@ export default function UnggahFotoAdmin({
     try {
       await hapusFotoLamaMediaDesa(fotoUrl);
       onChange(null);
-      setInfoUkuran('Foto dihapus.');
+      setInfoUkuran('Gambar dihapus.');
     } finally {
       setMengunggah(false);
     }
   };
 
   return (
-    <div className="space-y-2.5">
-      <p className="text-sm font-bold text-content">{label}</p>
+    <div className="space-y-2">
+      <div>
+        <p className="text-sm font-bold text-content">{label}</p>
+        {keterangan && (
+          <p className="mt-0.5 text-xs text-content-muted">{keterangan}</p>
+        )}
+      </div>
 
       <div className="flex flex-col gap-4 rounded-md border border-border-subtle bg-surface-subtle p-4 sm:flex-row sm:items-center">
         {/* Kotak Pratinjau */}
-        <div className="flex h-28 w-40 shrink-0 items-center justify-center overflow-hidden rounded border border-border-subtle bg-surface">
+        <div
+          className={`flex shrink-0 items-center justify-center overflow-hidden rounded border border-border-subtle bg-surface ${
+            rasioKotak === 'persegi' ? 'h-24 w-24 p-1.5' : 'h-28 w-40'
+          }`}
+        >
           {fotoUrl ? (
             <img
               src={fotoUrl}
-              alt="Pratinjau foto"
-              className="h-full w-full object-cover"
+              alt="Pratinjau gambar"
+              className={`h-full w-full ${
+                rasioKotak === 'persegi' ? 'object-contain' : 'object-cover'
+              }`}
             />
           ) : (
-            <div className="flex flex-col items-center gap-1 text-xs text-content-muted">
+            <div className="flex flex-col items-center gap-1 text-center text-xs text-content-muted">
               <FontAwesomeIcon
                 icon={faImage}
                 className="h-5 w-5"
                 aria-hidden="true"
               />
-              <span>Belum ada foto</span>
+              <span>Belum ada</span>
             </div>
           )}
         </div>
@@ -121,8 +139,8 @@ export default function UnggahFotoAdmin({
                 {mengunggah
                   ? 'Mengompres & mengunggah...'
                   : fotoUrl
-                    ? 'Ganti Foto'
-                    : 'Pilih Foto dari Perangkat'}
+                    ? 'Ganti Gambar'
+                    : 'Pilih Gambar dari Perangkat'}
               </span>
             </label>
             <input
@@ -146,14 +164,14 @@ export default function UnggahFotoAdmin({
                   className="h-3.5 w-3.5"
                   aria-hidden="true"
                 />
-                <span>Hapus Foto</span>
+                <span>Hapus</span>
               </button>
             )}
           </div>
 
           <p className="text-xs leading-relaxed text-content-muted">
-            Format JPG, PNG, atau WebP. Foto otomatis diperkecil dan diubah ke
-            WebP (maks. 2 MB) agar hemat penyimpanan desa.
+            Format JPG, PNG, atau WebP. Otomatis diubah ke WebP (maks. 2 MB)
+            agar hemat penyimpanan.
           </p>
 
           {infoUkuran && (
@@ -162,7 +180,10 @@ export default function UnggahFotoAdmin({
             </p>
           )}
           {galat && (
-            <p role="alert" className="text-xs font-semibold text-status-error-text">
+            <p
+              role="alert"
+              className="text-xs font-semibold text-status-error-text"
+            >
               {galat}
             </p>
           )}

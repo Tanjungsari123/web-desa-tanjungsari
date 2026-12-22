@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useState } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
   faArrowLeft,
@@ -23,6 +23,8 @@ import {
   NotifikasiAdmin,
   type PesanNotifikasiAdmin,
 } from './NotifikasiAdmin';
+
+const PemilihLokasiPetaAdmin = lazy(() => import('./PemilihLokasiPetaAdmin'));
 
 const ARAH_BAKU: Array<BatasAdministratifItem['arah']> = [
   'Utara',
@@ -69,8 +71,8 @@ const FORM_TITIK_AWAL: Omit<BarisTitikPetaAdmin, 'id'> & {
   nama: '',
   kategori: 'fasilitas',
   dusun: 'Dusun I',
-  lat: -7.145,
-  lng: 108.165,
+  lat: -7.1365,
+  lng: 108.2035,
   deskripsi: '',
   keterangan_lokasi: '',
   urutan: 1,
@@ -139,13 +141,20 @@ export default function PanelProfilPetaAdmin() {
           );
         });
 
+        const catatanMentah = String(p.catatan_wilayah ?? '');
+        const catatanBersih = catatanMentah
+          .toLowerCase()
+          .includes('simulasi terukur')
+          ? ''
+          : catatanMentah;
+
         setFormProfil({
           sejarah: sejarahDb.length > 0 ? sejarahDb : [''],
           visi: String(p.visi ?? ''),
           misi: misiDb.length > 0 ? misiDb : [''],
           luas_hektare: Number(p.luas_hektare ?? 407.74),
           ketinggian_mdpl: Number(p.ketinggian_mdpl ?? 500),
-          catatan_wilayah: String(p.catatan_wilayah ?? ''),
+          catatan_wilayah: catatanBersih,
           batas_administratif: batasLengkap,
         });
       }
@@ -407,7 +416,7 @@ export default function PanelProfilPetaAdmin() {
               >
                 {DAFTAR_KATEGORI_PETA.map((k) => (
                   <option key={k.kode} value={k.kode}>
-                    [{k.singkatanPin}] {k.label}
+                    {k.label}
                   </option>
                 ))}
               </select>
@@ -432,7 +441,33 @@ export default function PanelProfilPetaAdmin() {
                 className="mt-1.5 min-h-[44px] w-full rounded border border-border-strong bg-surface px-3.5 py-2 text-sm text-content focus:border-primary"
               />
             </div>
+          </div>
 
+          {/* Pemilih Titik Interaktif di Peta */}
+          <Suspense
+            fallback={
+              <div className="flex h-[340px] items-center justify-center rounded-md border border-border-subtle bg-surface-subtle text-sm text-content-muted">
+                Menyiapkan peta interaktif pemilih koordinat...
+              </div>
+            }
+          >
+            <PemilihLokasiPetaAdmin
+              lat={formTitik.lat}
+              lng={formTitik.lng}
+              kategori={formTitik.kategori}
+              idSedangDiedit={formTitik.id}
+              titikLain={daftarTitik}
+              onChangeKoordinat={(latBaru, lngBaru) =>
+                setFormTitik((lama) => ({
+                  ...lama,
+                  lat: latBaru,
+                  lng: lngBaru,
+                }))
+              }
+            />
+          </Suspense>
+
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
               <label
                 htmlFor="lat-titik"
@@ -449,13 +484,9 @@ export default function PanelProfilPetaAdmin() {
                 onChange={(e) =>
                   setFormTitik({ ...formTitik, lat: Number(e.target.value) })
                 }
-                placeholder="-7.145"
+                placeholder="-7.1365"
                 className="mt-1.5 min-h-[44px] w-full rounded border border-border-strong bg-surface px-3.5 py-2 text-sm text-content focus:border-primary"
               />
-              <p className="mt-1 text-xs text-content-muted">
-                Angka pertama saat klik kanan lokasi di Google Maps (contoh:
-                -7.1452).
-              </p>
             </div>
 
             <div>
@@ -474,13 +505,9 @@ export default function PanelProfilPetaAdmin() {
                 onChange={(e) =>
                   setFormTitik({ ...formTitik, lng: Number(e.target.value) })
                 }
-                placeholder="108.165"
+                placeholder="108.2035"
                 className="mt-1.5 min-h-[44px] w-full rounded border border-border-strong bg-surface px-3.5 py-2 text-sm text-content focus:border-primary"
               />
-              <p className="mt-1 text-xs text-content-muted">
-                Angka kedua saat klik kanan lokasi di Google Maps (contoh:
-                108.1658).
-              </p>
             </div>
 
             <div>
@@ -797,7 +824,7 @@ export default function PanelProfilPetaAdmin() {
                   htmlFor="catatan-wilayah"
                   className="block text-sm font-bold text-content"
                 >
-                  Catatan Peta Wilayah
+                  Catatan Peta Wilayah (Opsional)
                 </label>
                 <input
                   id="catatan-wilayah"
@@ -809,6 +836,7 @@ export default function PanelProfilPetaAdmin() {
                       catatan_wilayah: e.target.value,
                     })
                   }
+                  placeholder="Kosongkan bila tidak diperlukan"
                   className="mt-1.5 min-h-[42px] w-full rounded border border-border-strong bg-surface px-3 py-2 text-sm text-content focus:border-primary"
                 />
               </div>
@@ -893,9 +921,11 @@ export default function PanelProfilPetaAdmin() {
                 <div className="flex items-start gap-3">
                   <span
                     style={{ backgroundColor: infoKat.warnaPin }}
-                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded text-xs font-bold text-white"
+                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded text-white"
                   >
-                    {infoKat.singkatanPin}
+                    <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current">
+                      <path d={infoKat.svgPathIkon} />
+                    </svg>
                   </span>
                   <div className="min-w-0 flex-1">
                     <p className="text-xs font-bold text-primary-text uppercase">
@@ -905,7 +935,7 @@ export default function PanelProfilPetaAdmin() {
                       {item.nama}
                     </h3>
                     <p className="mt-0.5 text-xs text-content-muted">
-                      Koordinat: {item.lat.toFixed(4)}, {item.lng.toFixed(4)}
+                      Koordinat: {item.lat.toFixed(5)}, {item.lng.toFixed(5)}
                     </p>
                   </div>
                 </div>

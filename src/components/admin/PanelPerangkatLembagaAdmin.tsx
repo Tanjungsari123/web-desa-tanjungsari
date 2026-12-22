@@ -70,6 +70,7 @@ const FORM_LEMBAGA_AWAL: Omit<LembagaDesaItem, 'id'> & {
   tugas_pokok: [''],
   pengurus: [{ jabatan: 'Ketua', nama: '' }],
   jadwal_pelayanan: '',
+  logo_url: null,
   urutan: 1,
 };
 
@@ -80,6 +81,11 @@ export default function PanelPerangkatLembagaAdmin() {
     [],
   );
   const [daftarLembaga, setDaftarLembaga] = useState<LembagaDesaItem[]>([]);
+  const [fotoStrukturCetakUrl, setFotoStrukturCetakUrl] = useState<
+    string | null
+  >(null);
+  const [menyimpanStrukturCetak, setMenyimpanStrukturCetak] = useState(false);
+
   const [memuat, setMemuat] = useState(true);
   const [menyimpan, setMenyimpan] = useState(false);
 
@@ -102,7 +108,7 @@ export default function PanelPerangkatLembagaAdmin() {
     setMemuat(true);
     try {
       const client = await getSupabaseClient();
-      const [resPerangkat, resLembaga] = await Promise.all([
+      const [resPerangkat, resLembaga, resInfo] = await Promise.all([
         client
           .from('perangkat_desa')
           .select('*')
@@ -111,10 +117,18 @@ export default function PanelPerangkatLembagaAdmin() {
           .from('lembaga_desa')
           .select('*')
           .order('urutan', { ascending: true }),
+        client.from('info_desa').select('*').eq('id', 1).maybeSingle(),
       ]);
 
       if (resPerangkat.error) throw resPerangkat.error;
       if (resLembaga.error) throw resLembaga.error;
+
+      const dataInfo = resInfo.data as Record<string, unknown> | null;
+      setFotoStrukturCetakUrl(
+        dataInfo?.foto_bagan_struktur_url
+          ? String(dataInfo.foto_bagan_struktur_url)
+          : null,
+      );
 
       setDaftarPerangkat(
         (resPerangkat.data ?? []).map((b) => ({
@@ -143,6 +157,7 @@ export default function PanelPerangkatLembagaAdmin() {
             ? (b.pengurus as PengurusLembagaItem[])
             : [],
           jadwal_pelayanan: String(b.jadwal_pelayanan ?? ''),
+          logo_url: b.logo_url ? String(b.logo_url) : null,
           urutan: Number(b.urutan ?? 1),
         })),
       );
@@ -156,6 +171,36 @@ export default function PanelPerangkatLembagaAdmin() {
   useEffect(() => {
     void muatSemua();
   }, [muatSemua]);
+
+  const simpanFotoStrukturCetak = async (urlBaru: string | null) => {
+    setFotoStrukturCetakUrl(urlBaru);
+    setMenyimpanStrukturCetak(true);
+    setNotifikasi(null);
+    try {
+      const client = await getSupabaseClient();
+      const { error } = await client
+        .from('info_desa')
+        .update({ foto_bagan_struktur_url: urlBaru })
+        .eq('id', 1);
+      if (error) throw error;
+
+      hapusSemuaCachePublik();
+      setNotifikasi({
+        jenis: 'berhasil',
+        teks: urlBaru
+          ? 'Foto struktur organisasi versi cetak berhasil disimpan dan tampil di halaman Perangkat Desa.'
+          : 'Foto struktur organisasi versi cetak dihapus.',
+      });
+    } catch (err) {
+      const pesanAsli = terjemahkanGalatAdmin(err);
+      const pesanBantuan = pesanAsli.includes('foto_bagan_struktur_url')
+        ? 'Kolom foto_bagan_struktur_url belum ada di Supabase. Jalankan berkas migrasi SQL 20261222000004 terlebih dahulu di Supabase SQL Editor.'
+        : pesanAsli;
+      setNotifikasi({ jenis: 'gagal', teks: pesanBantuan });
+    } finally {
+      setMenyimpanStrukturCetak(false);
+    }
+  };
 
   // --- Operasi Perangkat Desa ---
   const bukaTambahPerangkat = () => {
@@ -259,6 +304,7 @@ export default function PanelPerangkatLembagaAdmin() {
     setNotifikasi(null);
     setFormLembaga({
       ...item,
+      logo_url: item.logo_url ?? null,
       tugas_pokok: item.tugas_pokok.length > 0 ? item.tugas_pokok : [''],
       pengurus:
         item.pengurus.length > 0
@@ -305,7 +351,7 @@ export default function PanelPerangkatLembagaAdmin() {
     setNotifikasi(null);
     try {
       const client = await getSupabaseClient();
-      const muatan = {
+      const muatanDasar = {
         singkatan: formLembaga.singkatan.trim(),
         nama_lembaga: formLembaga.nama_lembaga.trim(),
         kategori: formLembaga.kategori.trim(),
@@ -320,6 +366,11 @@ export default function PanelPerangkatLembagaAdmin() {
         jadwal_pelayanan: formLembaga.jadwal_pelayanan.trim(),
         urutan: Number(formLembaga.urutan) || 1,
       };
+
+      const muatan =
+        formLembaga.logo_url !== undefined
+          ? { ...muatanDasar, logo_url: formLembaga.logo_url }
+          : muatanDasar;
 
       if (formLembaga.id) {
         const { error } = await client
@@ -342,7 +393,11 @@ export default function PanelPerangkatLembagaAdmin() {
           : 'Lembaga masyarakat baru berhasil ditambahkan.',
       });
     } catch (err) {
-      setNotifikasi({ jenis: 'gagal', teks: terjemahkanGalatAdmin(err) });
+      const pesanAsli = terjemahkanGalatAdmin(err);
+      const pesanBantuan = pesanAsli.includes('logo_url')
+        ? 'Kolom logo_url belum ditambahkan ke tabel lembaga_desa di Supabase. Jalankan berkas migrasi SQL 20261222000004 terlebih dahulu.'
+        : pesanAsli;
+      setNotifikasi({ jenis: 'gagal', teks: pesanBantuan });
     } finally {
       setMenyimpan(false);
     }
@@ -359,6 +414,7 @@ export default function PanelPerangkatLembagaAdmin() {
         .eq('id', hapusLembagaTarget.id);
       if (error) throw error;
 
+      await hapusFotoLamaMediaDesa(hapusLembagaTarget.logo_url);
       hapusSemuaCachePublik();
       setHapusLembagaTarget(null);
       await muatSemua();
@@ -681,6 +737,18 @@ export default function PanelPerangkatLembagaAdmin() {
             </div>
           </div>
 
+          <UnggahFotoAdmin
+            label="Logo Lembaga Masyarakat (Opsional)"
+            keterangan="Gunakan gambar logo lembaga berlatar bersih (PNG atau JPG). Bila dikosongkan, website menampilkan emblem singkatan lembaga."
+            folder="identitas"
+            fotoUrl={formLembaga.logo_url ?? null}
+            onChange={(url) =>
+              setFormLembaga({ ...formLembaga, logo_url: url })
+            }
+            lebarMaks={480}
+            rasioKotak="persegi"
+          />
+
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
               <label
@@ -866,7 +934,8 @@ export default function PanelPerangkatLembagaAdmin() {
             Perangkat Desa &amp; Lembaga Masyarakat
           </h2>
           <p className="mt-0.5 text-sm text-content-muted">
-            Kelola bagan struktur perangkat desa beserta lembaga kemasyarakatan.
+            Kelola bagan struktur perangkat desa, foto struktur versi cetak,
+            serta daftar lembaga beserta logonya.
           </p>
         </div>
 
@@ -928,70 +997,88 @@ export default function PanelPerangkatLembagaAdmin() {
           Memuat data pemerintahan &amp; kelembagaan desa...
         </div>
       ) : subTab === 'perangkat' ? (
-        <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
-          {daftarPerangkat.map((item) => (
-            <article
-              key={item.id}
-              className="card-surface flex flex-col justify-between gap-3 rounded-md p-4"
-            >
-              <div className="flex items-start gap-3.5">
-                {item.foto_url ? (
-                  <img
-                    src={item.foto_url}
-                    alt=""
-                    className="h-14 w-14 shrink-0 rounded border border-border-subtle object-cover"
-                  />
-                ) : (
-                  <div className="font-editorial flex h-14 w-14 shrink-0 items-center justify-center rounded border border-border-subtle bg-surface-subtle text-sm font-bold text-primary-text">
-                    {ambilInisialPerangkat(item.nama, item.jabatan)}
+        <div className="space-y-5">
+          {/* Pengunggah Foto Struktur Versi Cetak */}
+          <section className="card-surface rounded-md p-5">
+            <UnggahFotoAdmin
+              label="Foto Struktur Organisasi Perangkat Desa Versi Cetak"
+              keterangan={
+                menyimpanStrukturCetak
+                  ? 'Menyimpan tautan foto struktur cetak...'
+                  : 'Unggah gambar desain/baliho struktur organisasi resmi desa (otomatis disimpan dengan resolusi tajam hingga lebar 1920px untuk tab Foto Struktur Cetak).'
+              }
+              folder="identitas"
+              fotoUrl={fotoStrukturCetakUrl}
+              onChange={(urlBaru) => void simpanFotoStrukturCetak(urlBaru)}
+              lebarMaks={1920}
+            />
+          </section>
+
+          <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
+            {daftarPerangkat.map((item) => (
+              <article
+                key={item.id}
+                className="card-surface flex flex-col justify-between gap-3 rounded-md p-4"
+              >
+                <div className="flex items-start gap-3.5">
+                  {item.foto_url ? (
+                    <img
+                      src={item.foto_url}
+                      alt=""
+                      className="h-14 w-14 shrink-0 rounded border border-border-subtle object-cover"
+                    />
+                  ) : (
+                    <div className="font-editorial flex h-14 w-14 shrink-0 items-center justify-center rounded border border-border-subtle bg-surface-subtle text-sm font-bold text-primary-text">
+                      {ambilInisialPerangkat(item.nama, item.jabatan)}
+                    </div>
+                  )}
+
+                  <div className="min-w-0 flex-1">
+                    <p className="text-xs font-bold text-primary-text uppercase">
+                      {ambilLabelKategoriJabatan(item.kategori_jabatan)}
+                    </p>
+                    <h3 className="mt-0.5 font-sans text-base font-bold text-content">
+                      {item.jabatan}
+                    </h3>
+                    <p className="text-sm font-medium text-content">
+                      {item.nama}
+                    </p>
+                    <p className="mt-0.5 text-xs text-content-muted">
+                      Urutan #{item.urutan} &bull; {item.tupoksi.length} butir
+                      tupoksi
+                    </p>
                   </div>
-                )}
-
-                <div className="min-w-0 flex-1">
-                  <p className="text-xs font-bold text-primary-text uppercase">
-                    {ambilLabelKategoriJabatan(item.kategori_jabatan)}
-                  </p>
-                  <h3 className="mt-0.5 font-sans text-base font-bold text-content">
-                    {item.jabatan}
-                  </h3>
-                  <p className="text-sm font-medium text-content">
-                    {item.nama}
-                  </p>
-                  <p className="mt-0.5 text-xs text-content-muted">
-                    Urutan #{item.urutan} &bull; {item.tupoksi.length} butir
-                    tupoksi
-                  </p>
                 </div>
-              </div>
 
-              <div className="flex items-center justify-end gap-2 border-t border-border-subtle pt-3">
-                <button
-                  type="button"
-                  onClick={() => bukaEditPerangkat(item)}
-                  className="inline-flex min-h-[36px] items-center gap-1.5 rounded border border-border-strong bg-surface px-3 py-1.5 text-xs font-semibold text-content hover:bg-surface-subtle"
-                >
-                  <FontAwesomeIcon
-                    icon={faPenToSquare}
-                    className="h-3.5 w-3.5 text-primary-text"
-                    aria-hidden="true"
-                  />
-                  <span>Edit</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setHapusPerangkatTarget(item)}
-                  className="inline-flex min-h-[36px] items-center gap-1.5 rounded border border-status-error-border bg-status-error-bg px-3 py-1.5 text-xs font-semibold text-status-error-text hover:opacity-90"
-                >
-                  <FontAwesomeIcon
-                    icon={faTrash}
-                    className="h-3 w-3"
-                    aria-hidden="true"
-                  />
-                  <span>Hapus</span>
-                </button>
-              </div>
-            </article>
-          ))}
+                <div className="flex items-center justify-end gap-2 border-t border-border-subtle pt-3">
+                  <button
+                    type="button"
+                    onClick={() => bukaEditPerangkat(item)}
+                    className="inline-flex min-h-[36px] items-center gap-1.5 rounded border border-border-strong bg-surface px-3 py-1.5 text-xs font-semibold text-content hover:bg-surface-subtle"
+                  >
+                    <FontAwesomeIcon
+                      icon={faPenToSquare}
+                      className="h-3.5 w-3.5 text-primary-text"
+                      aria-hidden="true"
+                    />
+                    <span>Edit</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setHapusPerangkatTarget(item)}
+                    className="inline-flex min-h-[36px] items-center gap-1.5 rounded border border-status-error-border bg-status-error-bg px-3 py-1.5 text-xs font-semibold text-status-error-text hover:opacity-90"
+                  >
+                    <FontAwesomeIcon
+                      icon={faTrash}
+                      className="h-3 w-3"
+                      aria-hidden="true"
+                    />
+                    <span>Hapus</span>
+                  </button>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
       ) : (
         <div className="space-y-3">
@@ -1000,22 +1087,38 @@ export default function PanelPerangkatLembagaAdmin() {
               key={item.id}
               className="card-surface flex flex-col justify-between gap-4 rounded-md p-4 sm:flex-row sm:items-center sm:p-5"
             >
-              <div className="min-w-0">
-                <div className="flex flex-wrap items-center gap-2 text-xs">
-                  <span className="rounded border border-primary bg-primary px-2 py-0.5 font-bold text-primary-foreground">
-                    {item.singkatan}
-                  </span>
-                  <span className="font-semibold text-primary-text">
-                    {item.kategori}
-                  </span>
+              <div className="flex min-w-0 items-center gap-3.5">
+                {item.logo_url ? (
+                  <div className="flex h-13 w-13 shrink-0 items-center justify-center overflow-hidden rounded border border-border-subtle bg-surface p-1">
+                    <img
+                      src={item.logo_url}
+                      alt=""
+                      className="h-full w-full object-contain"
+                    />
+                  </div>
+                ) : (
+                  <div className="font-editorial flex h-13 w-13 shrink-0 items-center justify-center rounded border border-border-subtle bg-surface-subtle px-1 text-center text-xs font-bold text-primary-text">
+                    {item.singkatan.slice(0, 6)}
+                  </div>
+                )}
+
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-2 text-xs">
+                    <span className="rounded border border-primary bg-primary px-2 py-0.5 font-bold text-primary-foreground">
+                      {item.singkatan}
+                    </span>
+                    <span className="font-semibold text-primary-text">
+                      {item.kategori}
+                    </span>
+                  </div>
+                  <h3 className="mt-1 font-sans text-base font-bold text-content">
+                    {item.nama_lembaga}
+                  </h3>
+                  <p className="mt-0.5 text-xs text-content-muted">
+                    {item.pengurus.length} pengurus inti &bull;{' '}
+                    {item.jadwal_pelayanan}
+                  </p>
                 </div>
-                <h3 className="mt-1.5 font-sans text-base font-bold text-content">
-                  {item.nama_lembaga}
-                </h3>
-                <p className="mt-0.5 text-xs text-content-muted">
-                  {item.pengurus.length} pengurus inti &bull;{' '}
-                  {item.jadwal_pelayanan}
-                </p>
               </div>
 
               <div className="flex shrink-0 items-center gap-2 border-t border-border-subtle pt-3 sm:border-t-0 sm:pt-0">

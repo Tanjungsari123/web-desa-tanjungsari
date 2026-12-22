@@ -12,6 +12,7 @@ export type FolderMediaDesa =
   | 'umkm'
   | 'wisata'
   | 'perangkat'
+  | 'lembaga'
   | 'identitas';
 
 export type StatusSesiAdmin =
@@ -248,8 +249,11 @@ export async function unggahFotoMediaDesa(
   folder: FolderMediaDesa,
   berkas: File,
   urlFotoLama?: string | null,
+  lebarMaksKustom?: number,
 ): Promise<{ urlPublik: string; ukuranKb: number }> {
-  const lebarMaks = folder === 'perangkat' ? 640 : 1200;
+  const lebarMaks =
+    lebarMaksKustom ??
+    (folder === 'lembaga' ? 480 : folder === 'perangkat' ? 640 : 1200);
   const blobWebp = await kompresGambarKeWebP(berkas, lebarMaks);
 
   const client = await getSupabaseClient();

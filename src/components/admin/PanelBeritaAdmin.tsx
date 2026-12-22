@@ -11,11 +11,16 @@ import {
 } from '@fortawesome/free-solid-svg-icons';
 import type { BeritaItem } from '../../lib/types';
 import { formatTanggalIndonesia } from '../../lib/berita';
+import {
+  ekstrakTeksPolosBerita,
+  sanitasiHtmlBerita,
+} from '../../lib/formatBerita';
 import { getSupabaseClient, hapusSemuaCachePublik } from '../../lib/supabase';
 import {
   hapusFotoLamaMediaDesa,
   terjemahkanGalatAdmin,
 } from '../../lib/admin';
+import EditorTeksBeritaAdmin from './EditorTeksBeritaAdmin';
 import {
   DialogKonfirmasiHapus,
   NotifikasiAdmin,
@@ -51,6 +56,7 @@ export default function PanelBeritaAdmin() {
   const [menyimpan, setMenyimpan] = useState(false);
   const [modeForm, setModeForm] = useState(false);
   const [form, setForm] = useState<FormBeritaState>(FORM_AWAL);
+  const [kunciEditor, setKunciEditor] = useState<string>('baru-0');
   const [targetHapus, setTargetHapus] = useState<BeritaItem | null>(null);
   const [menghapus, setMenghapus] = useState(false);
   const [notifikasi, setNotifikasi] = useState<PesanNotifikasiAdmin | null>(
@@ -92,12 +98,15 @@ export default function PanelBeritaAdmin() {
   const bukaTambah = () => {
     setNotifikasi(null);
     setForm({ ...FORM_AWAL, tanggal: tanggalHariIniIso() });
+    setKunciEditor(`baru-${Date.now()}`);
     setModeForm(true);
   };
 
   const bukaEdit = (item: BeritaItem) => {
     setNotifikasi(null);
-    const tgl = item.dibuat_pada ? item.dibuat_pada.slice(0, 10) : tanggalHariIniIso();
+    const tgl = item.dibuat_pada
+      ? item.dibuat_pada.slice(0, 10)
+      : tanggalHariIniIso();
     setForm({
       id: item.id,
       judul: item.judul,
@@ -106,12 +115,14 @@ export default function PanelBeritaAdmin() {
       terbit: item.terbit,
       tanggal: tgl,
     });
+    setKunciEditor(`edit-${item.id}-${Date.now()}`);
     setModeForm(true);
   };
 
   const simpanBerita = async (event: React.FormEvent) => {
     event.preventDefault();
-    if (!form.judul.trim() || !form.isi.trim()) {
+    const teksPolos = ekstrakTeksPolosBerita(form.isi);
+    if (!form.judul.trim() || !teksPolos) {
       setNotifikasi({
         jenis: 'gagal',
         teks: 'Judul dan isi pengumuman wajib diisi.',
@@ -125,7 +136,7 @@ export default function PanelBeritaAdmin() {
       const client = await getSupabaseClient();
       const muatan = {
         judul: form.judul.trim(),
-        isi: form.isi.trim(),
+        isi: sanitasiHtmlBerita(form.isi),
         gambar_url: form.gambar_url,
         terbit: form.terbit,
         dibuat_pada: `${form.tanggal || tanggalHariIniIso()}T08:00:00+07:00`,
@@ -308,25 +319,14 @@ export default function PanelBeritaAdmin() {
             onChange={(url) => setForm({ ...form, gambar_url: url })}
           />
 
-          <div>
-            <label
-              htmlFor="isi-berita-admin"
-              className="block text-sm font-bold text-content"
-            >
+          <div className="space-y-1.5">
+            <p className="block text-sm font-bold text-content">
               Isi Berita Lengkap *
-            </label>
-            <p className="mt-0.5 text-xs text-content-muted">
-              Pisahkan antar-paragraf dengan menekan tombol Enter dua kali agar
-              nyaman dibaca warga.
             </p>
-            <textarea
-              id="isi-berita-admin"
-              required
-              rows={9}
-              value={form.isi}
-              onChange={(e) => setForm({ ...form, isi: e.target.value })}
-              placeholder="Tuliskan informasi lengkap kegiatan, waktu, tempat, dan imbauan bagi warga..."
-              className="mt-2 w-full rounded border border-border-strong bg-surface p-3.5 text-base leading-relaxed text-content focus:border-primary"
+            <EditorTeksBeritaAdmin
+              kunciReset={kunciEditor}
+              nilai={form.isi}
+              onChange={(isiBaru) => setForm((lama) => ({ ...lama, isi: isiBaru }))}
             />
           </div>
 
@@ -349,9 +349,7 @@ export default function PanelBeritaAdmin() {
                 className="h-4 w-4"
                 aria-hidden="true"
               />
-              <span>
-                {menyimpan ? 'Menyimpan...' : 'Simpan Berita'}
-              </span>
+              <span>{menyimpan ? 'Menyimpan...' : 'Simpan Berita'}</span>
             </button>
           </div>
         </form>
@@ -431,7 +429,7 @@ export default function PanelBeritaAdmin() {
                     {item.judul}
                   </h3>
                   <p className="mt-1 line-clamp-1 text-xs text-content-muted sm:text-sm">
-                    {item.isi.replace(/\s+/g, ' ').trim()}
+                    {ekstrakTeksPolosBerita(item.isi)}
                   </p>
                 </div>
               </div>
