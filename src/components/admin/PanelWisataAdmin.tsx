@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
   faArrowLeft,
@@ -8,11 +8,14 @@ import {
   faTrash,
 } from '@fortawesome/free-solid-svg-icons';
 import type { KategoriWisata, TitikPetaItem } from '../../lib/types';
+import { usePaginasi } from '../../lib/paginasi';
 import { getSupabaseClient, hapusSemuaCachePublik } from '../../lib/supabase';
 import {
   hapusFotoLamaMediaDesa,
   terjemahkanGalatAdmin,
 } from '../../lib/admin';
+import Pager from '../Pager';
+import CariAdminBar from './CariAdminBar';
 import InputDaftarTeks from './InputDaftarTeks';
 import {
   DialogKonfirmasiHapus,
@@ -65,6 +68,7 @@ const FORM_AWAL: Omit<BarisWisataAdmin, 'id'> & { id: number | null } = {
 
 export default function PanelWisataAdmin() {
   const [daftar, setDaftar] = useState<BarisWisataAdmin[]>([]);
+  const [kataCari, setKataCari] = useState('');
   const [daftarTitikPeta, setDaftarTitikPeta] = useState<TitikPetaItem[]>([]);
   const [memuat, setMemuat] = useState(true);
   const [menyimpan, setMenyimpan] = useState(false);
@@ -140,6 +144,20 @@ export default function PanelWisataAdmin() {
   useEffect(() => {
     void muatData();
   }, [muatData]);
+
+  const daftarTersaring = useMemo(() => {
+    const kueri = kataCari.trim().toLowerCase();
+    if (!kueri) return daftar;
+    return daftar.filter(
+      (item) =>
+        item.nama_destinasi.toLowerCase().includes(kueri) ||
+        item.kategori.toLowerCase().includes(kueri) ||
+        item.dusun.toLowerCase().includes(kueri) ||
+        item.ringkasan.toLowerCase().includes(kueri),
+    );
+  }, [daftar, kataCari]);
+
+  const halaman = usePaginasi(daftarTersaring, kataCari);
 
   const bukaTambah = () => {
     setNotifikasi(null);
@@ -458,64 +476,73 @@ export default function PanelWisataAdmin() {
             </label>
           </div>
 
-          <UnggahFotoAdmin
-            label="Foto Destinasi Wisata"
-            folder="wisata"
-            fotoUrl={form.foto_url}
-            onChange={(url) => setForm({ ...form, foto_url: url })}
-          />
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:items-stretch">
+            <div className="space-y-4">
+              <div>
+                <label
+                  htmlFor="ringkasan-wisata"
+                  className="block text-sm font-bold text-content"
+                >
+                  Ringkasan Singkat *
+                </label>
+                <textarea
+                  id="ringkasan-wisata"
+                  required
+                  rows={3}
+                  value={form.ringkasan}
+                  onChange={(e) =>
+                    setForm({ ...form, ringkasan: e.target.value })
+                  }
+                  className="mt-1.5 w-full rounded border border-border-strong bg-surface p-3 text-sm text-content focus:border-primary"
+                />
+              </div>
 
-          <div>
-            <label
-              htmlFor="ringkasan-wisata"
-              className="block text-sm font-bold text-content"
-            >
-              Ringkasan Singkat *
-            </label>
-            <textarea
-              id="ringkasan-wisata"
-              required
-              rows={2}
-              value={form.ringkasan}
-              onChange={(e) => setForm({ ...form, ringkasan: e.target.value })}
-              className="mt-1.5 w-full rounded border border-border-strong bg-surface p-3 text-sm text-content focus:border-primary"
-            />
+              <div>
+                <label
+                  htmlFor="deskripsi-wisata"
+                  className="block text-sm font-bold text-content"
+                >
+                  Deskripsi Lengkap Destinasi *
+                </label>
+                <textarea
+                  id="deskripsi-wisata"
+                  required
+                  rows={5}
+                  value={form.deskripsi_lengkap}
+                  onChange={(e) =>
+                    setForm({ ...form, deskripsi_lengkap: e.target.value })
+                  }
+                  className="mt-1.5 w-full rounded border border-border-strong bg-surface p-3 text-sm leading-relaxed text-content focus:border-primary"
+                />
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-5">
+              <UnggahFotoAdmin
+                label="Foto Destinasi Wisata"
+                folder="wisata"
+                fotoUrl={form.foto_url}
+                onChange={(url) => setForm({ ...form, foto_url: url })}
+              />
+
+              <InputDaftarTeks
+                label="Daya Tarik Utama"
+                nilai={form.daya_tarik}
+                onChange={(daya_tarik) => setForm({ ...form, daya_tarik })}
+                placeholder="Contoh: Panorama matahari terbit di hamparan sawah"
+                labelTambah="Tambah daya tarik"
+              />
+
+              <InputDaftarTeks
+                label="Fasilitas Pendukung"
+                nilai={form.fasilitas}
+                onChange={(fasilitas) => setForm({ ...form, fasilitas })}
+                placeholder="Contoh: Saung istirahat tepi pematang"
+                labelTambah="Tambah fasilitas"
+                className="flex-1"
+              />
+            </div>
           </div>
-
-          <div>
-            <label
-              htmlFor="deskripsi-wisata"
-              className="block text-sm font-bold text-content"
-            >
-              Deskripsi Lengkap Destinasi *
-            </label>
-            <textarea
-              id="deskripsi-wisata"
-              required
-              rows={4}
-              value={form.deskripsi_lengkap}
-              onChange={(e) =>
-                setForm({ ...form, deskripsi_lengkap: e.target.value })
-              }
-              className="mt-1.5 w-full rounded border border-border-strong bg-surface p-3 text-sm leading-relaxed text-content focus:border-primary"
-            />
-          </div>
-
-          <InputDaftarTeks
-            label="Daya Tarik Utama"
-            nilai={form.daya_tarik}
-            onChange={(daya_tarik) => setForm({ ...form, daya_tarik })}
-            placeholder="Contoh: Panorama matahari terbit di hamparan sawah"
-            labelTambah="Tambah daya tarik"
-          />
-
-          <InputDaftarTeks
-            label="Fasilitas Pendukung"
-            nilai={form.fasilitas}
-            onChange={(fasilitas) => setForm({ ...form, fasilitas })}
-            placeholder="Contoh: Saung istirahat tepi pematang"
-            labelTambah="Tambah fasilitas"
-          />
 
           <div className="flex flex-wrap items-center justify-end gap-3 border-t border-border-subtle pt-4">
             <button
@@ -581,71 +608,119 @@ export default function PanelWisataAdmin() {
           Belum ada data wisata desa.
         </div>
       ) : (
-        <div className="space-y-3">
-          {daftar.map((item) => (
-            <article
-              key={item.id}
-              className="card-surface flex flex-col justify-between gap-4 rounded-md p-4 sm:flex-row sm:items-center sm:p-5"
-            >
-              <div className="flex min-w-0 items-start gap-3.5">
-                {item.foto_url && (
+        <div className="space-y-4">
+          <CariAdminBar
+            nilai={kataCari}
+            onChange={setKataCari}
+            placeholder="Cari nama destinasi, kategori, atau dusun..."
+            labelAria="Cari destinasi wisata"
+            jumlahHasil={daftarTersaring.length}
+            jumlahTotal={daftar.length}
+            satuan="destinasi wisata"
+          />
+
+          {daftarTersaring.length === 0 ? (
+            <div className="card-surface space-y-3 rounded-md p-8 text-center text-sm text-content-muted">
+              <p>Tidak ada destinasi wisata yang cocok dengan pencarian Anda.</p>
+              <button
+                type="button"
+                onClick={() => setKataCari('')}
+                className="inline-flex min-h-[38px] items-center rounded border border-border-strong bg-surface px-4 py-1.5 text-xs font-semibold text-content hover:bg-surface-subtle"
+              >
+                Reset pencarian
+              </button>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+              {halaman.item.map((item) => (
+                <article
+                  key={item.id}
+                  className="card-surface flex h-full flex-col overflow-hidden rounded-md"
+                >
+              <div className="aspect-[16/10] w-full overflow-hidden border-b border-border-subtle bg-surface-subtle">
+                {item.foto_url ? (
                   <img
                     src={item.foto_url}
                     alt=""
-                    className="hidden h-16 w-24 shrink-0 rounded border border-border-subtle object-cover sm:block"
+                    className="h-full w-full object-cover"
                   />
-                )}
-                <div className="min-w-0">
-                  <div className="flex flex-wrap items-center gap-2 text-xs">
-                    {item.sorotan_utama && (
-                      <span className="rounded border border-primary bg-primary px-2 py-0.5 font-bold text-primary-foreground uppercase">
-                        Sorotan Utama
-                      </span>
-                    )}
-                    <span className="font-bold text-primary-text uppercase">
-                      {item.kategori}
-                    </span>
-                    <span className="text-content-muted">&bull; {item.dusun}</span>
+                ) : (
+                  <div className="flex h-full w-full items-center justify-center text-xs font-medium text-content-muted">
+                    Belum ada foto
                   </div>
-                  <h3 className="mt-1 font-sans text-base font-bold text-content">
-                    {item.nama_destinasi}
-                  </h3>
-                  <p className="mt-0.5 line-clamp-1 text-xs text-content-muted sm:text-sm">
-                    {item.ringkasan}
-                  </p>
-                </div>
+                )}
               </div>
 
-              <div className="flex shrink-0 items-center gap-2 border-t border-border-subtle pt-3 sm:border-t-0 sm:pt-0">
-                <button
-                  type="button"
-                  onClick={() => bukaEdit(item)}
-                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded border border-border-strong bg-surface px-3 py-1.5 text-xs font-semibold text-content hover:bg-surface-subtle"
-                >
-                  <FontAwesomeIcon
-                    icon={faPenToSquare}
-                    className="h-3.5 w-3.5 text-primary-text"
-                    aria-hidden="true"
-                  />
-                  <span>Edit</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setTargetHapus(item)}
-                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded border border-status-error-border bg-status-error-bg px-3 py-1.5 text-xs font-semibold text-status-error-text hover:opacity-90"
-                >
-                  <FontAwesomeIcon
-                    icon={faTrash}
-                    className="h-3 w-3"
-                    aria-hidden="true"
-                  />
-                  <span>Hapus</span>
-                </button>
+              <div className="flex flex-1 flex-col p-4">
+                <div className="flex flex-wrap items-center gap-1.5 text-xs">
+                  {item.sorotan_utama && (
+                    <span className="rounded border border-primary bg-primary px-2 py-0.5 font-bold text-primary-foreground uppercase">
+                      Sorotan Utama
+                    </span>
+                  )}
+                  {!item.aktif && (
+                    <span className="rounded border border-border-subtle bg-surface-subtle px-2 py-0.5 font-bold text-content-muted uppercase">
+                      Disembunyikan
+                    </span>
+                  )}
+                  <span className="font-bold text-primary-text uppercase">
+                    {item.kategori}
+                  </span>
+                  <span className="text-content-muted">&bull; {item.dusun}</span>
+                </div>
+
+                <h3 className="mt-1.5 font-sans text-base font-bold leading-snug text-content">
+                  {item.nama_destinasi}
+                </h3>
+
+                <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-content-muted">
+                  {item.ringkasan}
+                </p>
+
+                <div className="mt-auto flex items-center justify-end gap-2 border-t border-border-subtle pt-3">
+                  <button
+                    type="button"
+                    onClick={() => bukaEdit(item)}
+                    className="inline-flex min-h-[38px] items-center gap-1.5 rounded border border-border-strong bg-surface px-3 py-1.5 text-xs font-semibold text-content hover:bg-surface-subtle"
+                  >
+                    <FontAwesomeIcon
+                      icon={faPenToSquare}
+                      className="h-3.5 w-3.5 text-primary-text"
+                      aria-hidden="true"
+                    />
+                    <span>Edit</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setTargetHapus(item)}
+                    className="inline-flex min-h-[38px] items-center gap-1.5 rounded border border-status-error-border bg-status-error-bg px-3 py-1.5 text-xs font-semibold text-status-error-text hover:opacity-90"
+                  >
+                    <FontAwesomeIcon
+                      icon={faTrash}
+                      className="h-3 w-3"
+                      aria-hidden="true"
+                    />
+                    <span>Hapus</span>
+                  </button>
+                </div>
               </div>
             </article>
-          ))}
+              ))}
+            </div>
+          )}
         </div>
       )}
+
+      <Pager
+        halaman={halaman.halaman}
+        totalHalaman={halaman.totalHalaman}
+        onUbahHalaman={halaman.setHalaman}
+        dari={halaman.dari}
+        sampai={halaman.sampai}
+        total={halaman.total}
+        labelItem="destinasi wisata"
+        labelNavigasi="Navigasi halaman daftar destinasi wisata"
+      />
 
       <DialogKonfirmasiHapus
         terbuka={targetHapus !== null}

@@ -1,0 +1,40 @@
+name: Backup Mingguan Data Publik Supabase
+
+on:
+  schedule:
+    # Berjalan setiap Sabtu pukul 20.00 UTC (Minggu pukul 03.00 WIB)
+    - cron: '0 20 * * 6'
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ambil kode repositori
+        uses: actions/checkout@v4
+
+      - name: Siapkan Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Ambil tanggal backup (UTC)
+        id: tanggal
+        run: echo "nilai=$(date -u +%Y-%m-%d)" >> "$GITHUB_OUTPUT"
+
+      - name: Ekspor 10 tabel publik terbit ke JSON
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: node scripts/backup-data-publik.mjs --out backup-output
+
+      - name: Unggah hasil backup sebagai Artifact (90 hari)
+        uses: actions/upload-artifact@v4
+        with:
+          name: backup-desa-tanjungsari-${{ steps.tanggal.outputs.nilai }}
+          path: backup-output/
+          retention-days: 90
+          if-no-files-found: error

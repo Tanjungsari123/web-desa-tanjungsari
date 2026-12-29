@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
@@ -9,9 +9,11 @@ import {
 import type { BeritaItem } from '../lib/types';
 import { formatTanggalIndonesia, getBeritaTerbit } from '../lib/berita';
 import { ekstrakTeksPolosBerita } from '../lib/formatBerita';
+import { usePaginasi } from '../lib/paginasi';
 import { usePageMeta } from '../lib/seo';
 import FotoDesa from '../components/FotoDesa';
 import KepalaHalaman from '../components/KepalaHalaman';
+import Pager from '../components/Pager';
 import StatusMuatData from '../components/StatusMuatData';
 
 function buatRingkasan(isi: string, maksKarakter = 175): string {
@@ -31,6 +33,7 @@ export default function Berita() {
   const [daftarBerita, setDaftarBerita] = useState<BeritaItem[]>([]);
   const [sedangMemuat, setSedangMemuat] = useState(true);
   const [pesanGalat, setPesanGalat] = useState<string | null>(null);
+  const refArsip = useRef<HTMLElement>(null);
 
   const muatBerita = useCallback(async () => {
     setSedangMemuat(true);
@@ -53,6 +56,12 @@ export default function Berita() {
 
   const beritaUtama = daftarBerita[0];
   const beritaLainnya = daftarBerita.slice(1);
+  const halaman = usePaginasi(beritaLainnya);
+
+  const ubahHalamanArsip = (nomor: number) => {
+    halaman.setHalaman(nomor);
+    refArsip.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
 
   return (
     <div>
@@ -98,31 +107,39 @@ export default function Berita() {
           <div className="space-y-8">
             {/* Sorotan Berita Terbaru: Split Horizontal di Desktop */}
             {beritaUtama && (
-              <article className="card-surface group grid grid-cols-1 overflow-hidden rounded-md lg:grid-cols-12">
+              <article>
                 <Link
                   to={`/berita/${beritaUtama.id}`}
-                  className="block p-3 pb-0 lg:col-span-6 lg:p-4 lg:pr-0"
+                  className="card-interaktif group grid grid-cols-1 overflow-hidden rounded-md lg:grid-cols-12"
                 >
-                  <FotoDesa
-                    src={beritaUtama.gambar_url}
-                    alt={beritaUtama.judul}
-                    width={720}
-                    height={450}
-                    aspectClass="aspect-[16/10]"
-                    prioritasUtama={true}
-                    zoomSaatHover={true}
-                    className="h-full"
-                  />
-                </Link>
+                  <div className="block p-3 pb-0 lg:col-span-6 lg:p-4 lg:pr-0">
+                    <FotoDesa
+                      src={beritaUtama.gambar_url}
+                      alt={beritaUtama.judul}
+                      width={720}
+                      height={450}
+                      aspectClass="aspect-[16/10]"
+                      prioritasUtama={true}
+                      zoomSaatHover={true}
+                      className="h-full"
+                    />
+                  </div>
 
-                <div className="flex flex-col justify-between p-5 sm:p-7 lg:col-span-6 lg:p-8">
-                  <div>
-                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-bold tracking-wider text-primary-text uppercase">
-                      <span>Pengumuman Terbaru</span>
-                      <span aria-hidden="true" className="text-border-strong">
-                        &bull;
-                      </span>
-                      <span className="inline-flex items-center gap-1.5 font-semibold text-content-muted normal-case tracking-normal">
+                  <div className="flex flex-col justify-between p-5 sm:p-7 lg:col-span-6 lg:p-8">
+                    <div>
+                      <p className="kicker-editorial">Pengumuman Terbaru</p>
+
+                      <h2 className="mt-3 text-xl font-bold leading-snug text-content transition-colors group-hover:text-primary-text sm:text-2xl">
+                        {beritaUtama.judul}
+                      </h2>
+
+                      <p className="mt-3 max-w-[65ch] text-base leading-relaxed text-content-muted">
+                        {buatRingkasan(beritaUtama.isi, 210)}
+                      </p>
+                    </div>
+
+                    <div className="mt-6 flex items-center justify-between gap-2 border-t border-border-subtle pt-4">
+                      <span className="inline-flex items-center gap-1.5 text-xs font-medium text-content-muted sm:text-sm">
                         <FontAwesomeIcon
                           icon={faCalendarDays}
                           className="h-3.5 w-3.5 text-primary-text"
@@ -132,42 +149,25 @@ export default function Berita() {
                           {formatTanggalIndonesia(beritaUtama.dibuat_pada)}
                         </time>
                       </span>
-                    </div>
 
-                    <h2 className="mt-3 text-xl font-bold leading-snug text-content sm:text-2xl">
-                      <Link
-                        to={`/berita/${beritaUtama.id}`}
-                        className="transition-colors hover:text-primary-text"
-                      >
-                        {beritaUtama.judul}
-                      </Link>
-                    </h2>
-
-                    <p className="mt-3 max-w-[65ch] text-base leading-relaxed text-content-muted">
-                      {buatRingkasan(beritaUtama.isi, 210)}
-                    </p>
-                  </div>
-
-                  <div className="mt-6 border-t border-border-subtle pt-4">
-                    <Link
-                      to={`/berita/${beritaUtama.id}`}
-                      className="inline-flex min-h-[40px] items-center gap-2 text-sm font-semibold text-primary-text underline-offset-4 hover:underline"
-                    >
-                      <span>Baca pengumuman lengkap</span>
-                      <FontAwesomeIcon
-                        icon={faArrowRight}
-                        className="h-3.5 w-3.5"
+                      <span
                         aria-hidden="true"
-                      />
-                    </Link>
+                        className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded border border-border-subtle bg-surface-subtle text-primary-text transition-colors duration-200 group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground"
+                      >
+                        <FontAwesomeIcon
+                          icon={faArrowRight}
+                          className="h-3 w-3 transition-transform duration-200 group-hover:translate-x-0.5"
+                        />
+                      </span>
+                    </div>
                   </div>
-                </div>
+                </Link>
               </article>
             )}
 
             {/* Daftar Kartu Berita Lainnya (Semua Menggunakan Foto Relevan) */}
             {beritaLainnya.length > 0 && (
-              <section aria-labelledby="judul-berita-lainnya">
+              <section ref={refArsip} aria-labelledby="judul-berita-lainnya">
                 <h2
                   id="judul-berita-lainnya"
                   className="mb-4 font-sans text-xs font-bold tracking-widest text-content-muted uppercase"
@@ -176,28 +176,37 @@ export default function Berita() {
                 </h2>
 
                 <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-                  {beritaLainnya.map((item) => (
-                    <article
-                      key={item.id}
-                      className="card-surface group flex flex-col justify-between overflow-hidden rounded-md"
-                    >
-                      <div>
-                        <Link
-                          to={`/berita/${item.id}`}
-                          className="block p-3 pb-0"
-                        >
-                          <FotoDesa
-                            src={item.gambar_url}
-                            alt={item.judul}
-                            width={640}
-                            height={400}
-                            aspectClass="aspect-[16/10]"
-                            zoomSaatHover={true}
-                          />
-                        </Link>
+                  {halaman.item.map((item) => (
+                    <article key={item.id} className="h-full">
+                      <Link
+                        to={`/berita/${item.id}`}
+                        className="card-interaktif group flex h-full flex-col justify-between overflow-hidden rounded-md"
+                      >
+                        <div>
+                          <div className="block p-3 pb-0">
+                            <FotoDesa
+                              src={item.gambar_url}
+                              alt={item.judul}
+                              width={640}
+                              height={400}
+                              aspectClass="aspect-[16/10]"
+                              zoomSaatHover={true}
+                            />
+                          </div>
 
-                        <div className="p-5 sm:p-6">
-                          <div className="flex items-center gap-2 text-xs font-medium text-content-muted">
+                          <div className="p-5 sm:p-6">
+                            <h3 className="font-editorial text-lg font-bold leading-snug text-content transition-colors group-hover:text-primary-text sm:text-xl">
+                              {item.judul}
+                            </h3>
+
+                            <p className="mt-2.5 line-clamp-3 text-[15px] leading-relaxed text-content-muted">
+                              {buatRingkasan(item.isi, 145)}
+                            </p>
+                          </div>
+                        </div>
+
+                        <div className="flex items-center justify-between gap-2 border-t border-border-subtle px-5 py-3 sm:px-6">
+                          <span className="inline-flex items-center gap-1.5 text-xs font-medium text-content-muted">
                             <FontAwesomeIcon
                               icon={faCalendarDays}
                               className="h-3.5 w-3.5 text-primary-text"
@@ -206,41 +215,35 @@ export default function Berita() {
                             <time dateTime={item.dibuat_pada}>
                               {formatTanggalIndonesia(item.dibuat_pada)}
                             </time>
-                          </div>
+                          </span>
 
-                          <h3 className="font-editorial mt-2.5 text-lg font-bold leading-snug text-content sm:text-xl">
-                            <Link
-                              to={`/berita/${item.id}`}
-                              className="transition-colors hover:text-primary-text"
-                            >
-                              {item.judul}
-                            </Link>
-                          </h3>
-
-                          <p className="mt-2.5 line-clamp-3 text-[15px] leading-relaxed text-content-muted">
-                            {buatRingkasan(item.isi, 145)}
-                          </p>
-                        </div>
-                      </div>
-
-                      <div className="border-t border-border-subtle px-5 py-3.5 sm:px-6">
-                        <Link
-                          to={`/berita/${item.id}`}
-                          className="inline-flex min-h-[38px] items-center gap-2 text-sm font-semibold text-primary-text underline-offset-4 hover:underline"
-                        >
-                          <span>Baca selengkapnya</span>
-                          <FontAwesomeIcon
-                            icon={faArrowRight}
-                            className="h-3.5 w-3.5"
+                          <span
                             aria-hidden="true"
-                          />
-                        </Link>
-                      </div>
+                            className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded border border-border-subtle bg-surface-subtle text-primary-text transition-colors duration-200 group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground"
+                          >
+                            <FontAwesomeIcon
+                              icon={faArrowRight}
+                              className="h-3 w-3 transition-transform duration-200 group-hover:translate-x-0.5"
+                            />
+                          </span>
+                        </div>
+                      </Link>
                     </article>
                   ))}
                 </div>
               </section>
             )}
+
+            <Pager
+              halaman={halaman.halaman}
+              totalHalaman={halaman.totalHalaman}
+              onUbahHalaman={ubahHalamanArsip}
+              dari={halaman.dari}
+              sampai={halaman.sampai}
+              total={halaman.total}
+              labelItem="arsip berita"
+              labelNavigasi="Navigasi halaman arsip berita"
+            />
           </div>
         )}
       </div>

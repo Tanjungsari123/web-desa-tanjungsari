@@ -60,3 +60,55 @@ export function buatTautanWhatsApp(
 
   return `https://wa.me/${nomorInternasional}?text=${encodeURIComponent(pesanAwal)}`;
 }
+
+/**
+ * Memisahkan tautan Google Maps biasa vs URL khusus iframe `/maps/embed`.
+ * Mencegah error `www.google.com refused to connect` apabila admin menempelkan
+ * tautan berbagi Google Maps biasa (`maps.app.goo.gl` atau `google.com/maps/place/...`).
+ */
+export function uraiTautanPetaKantor(urlMentah?: string | null): {
+  urlEmbedValid: string | null;
+  urlBukaMaps: string | null;
+} {
+  if (!urlMentah) {
+    return { urlEmbedValid: null, urlBukaMaps: null };
+  }
+
+  let bersih = urlMentah.trim();
+  if (!bersih) {
+    return { urlEmbedValid: null, urlBukaMaps: null };
+  }
+
+  // Jika admin menempelkan kode HTML <iframe src="..."> utuh, ambil nilai src-nya
+  const cocokSrc = bersih.match(/src=["']([^"']+)["']/i);
+  if (cocokSrc?.[1]) {
+    bersih = cocokSrc[1].trim();
+  }
+
+  if (!/^https?:\/\//i.test(bersih)) {
+    return { urlEmbedValid: null, urlBukaMaps: null };
+  }
+
+  try {
+    const u = new URL(bersih);
+    const host = u.hostname.toLowerCase();
+    const apakahDomainGoogle =
+      host.endsWith('google.com') ||
+      host.endsWith('google.co.id') ||
+      host === 'maps.app.goo.gl' ||
+      host === 'goo.gl';
+
+    const apakahEmbed =
+      apakahDomainGoogle &&
+      (u.pathname.startsWith('/maps/embed') ||
+        u.searchParams.get('output') === 'embed');
+
+    if (apakahEmbed) {
+      return { urlEmbedValid: bersih, urlBukaMaps: null };
+    }
+
+    return { urlEmbedValid: null, urlBukaMaps: bersih };
+  } catch {
+    return { urlEmbedValid: null, urlBukaMaps: null };
+  }
+}

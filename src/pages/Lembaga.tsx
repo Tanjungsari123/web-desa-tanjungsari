@@ -132,60 +132,67 @@ export default function Lembaga() {
                 const nomorUrut = String(indeks + 1).padStart(2, '0');
 
                 return (
-                  <article
-                    key={lembaga.id}
-                    className="card-surface flex flex-col justify-between rounded-md border-l-[3px] border-l-primary p-6 sm:p-7"
-                  >
-                    <div>
-                      <div className="flex items-baseline justify-between gap-3 border-b border-border-subtle pb-3">
-                        <p className="kicker-editorial">{lembaga.kategori}</p>
-                        <span className="font-editorial shrink-0 text-sm font-bold tracking-wide text-primary-text">
-                          {nomorUrut} / {lembaga.singkatan}
-                        </span>
-                      </div>
-
-                      <div className="mt-4 flex items-center gap-3.5">
-                        <LogoLembaga
-                          logoUrl={lembaga.logo_url}
-                          singkatan={lembaga.singkatan}
-                          namaLembaga={lembaga.nama_lembaga}
-                        />
-                        <h3 className="font-editorial min-w-0 text-xl font-bold leading-snug text-content sm:text-2xl">
-                          {lembaga.nama_lembaga}
-                        </h3>
-                      </div>
-
-                      <p className="mt-3.5 text-base leading-[1.7] text-content-muted">
-                        {lembaga.deskripsi}
-                      </p>
-                    </div>
-
-                    <div className="mt-6 border-t border-border-subtle pt-4">
-                      {pengurusUtama && (
-                        <div className="mb-4 text-sm">
-                          <span className="font-semibold text-content">
-                            {pengurusUtama.jabatan}:
-                          </span>{' '}
-                          <span className="text-content-muted">
-                            {pengurusUtama.nama}
+                  <article key={lembaga.id} className="h-full">
+                    <button
+                      type="button"
+                      onClick={() => setLembagaDipilih(lembaga)}
+                      aria-haspopup="dialog"
+                      aria-label={`Lihat peran dan susunan pengurus ${lembaga.nama_lembaga}`}
+                      className="card-interaktif group flex h-full w-full flex-col justify-between rounded-md border-l-[3px] border-l-primary p-6 text-left sm:p-7"
+                    >
+                      <div>
+                        <div className="flex items-baseline justify-between gap-3 border-b border-border-subtle pb-3">
+                          <p className="kicker-editorial">{lembaga.kategori}</p>
+                          <span className="font-editorial shrink-0 text-sm font-bold tracking-wide text-primary-text">
+                            {nomorUrut} / {lembaga.singkatan}
                           </span>
                         </div>
-                      )}
 
-                      <button
-                        type="button"
-                        onClick={() => setLembagaDipilih(lembaga)}
-                        aria-haspopup="dialog"
-                        className="inline-flex min-h-[44px] w-full items-center justify-between gap-3 rounded border border-border-strong bg-surface px-4 py-2.5 text-left text-sm font-semibold text-content transition-colors hover:bg-surface-subtle active:bg-surface-muted sm:w-auto sm:justify-start"
-                      >
-                        <span>Lihat peran &amp; susunan pengurus</span>
-                        <FontAwesomeIcon
-                          icon={faArrowRight}
-                          className="h-3.5 w-3.5 shrink-0 text-primary-text"
+                        <div className="mt-4 flex items-center gap-3.5">
+                          <LogoLembaga
+                            logoUrl={lembaga.logo_url}
+                            singkatan={lembaga.singkatan}
+                            namaLembaga={lembaga.nama_lembaga}
+                          />
+                          <h3 className="font-editorial min-w-0 text-xl font-bold leading-snug text-content transition-colors group-hover:text-primary-text sm:text-2xl">
+                            {lembaga.nama_lembaga}
+                          </h3>
+                        </div>
+
+                        <p className="mt-3.5 text-base leading-[1.7] text-content-muted">
+                          {lembaga.deskripsi}
+                        </p>
+                      </div>
+
+                      <div className="mt-6 flex items-center justify-between gap-3 border-t border-border-subtle pt-4">
+                        <div className="min-w-0 text-sm">
+                          {pengurusUtama ? (
+                            <p className="truncate">
+                              <span className="font-semibold text-content">
+                                {pengurusUtama.jabatan}:
+                              </span>{' '}
+                              <span className="text-content-muted">
+                                {pengurusUtama.nama}
+                              </span>
+                            </p>
+                          ) : (
+                            <span className="font-semibold text-content-muted">
+                              {lembaga.singkatan}
+                            </span>
+                          )}
+                        </div>
+
+                        <span
                           aria-hidden="true"
-                        />
-                      </button>
-                    </div>
+                          className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded border border-border-subtle bg-surface-subtle text-primary-text transition-colors duration-200 group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground"
+                        >
+                          <FontAwesomeIcon
+                            icon={faArrowRight}
+                            className="h-3 w-3 transition-transform duration-200 group-hover:translate-x-0.5"
+                          />
+                        </span>
+                      </div>
+                    </button>
                   </article>
                 );
               })}

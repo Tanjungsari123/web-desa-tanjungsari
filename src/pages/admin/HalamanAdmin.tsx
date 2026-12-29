@@ -540,7 +540,7 @@ export default function HalamanAdmin() {
     DAFTAR_MENU_ADMIN[0];
 
   const isiSidebarGelap = (
-    <div className="flex h-full flex-col bg-[#112319] text-[#F1F5F2]">
+    <div className="flex h-full select-none flex-col bg-[#112319] text-[#F1F5F2]">
       {/* Kepala Sidebar Menyatu dengan Logo & Judul */}
       <div className="flex items-center justify-between gap-3 border-b border-white/12 px-5 py-4">
         <div className="flex min-w-0 items-center gap-3">
@@ -661,7 +661,7 @@ export default function HalamanAdmin() {
 
       {/* Kolom Kanan: Bilah Atas Ramping + Area Kerja */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 border-b border-border-subtle bg-surface/95 backdrop-blur-sm">
+        <header className="sticky top-0 z-30 select-none border-b border-border-subtle bg-surface/95 backdrop-blur-sm">
           <div className="flex min-h-[60px] items-center justify-between gap-3 px-4 py-2.5 sm:px-6 lg:px-8">
             <div className="flex min-w-0 items-center gap-3">
               <button
@@ -723,7 +723,7 @@ export default function HalamanAdmin() {
 
         <main
           id="konten-utama"
-          className="w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8"
+          className="w-full flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8"
         >
           {menuAktif === 'ringkasan' && (
             <PanelRingkasanAdmin onBukaMenu={pilihMenu} />

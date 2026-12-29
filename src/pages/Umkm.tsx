@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
@@ -16,10 +16,12 @@ import {
 import type { KategoriUmkm, UmkmItem } from '../lib/types';
 import { DAFTAR_KATEGORI_UMKM, getDaftarUmkm } from '../lib/umkm';
 import { buatTautanWhatsApp } from '../lib/infoDesa';
+import { usePaginasi } from '../lib/paginasi';
 import { usePageMeta } from '../lib/seo';
 import FotoDesa from '../components/FotoDesa';
 import KepalaHalaman from '../components/KepalaHalaman';
 import ModalDetail from '../components/ModalDetail';
+import Pager from '../components/Pager';
 import StatusMuatData from '../components/StatusMuatData';
 
 export default function Umkm() {
@@ -38,6 +40,7 @@ export default function Umkm() {
   const [kataKunci, setKataKunci] = useState('');
   const [produkDipilih, setProdukDipilih] = useState<UmkmItem | null>(null);
   const [infoWaPlaceholder, setInfoWaPlaceholder] = useState(false);
+  const refKatalog = useRef<HTMLElement>(null);
 
   const muatUmkm = useCallback(async () => {
     setMemuat(true);
@@ -91,6 +94,16 @@ export default function Umkm() {
       );
     });
   }, [daftarUmkm, kategoriAktif, kataKunci]);
+
+  const halaman = usePaginasi(
+    produkTersaring,
+    `${kategoriAktif}|${kataKunci}`,
+  );
+
+  const ubahHalamanKatalog = (nomor: number) => {
+    halaman.setHalaman(nomor);
+    refKatalog.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
 
   const tautanWaProduk = produkDipilih
     ? buatTautanWhatsApp(
@@ -202,7 +215,7 @@ export default function Umkm() {
             </section>
 
             {/* Daftar Kartu Produk: Horizontal Ringkas di HP (< sm), Grid 2/3 Kolom Vertikal di Tablet & Desktop */}
-            <section aria-labelledby="judul-katalog-umkm">
+            <section ref={refKatalog} aria-labelledby="judul-katalog-umkm">
               <h2 id="judul-katalog-umkm" className="sr-only">
                 Daftar Produk UMKM ({produkTersaring.length})
               </h2>
@@ -229,87 +242,92 @@ export default function Umkm() {
                 </div>
               ) : (
                 <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
-                  {produkTersaring.map((produk) => (
-                    <article
-                      key={produk.id}
-                      className="card-surface group flex flex-row items-stretch overflow-hidden rounded-md transition-colors hover:border-border-strong sm:flex-col sm:justify-between"
-                    >
-                      {/* Foto Produk: Persegi di Kiri saat HP, Lebar 16:10 di Atas saat Tablet/Desktop */}
+                  {halaman.item.map((produk) => (
+                    <article key={produk.id} className="h-full">
                       <button
                         type="button"
                         onClick={() => bukaModalProduk(produk)}
+                        aria-haspopup="dialog"
                         aria-label={`Lihat rincian ${produk.nama_produk}`}
-                        className="block w-28 shrink-0 p-2.5 pr-0 text-left sm:w-full sm:p-3 sm:pb-0"
+                        className="card-interaktif group flex h-full w-full flex-row items-stretch overflow-hidden rounded-md text-left sm:flex-col sm:justify-between"
                       >
-                        <FotoDesa
-                          src={produk.foto_url}
-                          alt={produk.nama_produk}
-                          width={640}
-                          height={400}
-                          aspectClass="aspect-square sm:aspect-[16/10]"
-                          zoomSaatHover={true}
-                          className="w-full"
-                        />
-                      </button>
+                        {/* Foto Produk: Persegi di Kiri saat HP, Lebar 16:10 di Atas saat Tablet/Desktop */}
+                        <div className="block w-28 shrink-0 p-2.5 pr-0 sm:w-full sm:p-3 sm:pb-0">
+                          <FotoDesa
+                            src={produk.foto_url}
+                            alt={produk.nama_produk}
+                            width={640}
+                            height={400}
+                            aspectClass="aspect-square sm:aspect-[16/10]"
+                            zoomSaatHover={true}
+                            className="w-full"
+                          />
+                        </div>
 
-                      {/* Informasi Produk */}
-                      <div className="flex min-w-0 flex-1 flex-col justify-between p-3.5 sm:p-5">
-                        <div>
-                          <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-[11px] font-bold tracking-wider uppercase sm:text-xs">
-                            <span className="truncate text-primary-text">
-                              {produk.kategori}
-                            </span>
-                            <span className="shrink-0 font-semibold text-content-muted normal-case tracking-normal">
-                              {produk.dusun}
-                            </span>
+                        {/* Informasi Produk */}
+                        <div className="flex min-w-0 flex-1 flex-col justify-between p-3.5 sm:p-5">
+                          <div>
+                            <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-[11px] font-bold tracking-wider uppercase sm:text-xs">
+                              <span className="truncate text-primary-text">
+                                {produk.kategori}
+                              </span>
+                              <span className="shrink-0 font-semibold text-content-muted normal-case tracking-normal">
+                                {produk.dusun}
+                              </span>
+                            </div>
+
+                            <h3 className="font-editorial mt-1 text-base font-bold leading-snug text-content transition-colors group-hover:text-primary-text sm:mt-2 sm:text-xl">
+                              {produk.nama_produk}
+                            </h3>
+
+                            <p className="mt-1.5 text-xs font-bold text-accent-text sm:mt-2 sm:text-sm">
+                              {produk.kisaran_harga}
+                            </p>
+
+                            <p className="mt-2 hidden line-clamp-2 text-sm leading-relaxed text-content-muted sm:block">
+                              {produk.ringkasan}
+                            </p>
                           </div>
 
-                          <h3 className="font-editorial mt-1 text-base font-bold leading-snug text-content sm:mt-2 sm:text-xl">
-                            <button
-                              type="button"
-                              onClick={() => bukaModalProduk(produk)}
-                              className="text-left transition-colors group-hover:text-primary-text"
+                          <div className="mt-2.5 flex items-center justify-between gap-2 border-t border-border-subtle pt-2.5 sm:mt-4 sm:pt-3.5">
+                            <p className="min-w-0 truncate text-xs text-content-muted">
+                              <FontAwesomeIcon
+                                icon={faStore}
+                                className="mr-1.5 h-3 w-3 text-primary-text"
+                                aria-hidden="true"
+                              />
+                              <span>{produk.pelaku_usaha}</span>
+                            </p>
+
+                            <span
+                              aria-hidden="true"
+                              className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded border border-border-subtle bg-surface-subtle text-primary-text transition-colors duration-200 group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground"
                             >
-                              {produk.nama_produk}
-                            </button>
-                          </h3>
-
-                          <p className="mt-1.5 text-xs font-bold text-accent-text sm:mt-2 sm:text-sm">
-                            {produk.kisaran_harga}
-                          </p>
-
-                          <p className="mt-2 hidden line-clamp-2 text-sm leading-relaxed text-content-muted sm:block">
-                            {produk.ringkasan}
-                          </p>
+                              <FontAwesomeIcon
+                                icon={faArrowRight}
+                                className="h-3 w-3 transition-transform duration-200 group-hover:translate-x-0.5"
+                              />
+                            </span>
+                          </div>
                         </div>
-
-                        <div className="mt-2.5 border-t border-border-subtle pt-2.5 sm:mt-4 sm:pt-3.5">
-                          <p className="truncate text-xs text-content-muted">
-                            <FontAwesomeIcon
-                              icon={faStore}
-                              className="mr-1.5 h-3 w-3 text-primary-text"
-                              aria-hidden="true"
-                            />
-                            <span>{produk.pelaku_usaha}</span>
-                          </p>
-
-                          <button
-                            type="button"
-                            onClick={() => bukaModalProduk(produk)}
-                            aria-haspopup="dialog"
-                            className="mt-2 inline-flex min-h-[36px] items-center gap-1.5 text-xs font-bold text-primary-text underline-offset-4 hover:underline sm:mt-3 sm:min-h-[40px] sm:w-full sm:justify-between sm:rounded sm:border sm:border-border-strong sm:bg-surface sm:px-3.5 sm:py-2 sm:text-sm sm:text-content sm:no-underline sm:hover:bg-surface-subtle sm:hover:no-underline"
-                          >
-                            <span>Rincian &amp; pesan produk</span>
-                            <FontAwesomeIcon
-                              icon={faArrowRight}
-                              className="h-3 w-3 shrink-0 text-primary-text"
-                              aria-hidden="true"
-                            />
-                          </button>
-                        </div>
-                      </div>
+                      </button>
                     </article>
                   ))}
+                </div>
+              )}
+
+              {produkTersaring.length > 0 && (
+                <div className="mt-6">
+                  <Pager
+                    halaman={halaman.halaman}
+                    totalHalaman={halaman.totalHalaman}
+                    onUbahHalaman={ubahHalamanKatalog}
+                    dari={halaman.dari}
+                    sampai={halaman.sampai}
+                    total={halaman.total}
+                    labelItem="produk UMKM"
+                    labelNavigasi="Navigasi halaman katalog UMKM"
+                  />
                 </div>
               )}
             </section>

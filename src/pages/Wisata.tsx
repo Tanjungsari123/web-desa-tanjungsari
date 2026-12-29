@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
@@ -9,11 +9,13 @@ import {
   faTicket,
 } from '@fortawesome/free-solid-svg-icons';
 import type { WisataDesaItem } from '../lib/types';
+import { usePaginasi } from '../lib/paginasi';
 import { getDaftarWisata } from '../lib/wisata';
 import { usePageMeta } from '../lib/seo';
 import FotoDesa from '../components/FotoDesa';
 import KepalaHalaman from '../components/KepalaHalaman';
 import ModalDetail from '../components/ModalDetail';
+import Pager from '../components/Pager';
 import StatusMuatData from '../components/StatusMuatData';
 
 export default function Wisata() {
@@ -28,6 +30,7 @@ export default function Wisata() {
   const [wisataDipilih, setWisataDipilih] = useState<WisataDesaItem | null>(
     null,
   );
+  const refDaftarWisata = useRef<HTMLElement>(null);
 
   const muatWisata = useCallback(async () => {
     setMemuat(true);
@@ -49,6 +52,15 @@ export default function Wisata() {
   const wisataUtama =
     daftarWisata.find((w) => w.sorotan_utama) ?? daftarWisata[0];
   const wisataLainnya = daftarWisata.filter((w) => w.id !== wisataUtama?.id);
+  const halaman = usePaginasi(wisataLainnya);
+
+  const ubahHalamanWisata = (nomor: number) => {
+    halaman.setHalaman(nomor);
+    refDaftarWisata.current?.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start',
+    });
+  };
 
   return (
     <div>
@@ -82,90 +94,93 @@ export default function Wisata() {
         ) : (
           <>
             {/* Kartu Sorotan Destinasi Utama */}
-            <article className="card-surface group overflow-hidden rounded-md">
-              <div className="grid grid-cols-1 lg:grid-cols-12">
-                <button
-                  type="button"
-                  onClick={() => setWisataDipilih(wisataUtama)}
-                  aria-label={`Lihat rincian ${wisataUtama.nama_destinasi}`}
-                  className="block p-3 text-left lg:col-span-7"
-                >
-                  <FotoDesa
-                    src={wisataUtama.foto_url}
-                    alt={wisataUtama.nama_destinasi}
-                    width={900}
-                    height={560}
-                    aspectClass="aspect-[16/10]"
-                    zoomSaatHover={true}
-                    prioritasUtama={true}
-                  />
-                </button>
-
-                <div className="flex flex-col justify-between p-5 sm:p-7 lg:col-span-5">
-                  <div>
-                    <p className="kicker-editorial">
-                      Destinasi Sorotan | {wisataUtama.kategori}
-                    </p>
-                    <h2 className="mt-2 text-2xl font-bold leading-tight text-content sm:text-3xl">
-                      {wisataUtama.nama_destinasi}
-                    </h2>
-                    <p className="mt-1 text-xs font-semibold text-content-muted">
-                      {wisataUtama.dusun}, Desa Tanjungsari
-                    </p>
-                    <p className="mt-3 text-[15px] leading-[1.7] text-content-muted sm:text-base">
-                      {wisataUtama.ringkasan}
-                    </p>
-
-                    <dl className="mt-4 space-y-2.5 border-t border-border-subtle pt-4 text-sm">
-                      <div className="flex items-start gap-2.5">
-                        <dt className="mt-0.5 shrink-0 text-primary-text">
-                          <FontAwesomeIcon
-                            icon={faClock}
-                            className="h-3.5 w-3.5"
-                            aria-hidden="true"
-                          />
-                          <span className="sr-only">Jam kunjung</span>
-                        </dt>
-                        <dd className="text-content-muted">
-                          {wisataUtama.jam_kunjung}
-                        </dd>
-                      </div>
-                      <div className="flex items-start gap-2.5">
-                        <dt className="mt-0.5 shrink-0 text-primary-text">
-                          <FontAwesomeIcon
-                            icon={faTicket}
-                            className="h-3.5 w-3.5"
-                            aria-hidden="true"
-                          />
-                          <span className="sr-only">Tiket masuk</span>
-                        </dt>
-                        <dd className="text-content-muted">
-                          {wisataUtama.tiket_masuk}
-                        </dd>
-                      </div>
-                    </dl>
+            <article>
+              <button
+                type="button"
+                onClick={() => setWisataDipilih(wisataUtama)}
+                aria-haspopup="dialog"
+                aria-label={`Lihat rincian ${wisataUtama.nama_destinasi}`}
+                className="card-interaktif group block w-full overflow-hidden rounded-md text-left"
+              >
+                <div className="grid grid-cols-1 lg:grid-cols-12">
+                  <div className="block p-3 lg:col-span-7">
+                    <FotoDesa
+                      src={wisataUtama.foto_url}
+                      alt={wisataUtama.nama_destinasi}
+                      width={900}
+                      height={560}
+                      aspectClass="aspect-[16/10]"
+                      zoomSaatHover={true}
+                      prioritasUtama={true}
+                    />
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() => setWisataDipilih(wisataUtama)}
-                    aria-haspopup="dialog"
-                    className="mt-5 inline-flex min-h-[44px] items-center justify-center gap-2 rounded bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-hover active:bg-primary-active"
-                  >
-                    <span>Lihat rincian destinasi</span>
-                    <FontAwesomeIcon
-                      icon={faArrowRight}
-                      className="h-3.5 w-3.5"
-                      aria-hidden="true"
-                    />
-                  </button>
+                  <div className="flex flex-col justify-between p-5 sm:p-7 lg:col-span-5">
+                    <div>
+                      <div className="flex items-center justify-between gap-2">
+                        <p className="kicker-editorial">
+                          Destinasi Sorotan | {wisataUtama.kategori}
+                        </p>
+                        <span
+                          aria-hidden="true"
+                          className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded border border-border-subtle bg-surface-subtle text-primary-text transition-colors duration-200 group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground"
+                        >
+                          <FontAwesomeIcon
+                            icon={faArrowRight}
+                            className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
+                          />
+                        </span>
+                      </div>
+                      <h2 className="mt-2 text-2xl font-bold leading-tight text-content transition-colors group-hover:text-primary-text sm:text-3xl">
+                        {wisataUtama.nama_destinasi}
+                      </h2>
+                      <p className="mt-1 text-xs font-semibold text-content-muted">
+                        {wisataUtama.dusun}, Desa Tanjungsari
+                      </p>
+                      <p className="mt-3 text-[15px] leading-[1.7] text-content-muted sm:text-base">
+                        {wisataUtama.ringkasan}
+                      </p>
+
+                      <dl className="mt-4 space-y-2.5 border-t border-border-subtle pt-4 text-sm">
+                        <div className="flex items-start gap-2.5">
+                          <dt className="mt-0.5 shrink-0 text-primary-text">
+                            <FontAwesomeIcon
+                              icon={faClock}
+                              className="h-3.5 w-3.5"
+                              aria-hidden="true"
+                            />
+                            <span className="sr-only">Jam kunjung</span>
+                          </dt>
+                          <dd className="text-content-muted">
+                            {wisataUtama.jam_kunjung}
+                          </dd>
+                        </div>
+                        <div className="flex items-start gap-2.5">
+                          <dt className="mt-0.5 shrink-0 text-primary-text">
+                            <FontAwesomeIcon
+                              icon={faTicket}
+                              className="h-3.5 w-3.5"
+                              aria-hidden="true"
+                            />
+                            <span className="sr-only">Tiket masuk</span>
+                          </dt>
+                          <dd className="text-content-muted">
+                            {wisataUtama.tiket_masuk}
+                          </dd>
+                        </div>
+                      </dl>
+                    </div>
+                  </div>
                 </div>
-              </div>
+              </button>
             </article>
 
             {/* Grid 2 Kolom Destinasi Lainnya */}
             {wisataLainnya.length > 0 && (
-              <section aria-labelledby="judul-wisata-lainnya">
+              <section
+                ref={refDaftarWisata}
+                aria-labelledby="judul-wisata-lainnya"
+              >
                 <div className="mb-4 sm:mb-5">
                   <p className="kicker-editorial">Jelajahi Lebih Banyak</p>
                   <h2
@@ -177,66 +192,83 @@ export default function Wisata() {
                 </div>
 
                 <div className="grid grid-cols-1 gap-5 sm:gap-6 md:grid-cols-2">
-                  {wisataLainnya.map((wisata) => (
-                    <article
-                      key={wisata.id}
-                      className="card-surface group flex flex-col justify-between overflow-hidden rounded-md transition-colors hover:border-border-strong"
-                    >
-                      <div>
-                        <button
-                          type="button"
-                          onClick={() => setWisataDipilih(wisata)}
-                          aria-label={`Lihat rincian ${wisata.nama_destinasi}`}
-                          className="block w-full p-3 pb-0 text-left"
-                        >
-                          <FotoDesa
-                            src={wisata.foto_url}
-                            alt={wisata.nama_destinasi}
-                            width={720}
-                            height={420}
-                            aspectClass="aspect-[16/9]"
-                            zoomSaatHover={true}
-                          />
-                        </button>
-
-                        <div className="p-5">
-                          <div className="flex items-center justify-between gap-2 text-xs font-bold tracking-wider uppercase">
-                            <span className="text-primary-text">
-                              {wisata.kategori}
-                            </span>
-                            <span className="font-semibold text-content-muted normal-case tracking-normal">
-                              {wisata.dusun}
-                            </span>
+                  {halaman.item.map((wisata) => (
+                    <article key={wisata.id} className="h-full">
+                      <button
+                        type="button"
+                        onClick={() => setWisataDipilih(wisata)}
+                        aria-haspopup="dialog"
+                        aria-label={`Lihat rincian ${wisata.nama_destinasi}`}
+                        className="card-interaktif group flex h-full w-full flex-col justify-between overflow-hidden rounded-md text-left"
+                      >
+                        <div>
+                          <div className="block w-full p-3 pb-0">
+                            <FotoDesa
+                              src={wisata.foto_url}
+                              alt={wisata.nama_destinasi}
+                              width={720}
+                              height={420}
+                              aspectClass="aspect-[16/9]"
+                              zoomSaatHover={true}
+                            />
                           </div>
-                          <h3 className="font-editorial mt-2 text-xl font-bold leading-snug text-content">
-                            {wisata.nama_destinasi}
-                          </h3>
-                          <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-content-muted sm:text-[15px]">
-                            {wisata.ringkasan}
-                          </p>
-                        </div>
-                      </div>
 
-                      <div className="border-t border-border-subtle px-5 py-3.5">
-                        <button
-                          type="button"
-                          onClick={() => setWisataDipilih(wisata)}
-                          aria-haspopup="dialog"
-                          className="inline-flex min-h-[40px] items-center gap-2 text-sm font-bold text-primary-text underline-offset-4 hover:underline"
-                        >
-                          <span>Lihat rincian destinasi</span>
-                          <FontAwesomeIcon
-                            icon={faArrowRight}
-                            className="h-3.5 w-3.5"
+                          <div className="p-5">
+                            <div className="flex items-center justify-between gap-2 text-xs font-bold tracking-wider uppercase">
+                              <span className="text-primary-text">
+                                {wisata.kategori}
+                              </span>
+                              <span className="font-semibold text-content-muted normal-case tracking-normal">
+                                {wisata.dusun}
+                              </span>
+                            </div>
+                            <h3 className="font-editorial mt-2 text-xl font-bold leading-snug text-content transition-colors group-hover:text-primary-text">
+                              {wisata.nama_destinasi}
+                            </h3>
+                            <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-content-muted sm:text-[15px]">
+                              {wisata.ringkasan}
+                            </p>
+                          </div>
+                        </div>
+
+                        <div className="flex items-center justify-between gap-2 border-t border-border-subtle px-5 py-3 text-xs text-content-muted">
+                          <span className="inline-flex min-w-0 items-center gap-1.5">
+                            <FontAwesomeIcon
+                              icon={faClock}
+                              className="h-3 w-3 shrink-0 text-primary-text"
+                              aria-hidden="true"
+                            />
+                            <span className="truncate">
+                              {wisata.jam_kunjung}
+                            </span>
+                          </span>
+                          <span
                             aria-hidden="true"
-                          />
-                        </button>
-                      </div>
+                            className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded border border-border-subtle bg-surface-subtle text-primary-text transition-colors duration-200 group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground"
+                          >
+                            <FontAwesomeIcon
+                              icon={faArrowRight}
+                              className="h-3 w-3 transition-transform duration-200 group-hover:translate-x-0.5"
+                            />
+                          </span>
+                        </div>
+                      </button>
                     </article>
                   ))}
                 </div>
               </section>
             )}
+
+            <Pager
+              halaman={halaman.halaman}
+              totalHalaman={halaman.totalHalaman}
+              onUbahHalaman={ubahHalamanWisata}
+              dari={halaman.dari}
+              sampai={halaman.sampai}
+              total={halaman.total}
+              labelItem="destinasi wisata"
+              labelNavigasi="Navigasi halaman destinasi wisata"
+            />
 
             {/* Tautan Peta Wilayah */}
             <section

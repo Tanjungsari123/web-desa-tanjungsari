@@ -80,13 +80,18 @@ function KartuMetrikRingkasan({
   onKlik,
 }: KartuMetrikProps) {
   return (
-    <article className="card-surface flex flex-col justify-between rounded-md p-5">
-      <div>
+    <button
+      type="button"
+      onClick={onKlik}
+      aria-label={labelAksi}
+      className="card-interaktif group flex h-full w-full flex-col justify-between rounded-md p-5 text-left"
+    >
+      <div className="w-full">
         <div className="flex items-center justify-between gap-2">
-          <p className="text-xs font-bold tracking-wider text-content-muted uppercase">
+          <p className="text-xs font-bold tracking-wider text-content-muted uppercase transition-colors group-hover:text-primary-text">
             {judul}
           </p>
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded border border-border-subtle bg-surface-subtle text-primary-text">
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded border border-border-subtle bg-surface-subtle text-primary-text transition-colors group-hover:border-primary group-hover:bg-primary-soft">
             <FontAwesomeIcon
               icon={ikon}
               className="h-3.5 w-3.5"
@@ -103,27 +108,24 @@ function KartuMetrikRingkasan({
             {satuanUtama}
           </span>
         </div>
+      </div>
 
-        <p className="mt-1.5 text-xs leading-relaxed text-content-muted">
+      <div className="mt-4 flex w-full items-center justify-between gap-3 border-t border-border-subtle pt-3">
+        <p className="min-w-0 text-xs leading-relaxed text-content-muted">
           {rincian}
         </p>
-      </div>
 
-      <div className="mt-4 border-t border-border-subtle pt-3">
-        <button
-          type="button"
-          onClick={onKlik}
-          className="inline-flex min-h-[34px] items-center gap-1.5 text-xs font-bold text-primary-text underline-offset-4 hover:underline"
+        <span
+          aria-hidden="true"
+          className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded border border-border-subtle bg-surface-subtle text-primary-text transition-colors duration-200 group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground"
         >
-          <span>{labelAksi}</span>
           <FontAwesomeIcon
             icon={faArrowRight}
-            className="h-3 w-3"
-            aria-hidden="true"
+            className="h-3 w-3 transition-transform duration-200 group-hover:translate-x-0.5"
           />
-        </button>
+        </span>
       </div>
-    </article>
+    </button>
   );
 }
 

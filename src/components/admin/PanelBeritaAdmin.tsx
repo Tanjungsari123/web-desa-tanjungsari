@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
   faArrowLeft,
@@ -15,11 +15,14 @@ import {
   ekstrakTeksPolosBerita,
   sanitasiHtmlBerita,
 } from '../../lib/formatBerita';
+import { usePaginasi } from '../../lib/paginasi';
 import { getSupabaseClient, hapusSemuaCachePublik } from '../../lib/supabase';
 import {
   hapusFotoLamaMediaDesa,
   terjemahkanGalatAdmin,
 } from '../../lib/admin';
+import Pager from '../Pager';
+import CariAdminBar from './CariAdminBar';
 import EditorTeksBeritaAdmin from './EditorTeksBeritaAdmin';
 import {
   DialogKonfirmasiHapus,
@@ -52,6 +55,7 @@ const FORM_AWAL: FormBeritaState = {
 
 export default function PanelBeritaAdmin() {
   const [daftar, setDaftar] = useState<BeritaItem[]>([]);
+  const [kataCari, setKataCari] = useState('');
   const [memuat, setMemuat] = useState(true);
   const [menyimpan, setMenyimpan] = useState(false);
   const [modeForm, setModeForm] = useState(false);
@@ -94,6 +98,21 @@ export default function PanelBeritaAdmin() {
   useEffect(() => {
     void muatDaftar();
   }, [muatDaftar]);
+
+  const daftarTersaring = useMemo(() => {
+    const kueri = kataCari.trim().toLowerCase();
+    if (!kueri) return daftar;
+    return daftar.filter((item) => {
+      const status = item.terbit ? 'terbit' : 'draf';
+      return (
+        item.judul.toLowerCase().includes(kueri) ||
+        ekstrakTeksPolosBerita(item.isi).toLowerCase().includes(kueri) ||
+        status.includes(kueri)
+      );
+    });
+  }, [daftar, kataCari]);
+
+  const halaman = usePaginasi(daftarTersaring, kataCari);
 
   const bukaTambah = () => {
     setNotifikasi(null);
@@ -252,72 +271,78 @@ export default function PanelBeritaAdmin() {
           onSubmit={(e) => void simpanBerita(e)}
           className="card-surface space-y-5 rounded-md p-5 sm:p-7"
         >
-          <div>
-            <label
-              htmlFor="judul-berita-admin"
-              className="block text-sm font-bold text-content"
-            >
-              Judul Berita atau Pengumuman *
-            </label>
-            <input
-              id="judul-berita-admin"
-              type="text"
-              required
-              value={form.judul}
-              onChange={(e) => setForm({ ...form, judul: e.target.value })}
-              placeholder="Contoh: Jadwal Posyandu Balita Bulan Januari"
-              className="mt-1.5 min-h-[44px] w-full rounded border border-border-strong bg-surface px-3.5 py-2 text-base text-content focus:border-primary"
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:items-stretch">
+            <div className="space-y-4">
+              <div>
+                <label
+                  htmlFor="judul-berita-admin"
+                  className="block text-sm font-bold text-content"
+                >
+                  Judul Berita atau Pengumuman *
+                </label>
+                <input
+                  id="judul-berita-admin"
+                  type="text"
+                  required
+                  value={form.judul}
+                  onChange={(e) => setForm({ ...form, judul: e.target.value })}
+                  placeholder="Contoh: Jadwal Posyandu Balita Bulan Januari"
+                  className="mt-1.5 min-h-[44px] w-full rounded border border-border-strong bg-surface px-3.5 py-2 text-base text-content focus:border-primary"
+                />
+              </div>
+
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label
+                    htmlFor="tanggal-berita-admin"
+                    className="block text-sm font-bold text-content"
+                  >
+                    Tanggal Pengumuman
+                  </label>
+                  <input
+                    id="tanggal-berita-admin"
+                    type="date"
+                    value={form.tanggal}
+                    onChange={(e) =>
+                      setForm({ ...form, tanggal: e.target.value })
+                    }
+                    className="mt-1.5 min-h-[44px] w-full rounded border border-border-strong bg-surface px-3.5 py-2 text-sm text-content focus:border-primary"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="status-berita-admin"
+                    className="block text-sm font-bold text-content"
+                  >
+                    Status Tayang
+                  </label>
+                  <select
+                    id="status-berita-admin"
+                    value={form.terbit ? 'terbit' : 'draf'}
+                    onChange={(e) =>
+                      setForm({ ...form, terbit: e.target.value === 'terbit' })
+                    }
+                    className="mt-1.5 min-h-[44px] w-full rounded border border-border-strong bg-surface px-3.5 py-2 text-sm font-semibold text-content focus:border-primary"
+                  >
+                    <option value="terbit">
+                      Terbitkan (Langsung tampil ke warga)
+                    </option>
+                    <option value="draf">
+                      Simpan sebagai Draf (Hanya di Admin)
+                    </option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <UnggahFotoAdmin
+              label="Foto Kegiatan / Ilustrasi Berita"
+              folder="berita"
+              fotoUrl={form.gambar_url}
+              onChange={(url) => setForm({ ...form, gambar_url: url })}
             />
           </div>
-
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div>
-              <label
-                htmlFor="tanggal-berita-admin"
-                className="block text-sm font-bold text-content"
-              >
-                Tanggal Pengumuman
-              </label>
-              <input
-                id="tanggal-berita-admin"
-                type="date"
-                value={form.tanggal}
-                onChange={(e) => setForm({ ...form, tanggal: e.target.value })}
-                className="mt-1.5 min-h-[44px] w-full rounded border border-border-strong bg-surface px-3.5 py-2 text-sm text-content focus:border-primary"
-              />
-            </div>
-
-            <div>
-              <label
-                htmlFor="status-berita-admin"
-                className="block text-sm font-bold text-content"
-              >
-                Status Tayang
-              </label>
-              <select
-                id="status-berita-admin"
-                value={form.terbit ? 'terbit' : 'draf'}
-                onChange={(e) =>
-                  setForm({ ...form, terbit: e.target.value === 'terbit' })
-                }
-                className="mt-1.5 min-h-[44px] w-full rounded border border-border-strong bg-surface px-3.5 py-2 text-sm font-semibold text-content focus:border-primary"
-              >
-                <option value="terbit">
-                  Terbitkan (Langsung tampil ke warga)
-                </option>
-                <option value="draf">
-                  Simpan sebagai Draf (Hanya terlihat di Admin)
-                </option>
-              </select>
-            </div>
-          </div>
-
-          <UnggahFotoAdmin
-            label="Foto Kegiatan / Ilustrasi Berita"
-            folder="berita"
-            fotoUrl={form.gambar_url}
-            onChange={(url) => setForm({ ...form, gambar_url: url })}
-          />
 
           <div className="space-y-1.5">
             <p className="block text-sm font-bold text-content">
@@ -395,20 +420,43 @@ export default function PanelBeritaAdmin() {
           <strong>Tulis Berita Baru</strong> untuk menambahkan.
         </div>
       ) : (
-        <div className="space-y-3">
-          {daftar.map((item) => (
-            <article
-              key={item.id}
-              className="card-surface flex flex-col justify-between gap-4 rounded-md p-4 sm:flex-row sm:items-center sm:p-5"
-            >
-              <div className="flex min-w-0 items-start gap-3.5">
-                {item.gambar_url && (
-                  <img
-                    src={item.gambar_url}
-                    alt=""
-                    className="hidden h-16 w-24 shrink-0 rounded border border-border-subtle object-cover sm:block"
-                  />
-                )}
+        <div className="space-y-4">
+          <CariAdminBar
+            nilai={kataCari}
+            onChange={setKataCari}
+            placeholder="Cari judul, isi, atau status (terbit/draf)..."
+            labelAria="Cari berita atau pengumuman"
+            jumlahHasil={daftarTersaring.length}
+            jumlahTotal={daftar.length}
+            satuan="berita"
+          />
+
+          {daftarTersaring.length === 0 ? (
+            <div className="card-surface space-y-3 rounded-md p-8 text-center text-sm text-content-muted">
+              <p>Tidak ada berita yang cocok dengan pencarian Anda.</p>
+              <button
+                type="button"
+                onClick={() => setKataCari('')}
+                className="inline-flex min-h-[38px] items-center rounded border border-border-strong bg-surface px-4 py-1.5 text-xs font-semibold text-content hover:bg-surface-subtle"
+              >
+                Reset pencarian
+              </button>
+            </div>
+          ) : (
+            <div className="space-y-3">
+              {halaman.item.map((item) => (
+                <article
+                  key={item.id}
+                  className="card-surface flex flex-col justify-between gap-4 rounded-md p-4 sm:flex-row sm:items-center sm:p-5"
+                >
+                  <div className="flex min-w-0 items-start gap-3.5">
+                    {item.gambar_url && (
+                      <img
+                        src={item.gambar_url}
+                        alt=""
+                        className="hidden h-16 w-24 shrink-0 rounded border border-border-subtle object-cover sm:block"
+                      />
+                    )}
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2 text-xs">
                     <span
@@ -475,9 +523,22 @@ export default function PanelBeritaAdmin() {
                 </button>
               </div>
             </article>
-          ))}
+              ))}
+            </div>
+          )}
         </div>
       )}
+
+      <Pager
+        halaman={halaman.halaman}
+        totalHalaman={halaman.totalHalaman}
+        onUbahHalaman={halaman.setHalaman}
+        dari={halaman.dari}
+        sampai={halaman.sampai}
+        total={halaman.total}
+        labelItem="berita & pengumuman"
+        labelNavigasi="Navigasi halaman daftar berita"
+      />
 
       <DialogKonfirmasiHapus
         terbuka={targetHapus !== null}

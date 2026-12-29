@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
   faArrowLeft,
@@ -22,6 +22,7 @@ import {
   hapusFotoLamaMediaDesa,
   terjemahkanGalatAdmin,
 } from '../../lib/admin';
+import CariAdminBar from './CariAdminBar';
 import InputDaftarTeks from './InputDaftarTeks';
 import {
   DialogKonfirmasiHapus,
@@ -81,6 +82,7 @@ export default function PanelPerangkatLembagaAdmin() {
     [],
   );
   const [daftarLembaga, setDaftarLembaga] = useState<LembagaDesaItem[]>([]);
+  const [kataCari, setKataCari] = useState('');
   const [fotoStrukturCetakUrl, setFotoStrukturCetakUrl] = useState<
     string | null
   >(null);
@@ -171,6 +173,33 @@ export default function PanelPerangkatLembagaAdmin() {
   useEffect(() => {
     void muatSemua();
   }, [muatSemua]);
+
+  const perangkatTersaring = useMemo(() => {
+    const kueri = kataCari.trim().toLowerCase();
+    if (!kueri) return daftarPerangkat;
+    return daftarPerangkat.filter(
+      (item) =>
+        item.nama.toLowerCase().includes(kueri) ||
+        item.jabatan.toLowerCase().includes(kueri) ||
+        item.masa_jabatan.toLowerCase().includes(kueri) ||
+        ambilLabelKategoriJabatan(item.kategori_jabatan)
+          .toLowerCase()
+          .includes(kueri),
+    );
+  }, [daftarPerangkat, kataCari]);
+
+  const lembagaTersaring = useMemo(() => {
+    const kueri = kataCari.trim().toLowerCase();
+    if (!kueri) return daftarLembaga;
+    return daftarLembaga.filter(
+      (item) =>
+        item.singkatan.toLowerCase().includes(kueri) ||
+        item.nama_lembaga.toLowerCase().includes(kueri) ||
+        item.kategori.toLowerCase().includes(kueri) ||
+        item.deskripsi.toLowerCase().includes(kueri) ||
+        item.jadwal_pelayanan.toLowerCase().includes(kueri),
+    );
+  }, [daftarLembaga, kataCari]);
 
   const simpanFotoStrukturCetak = async (urlBaru: string | null) => {
     setFotoStrukturCetakUrl(urlBaru);
@@ -584,25 +613,28 @@ export default function PanelPerangkatLembagaAdmin() {
             </div>
           </div>
 
-          <UnggahFotoAdmin
-            label="Pasfoto Resmi Perangkat Desa (Opsional)"
-            folder="perangkat"
-            fotoUrl={formPerangkat.foto_url}
-            onChange={(url) =>
-              setFormPerangkat({ ...formPerangkat, foto_url: url })
-            }
-          />
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:items-stretch">
+            <UnggahFotoAdmin
+              label="Pasfoto Resmi Perangkat Desa (Opsional)"
+              folder="perangkat"
+              fotoUrl={formPerangkat.foto_url}
+              onChange={(url) =>
+                setFormPerangkat({ ...formPerangkat, foto_url: url })
+              }
+            />
 
-          <InputDaftarTeks
-            label="Tugas Pokok dan Fungsi (Tupoksi)"
-            keterangan="Ditampilkan saat warga menekan kartu pejabat pada bagan struktur desa."
-            nilai={formPerangkat.tupoksi}
-            onChange={(tupoksi) =>
-              setFormPerangkat({ ...formPerangkat, tupoksi })
-            }
-            placeholder="Contoh: Melaksanakan urusan ketatausahaan dan administrasi surat desa"
-            labelTambah="Tambah butir tupoksi"
-          />
+            <InputDaftarTeks
+              label="Tugas Pokok dan Fungsi (Tupoksi)"
+              keterangan="Ditampilkan saat warga menekan kartu pejabat pada bagan struktur desa."
+              nilai={formPerangkat.tupoksi}
+              onChange={(tupoksi) =>
+                setFormPerangkat({ ...formPerangkat, tupoksi })
+              }
+              placeholder="Contoh: Melaksanakan urusan ketatausahaan dan administrasi surat desa"
+              labelTambah="Tambah butir tupoksi"
+              className="flex-1 h-full"
+            />
+          </div>
 
           <div className="flex flex-wrap items-center justify-end gap-3 border-t border-border-subtle pt-4">
             <button
@@ -737,163 +769,177 @@ export default function PanelPerangkatLembagaAdmin() {
             </div>
           </div>
 
-          <UnggahFotoAdmin
-            label="Logo Lembaga Masyarakat (Opsional)"
-            keterangan="Gunakan gambar logo lembaga berlatar bersih (PNG atau JPG). Bila dikosongkan, website menampilkan emblem singkatan lembaga."
-            folder="identitas"
-            fotoUrl={formLembaga.logo_url ?? null}
-            onChange={(url) =>
-              setFormLembaga({ ...formLembaga, logo_url: url })
-            }
-            lebarMaks={480}
-            rasioKotak="persegi"
-          />
-
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div>
-              <label
-                htmlFor="kategori-lembaga"
-                className="block text-sm font-bold text-content"
-              >
-                Jenis / Kategori Lembaga *
-              </label>
-              <input
-                id="kategori-lembaga"
-                type="text"
-                required
-                value={formLembaga.kategori}
-                onChange={(e) =>
-                  setFormLembaga({ ...formLembaga, kategori: e.target.value })
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:items-stretch">
+            <div className="space-y-5">
+              <UnggahFotoAdmin
+                label="Logo Lembaga Masyarakat (Opsional)"
+                keterangan="Gunakan gambar logo lembaga berlatar bersih (PNG atau JPG). Bila dikosongkan, website menampilkan emblem singkatan lembaga."
+                folder="identitas"
+                fotoUrl={formLembaga.logo_url ?? null}
+                onChange={(url) =>
+                  setFormLembaga({ ...formLembaga, logo_url: url })
                 }
-                placeholder="Contoh: Mitra Pemerintahan Desa"
-                className="mt-1.5 min-h-[44px] w-full rounded border border-border-strong bg-surface px-3.5 py-2 text-sm text-content focus:border-primary"
+                lebarMaks={480}
+                rasioKotak="persegi"
               />
-            </div>
 
-            <div>
-              <label
-                htmlFor="jadwal-lembaga"
-                className="block text-sm font-bold text-content"
-              >
-                Jadwal Kegiatan / Pelayanan *
-              </label>
-              <input
-                id="jadwal-lembaga"
-                type="text"
-                required
-                value={formLembaga.jadwal_pelayanan}
-                onChange={(e) =>
-                  setFormLembaga({
-                    ...formLembaga,
-                    jadwal_pelayanan: e.target.value,
-                  })
-                }
-                placeholder="Contoh: Sekretariat Balai Desa pada jam kerja"
-                className="mt-1.5 min-h-[44px] w-full rounded border border-border-strong bg-surface px-3.5 py-2 text-sm text-content focus:border-primary"
-              />
-            </div>
-          </div>
-
-          <div>
-            <label
-              htmlFor="deskripsi-lembaga"
-              className="block text-sm font-bold text-content"
-            >
-              Deskripsi Peran Lembaga *
-            </label>
-            <textarea
-              id="deskripsi-lembaga"
-              required
-              rows={3}
-              value={formLembaga.deskripsi}
-              onChange={(e) =>
-                setFormLembaga({ ...formLembaga, deskripsi: e.target.value })
-              }
-              className="mt-1.5 w-full rounded border border-border-strong bg-surface p-3 text-sm leading-relaxed text-content focus:border-primary"
-            />
-          </div>
-
-          <InputDaftarTeks
-            label="Tugas Pokok & Kegiatan Utama"
-            nilai={formLembaga.tugas_pokok}
-            onChange={(tugas_pokok) =>
-              setFormLembaga({ ...formLembaga, tugas_pokok })
-            }
-            placeholder="Contoh: Menampung dan menyalurkan aspirasi masyarakat desa"
-            labelTambah="Tambah tugas pokok"
-          />
-
-          {/* Editor Susunan Pengurus */}
-          <div className="space-y-2.5">
-            <div>
-              <p className="text-sm font-bold text-content">
-                Susunan Pengurus Inti
-              </p>
-              <p className="text-xs text-content-muted">
-                Isi jabatan dan nama pengurus satu per satu.
-              </p>
-            </div>
-
-            <div className="space-y-2">
-              {formLembaga.pengurus.map((baris, indeks) => (
-                <div
-                  key={indeks}
-                  className="grid grid-cols-1 gap-2 rounded border border-border-subtle bg-surface-subtle p-3 sm:grid-cols-12 sm:items-center"
-                >
-                  <div className="sm:col-span-5">
-                    <input
-                      type="text"
-                      value={baris.jabatan}
-                      onChange={(e) =>
-                        ubahPengurus(indeks, 'jabatan', e.target.value)
-                      }
-                      placeholder="Jabatan (misal: Ketua)"
-                      aria-label={`Jabatan pengurus ${indeks + 1}`}
-                      className="min-h-[40px] w-full rounded border border-border-strong bg-surface px-3 py-1.5 text-sm text-content focus:border-primary"
-                    />
-                  </div>
-                  <div className="sm:col-span-6">
-                    <input
-                      type="text"
-                      value={baris.nama}
-                      onChange={(e) =>
-                        ubahPengurus(indeks, 'nama', e.target.value)
-                      }
-                      placeholder="Nama pengurus"
-                      aria-label={`Nama pengurus ${indeks + 1}`}
-                      className="min-h-[40px] w-full rounded border border-border-strong bg-surface px-3 py-1.5 text-sm text-content focus:border-primary"
-                    />
-                  </div>
-                  <div className="flex justify-end sm:col-span-1">
-                    <button
-                      type="button"
-                      onClick={() => hapusPengurus(indeks)}
-                      aria-label={`Hapus pengurus ${indeks + 1}`}
-                      className="inline-flex h-10 w-10 items-center justify-center rounded border border-border-subtle bg-surface text-content-muted hover:border-status-error-border hover:bg-status-error-bg hover:text-status-error-text"
-                    >
-                      <FontAwesomeIcon
-                        icon={faTrash}
-                        className="h-3.5 w-3.5"
-                        aria-hidden="true"
-                      />
-                    </button>
-                  </div>
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label
+                    htmlFor="kategori-lembaga"
+                    className="block text-sm font-bold text-content"
+                  >
+                    Jenis / Kategori Lembaga *
+                  </label>
+                  <input
+                    id="kategori-lembaga"
+                    type="text"
+                    required
+                    value={formLembaga.kategori}
+                    onChange={(e) =>
+                      setFormLembaga({
+                        ...formLembaga,
+                        kategori: e.target.value,
+                      })
+                    }
+                    placeholder="Contoh: Mitra Pemerintahan Desa"
+                    className="mt-1.5 min-h-[44px] w-full rounded border border-border-strong bg-surface px-3.5 py-2 text-sm text-content focus:border-primary"
+                  />
                 </div>
-              ))}
+
+                <div>
+                  <label
+                    htmlFor="jadwal-lembaga"
+                    className="block text-sm font-bold text-content"
+                  >
+                    Jadwal Kegiatan / Pelayanan *
+                  </label>
+                  <input
+                    id="jadwal-lembaga"
+                    type="text"
+                    required
+                    value={formLembaga.jadwal_pelayanan}
+                    onChange={(e) =>
+                      setFormLembaga({
+                        ...formLembaga,
+                        jadwal_pelayanan: e.target.value,
+                      })
+                    }
+                    placeholder="Contoh: Sekretariat Balai Desa pada jam kerja"
+                    className="mt-1.5 min-h-[44px] w-full rounded border border-border-strong bg-surface px-3.5 py-2 text-sm text-content focus:border-primary"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label
+                  htmlFor="deskripsi-lembaga"
+                  className="block text-sm font-bold text-content"
+                >
+                  Deskripsi Peran Lembaga *
+                </label>
+                <textarea
+                  id="deskripsi-lembaga"
+                  required
+                  rows={4}
+                  value={formLembaga.deskripsi}
+                  onChange={(e) =>
+                    setFormLembaga({
+                      ...formLembaga,
+                      deskripsi: e.target.value,
+                    })
+                  }
+                  className="mt-1.5 w-full rounded border border-border-strong bg-surface p-3 text-sm leading-relaxed text-content focus:border-primary"
+                />
+              </div>
             </div>
 
-            <button
-              type="button"
-              onClick={tambahPengurus}
-              className="inline-flex min-h-[38px] items-center gap-1.5 rounded border border-border-strong bg-surface px-3 py-1.5 text-xs font-semibold text-content hover:bg-surface-subtle"
-            >
-              <FontAwesomeIcon
-                icon={faPlus}
-                className="h-3 w-3 text-primary-text"
-                aria-hidden="true"
+            <div className="flex flex-col gap-5">
+              <InputDaftarTeks
+                label="Tugas Pokok & Kegiatan Utama"
+                nilai={formLembaga.tugas_pokok}
+                onChange={(tugas_pokok) =>
+                  setFormLembaga({ ...formLembaga, tugas_pokok })
+                }
+                placeholder="Contoh: Menampung dan menyalurkan aspirasi masyarakat desa"
+                labelTambah="Tambah tugas pokok"
               />
-              <span>Tambah Pengurus</span>
-            </button>
+
+              {/* Editor Susunan Pengurus */}
+              <div className="flex flex-1 flex-col gap-2.5">
+                <div>
+                  <p className="text-sm font-bold text-content">
+                    Susunan Pengurus Inti
+                  </p>
+                  <p className="text-xs text-content-muted">
+                    Isi jabatan dan nama pengurus satu per satu.
+                  </p>
+                </div>
+
+                <div className="space-y-2">
+                  {formLembaga.pengurus.map((baris, indeks) => (
+                    <div
+                      key={indeks}
+                      className="grid grid-cols-1 gap-2 rounded border border-border-subtle bg-surface-subtle p-3 sm:grid-cols-12 sm:items-center"
+                    >
+                      <div className="sm:col-span-5">
+                        <input
+                          type="text"
+                          value={baris.jabatan}
+                          onChange={(e) =>
+                            ubahPengurus(indeks, 'jabatan', e.target.value)
+                          }
+                          placeholder="Jabatan (misal: Ketua)"
+                          aria-label={`Jabatan pengurus ${indeks + 1}`}
+                          className="min-h-[40px] w-full rounded border border-border-strong bg-surface px-3 py-1.5 text-sm text-content focus:border-primary"
+                        />
+                      </div>
+                      <div className="sm:col-span-6">
+                        <input
+                          type="text"
+                          value={baris.nama}
+                          onChange={(e) =>
+                            ubahPengurus(indeks, 'nama', e.target.value)
+                          }
+                          placeholder="Nama pengurus"
+                          aria-label={`Nama pengurus ${indeks + 1}`}
+                          className="min-h-[40px] w-full rounded border border-border-strong bg-surface px-3 py-1.5 text-sm text-content focus:border-primary"
+                        />
+                      </div>
+                      <div className="flex justify-end sm:col-span-1">
+                        <button
+                          type="button"
+                          onClick={() => hapusPengurus(indeks)}
+                          aria-label={`Hapus pengurus ${indeks + 1}`}
+                          className="inline-flex h-10 w-10 items-center justify-center rounded border border-border-subtle bg-surface text-content-muted hover:border-status-error-border hover:bg-status-error-bg hover:text-status-error-text"
+                        >
+                          <FontAwesomeIcon
+                            icon={faTrash}
+                            className="h-3.5 w-3.5"
+                            aria-hidden="true"
+                          />
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="mt-auto pt-1">
+                  <button
+                    type="button"
+                    onClick={tambahPengurus}
+                    className="inline-flex min-h-[38px] items-center gap-1.5 rounded border border-border-strong bg-surface px-3 py-1.5 text-xs font-semibold text-content hover:bg-surface-subtle"
+                  >
+                    <FontAwesomeIcon
+                      icon={faPlus}
+                      className="h-3 w-3 text-primary-text"
+                      aria-hidden="true"
+                    />
+                    <span>Tambah Pengurus</span>
+                  </button>
+                </div>
+              </div>
+            </div>
           </div>
 
           <div className="flex flex-wrap items-center justify-end gap-3 border-t border-border-subtle pt-4">
@@ -961,6 +1007,7 @@ export default function PanelPerangkatLembagaAdmin() {
           type="button"
           onClick={() => {
             setSubTab('perangkat');
+            setKataCari('');
             setNotifikasi(null);
           }}
           className={`min-h-[40px] rounded border px-4 py-2 text-sm font-semibold transition-colors ${
@@ -975,6 +1022,7 @@ export default function PanelPerangkatLembagaAdmin() {
           type="button"
           onClick={() => {
             setSubTab('lembaga');
+            setKataCari('');
             setNotifikasi(null);
           }}
           className={`min-h-[40px] rounded border px-4 py-2 text-sm font-semibold transition-colors ${
@@ -1014,12 +1062,36 @@ export default function PanelPerangkatLembagaAdmin() {
             />
           </section>
 
-          <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
-            {daftarPerangkat.map((item) => (
-              <article
-                key={item.id}
-                className="card-surface flex flex-col justify-between gap-3 rounded-md p-4"
+          {daftarPerangkat.length > 0 && (
+            <CariAdminBar
+              nilai={kataCari}
+              onChange={setKataCari}
+              placeholder="Cari nama pejabat, jabatan, atau kelompok..."
+              labelAria="Cari perangkat desa"
+              jumlahHasil={perangkatTersaring.length}
+              jumlahTotal={daftarPerangkat.length}
+              satuan="perangkat desa"
+            />
+          )}
+
+          {perangkatTersaring.length === 0 && daftarPerangkat.length > 0 ? (
+            <div className="card-surface space-y-3 rounded-md p-8 text-center text-sm text-content-muted">
+              <p>Tidak ada perangkat desa yang cocok dengan pencarian Anda.</p>
+              <button
+                type="button"
+                onClick={() => setKataCari('')}
+                className="inline-flex min-h-[38px] items-center rounded border border-border-strong bg-surface px-4 py-1.5 text-xs font-semibold text-content hover:bg-surface-subtle"
               >
+                Reset pencarian
+              </button>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
+              {perangkatTersaring.map((item) => (
+                <article
+                  key={item.id}
+                  className="card-surface flex flex-col justify-between gap-3 rounded-md p-4"
+                >
                 <div className="flex items-start gap-3.5">
                   {item.foto_url ? (
                     <img
@@ -1077,16 +1149,42 @@ export default function PanelPerangkatLembagaAdmin() {
                   </button>
                 </div>
               </article>
-            ))}
-          </div>
+              ))}
+            </div>
+          )}
         </div>
       ) : (
-        <div className="space-y-3">
-          {daftarLembaga.map((item) => (
-            <article
-              key={item.id}
-              className="card-surface flex flex-col justify-between gap-4 rounded-md p-4 sm:flex-row sm:items-center sm:p-5"
-            >
+        <div className="space-y-4">
+          {daftarLembaga.length > 0 && (
+            <CariAdminBar
+              nilai={kataCari}
+              onChange={setKataCari}
+              placeholder="Cari singkatan, nama lembaga, atau kategori..."
+              labelAria="Cari lembaga masyarakat"
+              jumlahHasil={lembagaTersaring.length}
+              jumlahTotal={daftarLembaga.length}
+              satuan="lembaga masyarakat"
+            />
+          )}
+
+          {lembagaTersaring.length === 0 && daftarLembaga.length > 0 ? (
+            <div className="card-surface space-y-3 rounded-md p-8 text-center text-sm text-content-muted">
+              <p>Tidak ada lembaga masyarakat yang cocok dengan pencarian Anda.</p>
+              <button
+                type="button"
+                onClick={() => setKataCari('')}
+                className="inline-flex min-h-[38px] items-center rounded border border-border-strong bg-surface px-4 py-1.5 text-xs font-semibold text-content hover:bg-surface-subtle"
+              >
+                Reset pencarian
+              </button>
+            </div>
+          ) : (
+            <div className="space-y-3">
+              {lembagaTersaring.map((item) => (
+                <article
+                  key={item.id}
+                  className="card-surface flex flex-col justify-between gap-4 rounded-md p-4 sm:flex-row sm:items-center sm:p-5"
+                >
               <div className="flex min-w-0 items-center gap-3.5">
                 {item.logo_url ? (
                   <div className="flex h-13 w-13 shrink-0 items-center justify-center overflow-hidden rounded border border-border-subtle bg-surface p-1">
@@ -1148,7 +1246,9 @@ export default function PanelPerangkatLembagaAdmin() {
                 </button>
               </div>
             </article>
-          ))}
+              ))}
+            </div>
+          )}
         </div>
       )}
 

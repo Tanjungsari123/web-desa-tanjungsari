@@ -2,12 +2,13 @@ import { lazy, Suspense } from 'react';
 import { Link } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
+  faArrowUpRightFromSquare,
   faClock,
   faComments,
   faLocationDot,
 } from '@fortawesome/free-solid-svg-icons';
 import type { InfoDesa } from '../lib/types';
-import { buatTautanWhatsApp } from '../lib/infoDesa';
+import { buatTautanWhatsApp, uraiTautanPetaKantor } from '../lib/infoDesa';
 import StatusMuatData from './StatusMuatData';
 
 const RingkasanPetaDesa = lazy(() => import('./RingkasanPetaDesa'));
@@ -28,6 +29,7 @@ export default function KontakLokasiSection({
   const tautanWa = infoDesa
     ? buatTautanWhatsApp(infoDesa.nomor_whatsapp)
     : null;
+  const { urlBukaMaps } = uraiTautanPetaKantor(infoDesa?.peta_embed_url);
 
   return (
     <section
@@ -130,6 +132,22 @@ export default function KontakLokasiSection({
                   </Link>
                 )}
 
+                {urlBukaMaps && (
+                  <a
+                    href={urlBukaMaps}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-2.5 inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded border border-border-strong bg-surface px-4 py-2 text-sm font-semibold text-content transition-colors hover:bg-surface-subtle"
+                  >
+                    <span>Buka Kantor Desa di Google Maps</span>
+                    <FontAwesomeIcon
+                      icon={faArrowUpRightFromSquare}
+                      className="h-3.5 w-3.5 text-primary-text"
+                      aria-hidden="true"
+                    />
+                  </a>
+                )}
+
                 <p className="mt-3 break-words text-xs text-content-muted">
                   Nomor WhatsApp:{' '}
                   <span className="font-semibold text-content">
@@ -141,27 +159,15 @@ export default function KontakLokasiSection({
 
             {/* Peta Interaktif Batas Wilayah Desa */}
             <div className="min-w-0 lg:col-span-7">
-              {infoDesa.peta_embed_url ? (
-                <div className="card-surface h-full min-h-[320px] overflow-hidden rounded-md">
-                  <iframe
-                    src={infoDesa.peta_embed_url}
-                    title="Peta Lokasi Kantor Desa Tanjungsari"
-                    loading="lazy"
-                    referrerPolicy="no-referrer-when-downgrade"
-                    className="h-full min-h-[320px] w-full border-0"
-                  />
-                </div>
-              ) : (
-                <Suspense
-                  fallback={
-                    <div className="card-surface flex min-h-[340px] items-center justify-center rounded-md p-6 text-sm text-content-muted">
-                      Menyiapkan ringkasan peta wilayah...
-                    </div>
-                  }
-                >
-                  <RingkasanPetaDesa tundaHinggaTerlihat={true} />
-                </Suspense>
-              )}
+              <Suspense
+                fallback={
+                  <div className="card-surface flex min-h-[340px] items-center justify-center rounded-md p-6 text-sm text-content-muted">
+                    Menyiapkan ringkasan peta wilayah...
+                  </div>
+                }
+              >
+                <RingkasanPetaDesa tundaHinggaTerlihat={true} />
+              </Suspense>
             </div>
           </div>
         )}

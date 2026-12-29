@@ -22,3 +22,7 @@ Thumbs.db
 *.njsproj
 *.sln
 *.sw?
+
+# Catatan pribadi & hasil backup lokal sementara
+catatan.txt
+backup-output/

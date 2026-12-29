@@ -16,7 +16,7 @@ export default function LogoDesa({
   return (
     <div
       aria-hidden="true"
-      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded border transition-transform ${
+      className={`flex h-10 w-10 shrink-0 select-none items-center justify-center rounded border transition-transform ${
         adalahFooter
           ? 'border-white/25 bg-white/10 text-white'
           : 'border-primary/30 bg-primary text-primary-foreground'

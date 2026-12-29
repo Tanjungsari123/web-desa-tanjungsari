@@ -30,7 +30,7 @@ function KotakPejabat({ pejabat, utama = false, onPilih }: KotakPejabatProps) {
       type="button"
       onClick={() => onPilih(pejabat)}
       aria-haspopup="dialog"
-      className={`card-surface group flex w-full items-start gap-3 rounded-md p-3.5 text-left transition-colors hover:border-border-strong hover:bg-surface-subtle sm:gap-3.5 sm:p-4.5 ${
+      className={`card-interaktif group flex w-full items-center gap-3 rounded-md p-3.5 text-left sm:gap-3.5 sm:p-4.5 ${
         utama
           ? 'border-t-[3px] border-t-primary'
           : 'border-l-[3px] border-l-primary'
@@ -62,18 +62,20 @@ function KotakPejabat({ pejabat, utama = false, onPilih }: KotakPejabatProps) {
         <p className="text-xs font-bold tracking-wider text-primary-text uppercase">
           {pejabat.jabatan}
         </p>
-        <p className="mt-0.5 break-words font-sans text-sm font-bold leading-snug text-content sm:mt-1 sm:text-[15px]">
+        <p className="mt-0.5 break-words font-sans text-sm font-bold leading-snug text-content transition-colors group-hover:text-primary-text sm:mt-1 sm:text-[15px]">
           {pejabat.nama}
         </p>
-        <span className="mt-1.5 inline-flex items-center gap-1.5 text-xs font-semibold text-content-muted transition-colors group-hover:text-primary-text sm:mt-2">
-          <span>Lihat tupoksi</span>
-          <FontAwesomeIcon
-            icon={faChevronRight}
-            className="h-2.5 w-2.5 transition-transform group-hover:translate-x-0.5"
-            aria-hidden="true"
-          />
-        </span>
       </div>
+
+      <span
+        aria-hidden="true"
+        className="inline-flex h-6 w-6 shrink-0 self-center items-center justify-center rounded border border-border-subtle bg-surface-subtle text-primary-text transition-colors duration-200 group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground"
+      >
+        <FontAwesomeIcon
+          icon={faChevronRight}
+          className="h-2.5 w-2.5 transition-transform duration-200 group-hover:translate-x-0.5"
+        />
+      </span>
     </button>
   );
 }

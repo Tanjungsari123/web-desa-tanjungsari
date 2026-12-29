@@ -82,65 +82,59 @@ export default function PengumumanTerbaruSection({
         ) : (
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
             {/* Satu Pengumuman Utama */}
-            <article className="card-surface group flex min-w-0 flex-col justify-between overflow-hidden rounded-md lg:col-span-7">
-              <div>
-                <Link to={`/berita/${pengumumanUtama.id}`} className="block p-3 pb-0">
-                  <FotoDesa
-                    src={pengumumanUtama.gambar_url}
-                    alt={pengumumanUtama.judul}
-                    width={720}
-                    height={405}
-                    aspectClass="aspect-[16/9]"
-                    zoomSaatHover={true}
-                  />
-                </Link>
-
-                <div className="p-5 sm:p-6">
-                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-bold tracking-wider text-primary-text uppercase">
-                    <span>Sorotan Utama</span>
-                    <span aria-hidden="true" className="text-border-strong">
-                      &bull;
-                    </span>
-                    <span className="inline-flex items-center gap-1.5 font-semibold text-content-muted normal-case tracking-normal">
-                      <FontAwesomeIcon
-                        icon={faCalendarDays}
-                        className="h-3.5 w-3.5 text-primary-text"
-                        aria-hidden="true"
-                      />
-                      <time dateTime={pengumumanUtama.dibuat_pada}>
-                        {formatTanggalIndonesia(pengumumanUtama.dibuat_pada)}
-                      </time>
-                    </span>
+            <article className="lg:col-span-7">
+              <Link
+                to={`/berita/${pengumumanUtama.id}`}
+                className="card-interaktif group flex h-full min-w-0 flex-col justify-between overflow-hidden rounded-md"
+              >
+                <div>
+                  <div className="block p-3 pb-0">
+                    <FotoDesa
+                      src={pengumumanUtama.gambar_url}
+                      alt={pengumumanUtama.judul}
+                      width={720}
+                      height={405}
+                      aspectClass="aspect-[16/9]"
+                      zoomSaatHover={true}
+                    />
                   </div>
 
-                  <h3 className="font-editorial mt-3 text-xl font-bold leading-snug text-content sm:text-2xl">
-                    <Link
-                      to={`/berita/${pengumumanUtama.id}`}
-                      className="transition-colors hover:text-primary-text"
-                    >
+                  <div className="p-5 sm:p-6">
+                    <p className="kicker-editorial">Sorotan Utama</p>
+
+                    <h3 className="font-editorial mt-2.5 text-xl font-bold leading-snug text-content transition-colors group-hover:text-primary-text sm:text-2xl">
                       {pengumumanUtama.judul}
-                    </Link>
-                  </h3>
+                    </h3>
 
-                  <p className="mt-3 line-clamp-3 max-w-[65ch] text-base leading-relaxed text-content-muted">
-                    {ekstrakTeksPolosBerita(pengumumanUtama.isi)}
-                  </p>
+                    <p className="mt-3 line-clamp-3 max-w-[65ch] text-base leading-relaxed text-content-muted">
+                      {ekstrakTeksPolosBerita(pengumumanUtama.isi)}
+                    </p>
+                  </div>
                 </div>
-              </div>
 
-              <div className="border-t border-border-subtle px-5 py-3.5 sm:px-6">
-                <Link
-                  to={`/berita/${pengumumanUtama.id}`}
-                  className="inline-flex min-h-[40px] items-center gap-2 text-sm font-semibold text-primary-text underline-offset-4 hover:underline"
-                >
-                  <span>Baca selengkapnya</span>
-                  <FontAwesomeIcon
-                    icon={faArrowRight}
-                    className="h-3.5 w-3.5"
+                <div className="flex items-center justify-between gap-2 border-t border-border-subtle px-5 py-3 sm:px-6">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-medium text-content-muted sm:text-sm">
+                    <FontAwesomeIcon
+                      icon={faCalendarDays}
+                      className="h-3.5 w-3.5 text-primary-text"
+                      aria-hidden="true"
+                    />
+                    <time dateTime={pengumumanUtama.dibuat_pada}>
+                      {formatTanggalIndonesia(pengumumanUtama.dibuat_pada)}
+                    </time>
+                  </span>
+
+                  <span
                     aria-hidden="true"
-                  />
-                </Link>
-              </div>
+                    className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded border border-border-subtle bg-surface-subtle text-primary-text transition-colors duration-200 group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground"
+                  >
+                    <FontAwesomeIcon
+                      icon={faArrowRight}
+                      className="h-3 w-3 transition-transform duration-200 group-hover:translate-x-0.5"
+                    />
+                  </span>
+                </div>
+              </Link>
             </article>
 
             {/* Tiga Kartu Berita Pendamping Lengkap dengan Foto Relevan */}
@@ -157,10 +151,10 @@ export default function PengumumanTerbaruSection({
                 ) : (
                   <ul className="divide-y divide-border-subtle">
                     {daftarPengumumanLain.map((item) => (
-                      <li key={item.id} className="py-4 last:pb-1">
+                      <li key={item.id} className="py-2 last:pb-0">
                         <Link
                           to={`/berita/${item.id}`}
-                          className="group flex items-start gap-3.5 rounded transition-colors"
+                          className="group -mx-2 flex items-center gap-3.5 rounded px-2 py-2 transition-colors hover:bg-surface-subtle/80"
                         >
                           <div className="w-24 shrink-0 sm:w-28">
                             <FotoDesa
@@ -188,6 +182,12 @@ export default function PengumumanTerbaruSection({
                               {item.judul}
                             </p>
                           </div>
+
+                          <FontAwesomeIcon
+                            icon={faArrowRight}
+                            className="h-3 w-3 shrink-0 text-content-muted transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-primary-text"
+                            aria-hidden="true"
+                          />
                         </Link>
                       </li>
                     ))}

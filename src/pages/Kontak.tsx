@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
+  faArrowUpRightFromSquare,
   faCircleInfo,
   faClock,
   faComments,
@@ -9,7 +10,11 @@ import {
   faLocationDot,
 } from '@fortawesome/free-solid-svg-icons';
 import type { InfoDesa } from '../lib/types';
-import { buatTautanWhatsApp, getInfoDesa } from '../lib/infoDesa';
+import {
+  buatTautanWhatsApp,
+  getInfoDesa,
+  uraiTautanPetaKantor,
+} from '../lib/infoDesa';
 import { usePageMeta } from '../lib/seo';
 import KepalaHalaman from '../components/KepalaHalaman';
 import RingkasanPetaDesa from '../components/RingkasanPetaDesa';
@@ -48,6 +53,9 @@ export default function Kontak() {
   const tautanWa = infoDesa
     ? buatTautanWhatsApp(infoDesa.nomor_whatsapp)
     : null;
+  const { urlEmbedValid, urlBukaMaps } = uraiTautanPetaKantor(
+    infoDesa?.peta_embed_url,
+  );
 
   return (
     <div>
@@ -222,10 +230,10 @@ export default function Kontak() {
                 Peta Lokasi Kantor Desa Tanjungsari
               </h2>
 
-              {infoDesa.peta_embed_url ? (
+              {urlEmbedValid ? (
                 <div className="card-surface h-full min-h-[340px] overflow-hidden rounded-md">
                   <iframe
-                    src={infoDesa.peta_embed_url}
+                    src={urlEmbedValid}
                     title="Peta Lokasi Kantor Desa Tanjungsari"
                     loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade"
@@ -233,10 +241,27 @@ export default function Kontak() {
                   />
                 </div>
               ) : (
-                <RingkasanPetaDesa
-                  tundaHinggaTerlihat={false}
-                  idTitikFokusAwal={1}
-                />
+                <div className="space-y-3">
+                  <RingkasanPetaDesa
+                    tundaHinggaTerlihat={false}
+                    idTitikFokusAwal={1}
+                  />
+                  {urlBukaMaps && (
+                    <a
+                      href={urlBukaMaps}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded border border-border-strong bg-surface px-4 py-2 text-sm font-semibold text-content transition-colors hover:bg-surface-subtle"
+                    >
+                      <span>Buka Lokasi Kantor Desa di Google Maps</span>
+                      <FontAwesomeIcon
+                        icon={faArrowUpRightFromSquare}
+                        className="h-3.5 w-3.5 text-primary-text"
+                        aria-hidden="true"
+                      />
+                    </a>
+                  )}
+                </div>
               )}
             </section>
           </div>

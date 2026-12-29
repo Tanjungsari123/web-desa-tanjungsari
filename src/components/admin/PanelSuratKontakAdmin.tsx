@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
   faArrowLeft,
@@ -11,6 +11,7 @@ import {
 import type { InfoDesa, LayananSuratItem } from '../../lib/types';
 import { getSupabaseClient, hapusSemuaCachePublik } from '../../lib/supabase';
 import { terjemahkanGalatAdmin } from '../../lib/admin';
+import CariAdminBar from './CariAdminBar';
 import InputDaftarTeks from './InputDaftarTeks';
 import {
   DialogKonfirmasiHapus,
@@ -63,6 +64,7 @@ export default function PanelSuratKontakAdmin() {
 
   const [formInfo, setFormInfo] = useState<InfoDesa>(FORM_INFO_AWAL);
   const [daftarSurat, setDaftarSurat] = useState<LayananSuratItem[]>([]);
+  const [kataCariSurat, setKataCariSurat] = useState('');
   const [modeFormSurat, setModeFormSurat] = useState(false);
   const [formSurat, setFormSurat] = useState(FORM_SURAT_AWAL);
   const [targetHapusSurat, setTargetHapusSurat] =
@@ -130,6 +132,18 @@ export default function PanelSuratKontakAdmin() {
   useEffect(() => {
     void muatSemua();
   }, [muatSemua]);
+
+  const suratTersaring = useMemo(() => {
+    const kueri = kataCariSurat.trim().toLowerCase();
+    if (!kueri) return daftarSurat;
+    return daftarSurat.filter(
+      (item) =>
+        item.nama_surat.toLowerCase().includes(kueri) ||
+        item.deskripsi.toLowerCase().includes(kueri) ||
+        item.persyaratan.join(' ').toLowerCase().includes(kueri) ||
+        (item.catatan ?? '').toLowerCase().includes(kueri),
+    );
+  }, [daftarSurat, kataCariSurat]);
 
   // --- Operasi Info Desa ---
   const simpanInfoDesa = async (event: React.FormEvent) => {
@@ -309,99 +323,108 @@ export default function PanelSuratKontakAdmin() {
 
         <form
           onSubmit={(e) => void simpanSurat(e)}
-          className="card-surface space-y-5 rounded-md p-5 sm:p-7"
+          className="card-surface space-y-6 rounded-md p-5 sm:p-7"
         >
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-12">
-            <div className="sm:col-span-9">
-              <label
-                htmlFor="nama-surat"
-                className="block text-sm font-bold text-content"
-              >
-                Nama Layanan Surat *
-              </label>
-              <input
-                id="nama-surat"
-                type="text"
-                required
-                value={formSurat.nama_surat}
-                onChange={(e) =>
-                  setFormSurat({ ...formSurat, nama_surat: e.target.value })
-                }
-                placeholder="Contoh: Surat Keterangan Usaha (SKU)"
-                className="mt-1.5 min-h-[44px] w-full rounded border border-border-strong bg-surface px-3.5 py-2 text-sm text-content focus:border-primary"
-              />
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:items-stretch">
+            {/* Kolom Kiri: Identitas & Penjelasan Surat */}
+            <div className="space-y-4">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-12">
+                <div className="sm:col-span-9">
+                  <label
+                    htmlFor="nama-surat"
+                    className="block text-sm font-bold text-content"
+                  >
+                    Nama Layanan Surat *
+                  </label>
+                  <input
+                    id="nama-surat"
+                    type="text"
+                    required
+                    value={formSurat.nama_surat}
+                    onChange={(e) =>
+                      setFormSurat({ ...formSurat, nama_surat: e.target.value })
+                    }
+                    placeholder="Contoh: Surat Keterangan Usaha (SKU)"
+                    className="mt-1.5 min-h-[44px] w-full rounded border border-border-strong bg-surface px-3.5 py-2 text-sm text-content focus:border-primary"
+                  />
+                </div>
+
+                <div className="sm:col-span-3">
+                  <label
+                    htmlFor="urutan-surat"
+                    className="block text-sm font-bold text-content"
+                  >
+                    Urutan
+                  </label>
+                  <input
+                    id="urutan-surat"
+                    type="number"
+                    min={1}
+                    value={formSurat.urutan}
+                    onChange={(e) =>
+                      setFormSurat({
+                        ...formSurat,
+                        urutan: Number(e.target.value) || 1,
+                      })
+                    }
+                    className="mt-1.5 min-h-[44px] w-full rounded border border-border-strong bg-surface px-3.5 py-2 text-sm text-content focus:border-primary"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label
+                  htmlFor="deskripsi-surat"
+                  className="block text-sm font-bold text-content"
+                >
+                  Penjelasan Kegunaan Surat *
+                </label>
+                <textarea
+                  id="deskripsi-surat"
+                  required
+                  rows={3}
+                  value={formSurat.deskripsi}
+                  onChange={(e) =>
+                    setFormSurat({ ...formSurat, deskripsi: e.target.value })
+                  }
+                  className="mt-1.5 w-full rounded border border-border-strong bg-surface p-3 text-sm leading-relaxed text-content focus:border-primary"
+                />
+              </div>
+
+              <div>
+                <label
+                  htmlFor="catatan-surat"
+                  className="block text-sm font-bold text-content"
+                >
+                  Catatan Tambahan (Opsional)
+                </label>
+                <input
+                  id="catatan-surat"
+                  type="text"
+                  value={formSurat.catatan ?? ''}
+                  onChange={(e) =>
+                    setFormSurat({ ...formSurat, catatan: e.target.value })
+                  }
+                  placeholder="Contoh: Gratis tanpa dipungut biaya pelayanan desa"
+                  className="mt-1.5 min-h-[44px] w-full rounded border border-border-strong bg-surface px-3.5 py-2 text-sm text-content focus:border-primary"
+                />
+              </div>
             </div>
 
-            <div className="sm:col-span-3">
-              <label
-                htmlFor="urutan-surat"
-                className="block text-sm font-bold text-content"
-              >
-                Urutan Tampil
-              </label>
-              <input
-                id="urutan-surat"
-                type="number"
-                min={1}
-                value={formSurat.urutan}
-                onChange={(e) =>
-                  setFormSurat({
-                    ...formSurat,
-                    urutan: Number(e.target.value) || 1,
-                  })
+            {/* Kolom Kanan: Daftar Berkas Persyaratan */}
+            <div className="flex flex-col">
+              <InputDaftarTeks
+                label="Berkas Persyaratan yang Harus Dibawa Warga"
+                keterangan="Tambahkan syarat dokumen satu per satu agar jelas dibaca warga."
+                nilai={formSurat.persyaratan}
+                onChange={(persyaratan) =>
+                  setFormSurat({ ...formSurat, persyaratan })
                 }
-                className="mt-1.5 min-h-[44px] w-full rounded border border-border-strong bg-surface px-3.5 py-2 text-sm text-content focus:border-primary"
+                placeholder="Contoh: Fotokopi KTP dan Kartu Keluarga (KK)"
+                labelTambah="Tambah syarat berkas"
+                className="flex-1"
               />
             </div>
-          </div>
-
-          <div>
-            <label
-              htmlFor="deskripsi-surat"
-              className="block text-sm font-bold text-content"
-            >
-              Penjelasan Kegunaan Surat *
-            </label>
-            <textarea
-              id="deskripsi-surat"
-              required
-              rows={2}
-              value={formSurat.deskripsi}
-              onChange={(e) =>
-                setFormSurat({ ...formSurat, deskripsi: e.target.value })
-              }
-              className="mt-1.5 w-full rounded border border-border-strong bg-surface p-3 text-sm leading-relaxed text-content focus:border-primary"
-            />
-          </div>
-
-          <InputDaftarTeks
-            label="Berkas Persyaratan yang Harus Dibawa Warga"
-            keterangan="Tambahkan syarat dokumen satu per satu agar jelas dibaca warga."
-            nilai={formSurat.persyaratan}
-            onChange={(persyaratan) =>
-              setFormSurat({ ...formSurat, persyaratan })
-            }
-            placeholder="Contoh: Fotokopi KTP dan Kartu Keluarga (KK)"
-            labelTambah="Tambah syarat berkas"
-          />
-
-          <div>
-            <label
-              htmlFor="catatan-surat"
-              className="block text-sm font-bold text-content"
-            >
-              Catatan Tambahan (Opsional)
-            </label>
-            <input
-              id="catatan-surat"
-              type="text"
-              value={formSurat.catatan ?? ''}
-              onChange={(e) =>
-                setFormSurat({ ...formSurat, catatan: e.target.value })
-              }
-              placeholder="Contoh: Gratis tanpa dipungut biaya pelayanan desa"
-              className="mt-1.5 min-h-[44px] w-full rounded border border-border-strong bg-surface px-3.5 py-2 text-sm text-content focus:border-primary"
-            />
           </div>
 
           <div className="flex flex-wrap items-center justify-end gap-3 border-t border-border-subtle pt-4">
@@ -467,6 +490,7 @@ export default function PanelSuratKontakAdmin() {
           type="button"
           onClick={() => {
             setSubTab('info_desa');
+            setKataCariSurat('');
             setNotifikasi(null);
           }}
           className={`min-h-[40px] rounded border px-4 py-2 text-sm font-semibold transition-colors ${
@@ -481,6 +505,7 @@ export default function PanelSuratKontakAdmin() {
           type="button"
           onClick={() => {
             setSubTab('layanan_surat');
+            setKataCariSurat('');
             setNotifikasi(null);
           }}
           className={`min-h-[40px] rounded border px-4 py-2 text-sm font-semibold transition-colors ${
@@ -532,230 +557,247 @@ export default function PanelSuratKontakAdmin() {
             </label>
           </section>
 
-          {/* Identitas & Hero Beranda */}
-          <section className="card-surface space-y-5 rounded-md p-5 sm:p-6">
-            <h3 className="font-sans text-base font-bold text-content">
-              Identitas Desa &amp; Sambutan Beranda
-            </h3>
+          {/* Baris 2 Kolom: Identitas & Hero (Kiri) + Kontak Kantor Desa (Kanan) */}
+          <div className="grid grid-cols-1 gap-6 xl:grid-cols-2 xl:items-stretch">
+            {/* Identitas & Hero Beranda */}
+            <section className="card-surface flex h-full flex-col gap-5 rounded-md p-5 sm:p-6">
+              <h3 className="font-sans text-base font-bold text-content">
+                Identitas Desa &amp; Sambutan Beranda
+              </h3>
 
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-              <div>
-                <label
-                  htmlFor="info-nama-desa"
-                  className="block text-sm font-bold text-content"
-                >
-                  Nama Desa *
-                </label>
-                <input
-                  id="info-nama-desa"
-                  type="text"
-                  required
-                  value={formInfo.nama_desa}
-                  onChange={(e) =>
-                    setFormInfo({ ...formInfo, nama_desa: e.target.value })
-                  }
-                  className="mt-1.5 min-h-[42px] w-full rounded border border-border-strong bg-surface px-3 py-2 text-sm text-content focus:border-primary"
-                />
-              </div>
-
-              <div>
-                <label
-                  htmlFor="info-kecamatan"
-                  className="block text-sm font-bold text-content"
-                >
-                  Kecamatan *
-                </label>
-                <input
-                  id="info-kecamatan"
-                  type="text"
-                  required
-                  value={formInfo.kecamatan}
-                  onChange={(e) =>
-                    setFormInfo({ ...formInfo, kecamatan: e.target.value })
-                  }
-                  className="mt-1.5 min-h-[42px] w-full rounded border border-border-strong bg-surface px-3 py-2 text-sm text-content focus:border-primary"
-                />
-              </div>
-
-              <div>
-                <label
-                  htmlFor="info-kabupaten"
-                  className="block text-sm font-bold text-content"
-                >
-                  Kabupaten *
-                </label>
-                <input
-                  id="info-kabupaten"
-                  type="text"
-                  required
-                  value={formInfo.kabupaten}
-                  onChange={(e) =>
-                    setFormInfo({ ...formInfo, kabupaten: e.target.value })
-                  }
-                  className="mt-1.5 min-h-[42px] w-full rounded border border-border-strong bg-surface px-3 py-2 text-sm text-content focus:border-primary"
-                />
-              </div>
-            </div>
-
-            <div>
-              <label
-                htmlFor="info-hero"
-                className="block text-sm font-bold text-content"
-              >
-                Deskripsi Sambutan Utama (Hero Beranda) *
-              </label>
-              <textarea
-                id="info-hero"
-                required
-                rows={3}
-                value={formInfo.deskripsi_hero}
-                onChange={(e) =>
-                  setFormInfo({ ...formInfo, deskripsi_hero: e.target.value })
-                }
-                className="mt-1.5 w-full rounded border border-border-strong bg-surface p-3 text-sm leading-relaxed text-content focus:border-primary"
-              />
-            </div>
-
-            <UnggahFotoAdmin
-              label="Foto Utama Hero Beranda"
-              folder="identitas"
-              fotoUrl={formInfo.foto_hero_url ?? null}
-              onChange={(url) =>
-                setFormInfo({ ...formInfo, foto_hero_url: url })
-              }
-            />
-          </section>
-
-          {/* Kontak Kantor Desa */}
-          <section className="card-surface space-y-4 rounded-md p-5 sm:p-6">
-            <h3 className="font-sans text-base font-bold text-content">
-              Alamat, Jam Pelayanan, &amp; Kontak Resmi
-            </h3>
-
-            <div>
-              <label
-                htmlFor="info-alamat"
-                className="block text-sm font-bold text-content"
-              >
-                Alamat Lengkap Kantor Desa *
-              </label>
-              <textarea
-                id="info-alamat"
-                required
-                rows={2}
-                value={formInfo.alamat_kantor}
-                onChange={(e) =>
-                  setFormInfo({ ...formInfo, alamat_kantor: e.target.value })
-                }
-                className="mt-1.5 w-full rounded border border-border-strong bg-surface p-3 text-sm text-content focus:border-primary"
-              />
-            </div>
-
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div>
-                <label
-                  htmlFor="info-jam"
-                  className="block text-sm font-bold text-content"
-                >
-                  Jam Pelayanan Kantor Desa *
-                </label>
-                <input
-                  id="info-jam"
-                  type="text"
-                  required
-                  value={formInfo.jam_pelayanan}
-                  onChange={(e) =>
-                    setFormInfo({ ...formInfo, jam_pelayanan: e.target.value })
-                  }
-                  placeholder="Contoh: Senin - Jumat, 08.00 - 15.00 WIB"
-                  className="mt-1.5 min-h-[42px] w-full rounded border border-border-strong bg-surface px-3 py-2 text-sm text-content focus:border-primary"
-                />
-              </div>
-
-              <div>
-                <label
-                  htmlFor="info-wa"
-                  className="block text-sm font-bold text-content"
-                >
-                  Nomor WhatsApp Pelayanan Kantor Desa *
-                </label>
-                <input
-                  id="info-wa"
-                  type="text"
-                  required
-                  value={formInfo.nomor_whatsapp}
-                  onChange={(e) =>
-                    setFormInfo({ ...formInfo, nomor_whatsapp: e.target.value })
-                  }
-                  placeholder="Contoh: 081234567890"
-                  className="mt-1.5 min-h-[42px] w-full rounded border border-border-strong bg-surface px-3 py-2 text-sm text-content focus:border-primary"
-                />
-              </div>
-
-              <div>
-                <label
-                  htmlFor="info-tanggal"
-                  className="block text-sm font-bold text-content"
-                >
-                  Label &ldquo;Terakhir Diperbarui&rdquo; di Footer
-                </label>
-                <div className="mt-1.5 flex gap-2">
-                  <input
-                    id="info-tanggal"
-                    type="text"
-                    value={formInfo.terakhir_diperbarui}
-                    onChange={(e) =>
-                      setFormInfo({
-                        ...formInfo,
-                        terakhir_diperbarui: e.target.value,
-                      })
-                    }
-                    placeholder="Contoh: 21 Desember 2026"
-                    className="min-h-[42px] min-w-0 flex-1 rounded border border-border-strong bg-surface px-3 py-2 text-sm text-content focus:border-primary"
-                  />
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setFormInfo({
-                        ...formInfo,
-                        terakhir_diperbarui: formatTanggalHariIniIndonesia(),
-                      })
-                    }
-                    className="inline-flex min-h-[42px] shrink-0 items-center gap-1.5 rounded border border-border-strong bg-surface px-3 text-xs font-semibold text-content hover:bg-surface-subtle"
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                <div>
+                  <label
+                    htmlFor="info-nama-desa"
+                    className="block text-sm font-bold text-content"
                   >
-                    <FontAwesomeIcon
-                      icon={faCalendarCheck}
-                      className="h-3.5 w-3.5 text-primary-text"
-                      aria-hidden="true"
-                    />
-                    <span>Hari Ini</span>
-                  </button>
+                    Nama Desa *
+                  </label>
+                  <input
+                    id="info-nama-desa"
+                    type="text"
+                    required
+                    value={formInfo.nama_desa}
+                    onChange={(e) =>
+                      setFormInfo({ ...formInfo, nama_desa: e.target.value })
+                    }
+                    className="mt-1.5 min-h-[42px] w-full rounded border border-border-strong bg-surface px-3 py-2 text-sm text-content focus:border-primary"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="info-kecamatan"
+                    className="block text-sm font-bold text-content"
+                  >
+                    Kecamatan *
+                  </label>
+                  <input
+                    id="info-kecamatan"
+                    type="text"
+                    required
+                    value={formInfo.kecamatan}
+                    onChange={(e) =>
+                      setFormInfo({ ...formInfo, kecamatan: e.target.value })
+                    }
+                    className="mt-1.5 min-h-[42px] w-full rounded border border-border-strong bg-surface px-3 py-2 text-sm text-content focus:border-primary"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="info-kabupaten"
+                    className="block text-sm font-bold text-content"
+                  >
+                    Kabupaten *
+                  </label>
+                  <input
+                    id="info-kabupaten"
+                    type="text"
+                    required
+                    value={formInfo.kabupaten}
+                    onChange={(e) =>
+                      setFormInfo({ ...formInfo, kabupaten: e.target.value })
+                    }
+                    className="mt-1.5 min-h-[42px] w-full rounded border border-border-strong bg-surface px-3 py-2 text-sm text-content focus:border-primary"
+                  />
                 </div>
               </div>
 
               <div>
                 <label
-                  htmlFor="info-embed"
+                  htmlFor="info-hero"
                   className="block text-sm font-bold text-content"
                 >
-                  Tautan Google Maps Kantor Desa (Opsional)
+                  Deskripsi Sambutan Utama (Hero Beranda) *
                 </label>
-                <input
-                  id="info-embed"
-                  type="url"
-                  value={formInfo.peta_embed_url ?? ''}
+                <textarea
+                  id="info-hero"
+                  required
+                  rows={4}
+                  value={formInfo.deskripsi_hero}
                   onChange={(e) =>
-                    setFormInfo({
-                      ...formInfo,
-                      peta_embed_url: e.target.value || null,
-                    })
+                    setFormInfo({ ...formInfo, deskripsi_hero: e.target.value })
                   }
-                  placeholder="https://maps.google.com/..."
-                  className="mt-1.5 min-h-[42px] w-full rounded border border-border-strong bg-surface px-3 py-2 text-sm text-content focus:border-primary"
+                  className="mt-1.5 w-full rounded border border-border-strong bg-surface p-3 text-sm leading-relaxed text-content focus:border-primary"
                 />
               </div>
-            </div>
-          </section>
+
+              <div className="mt-auto">
+                <UnggahFotoAdmin
+                  label="Foto Utama Hero Beranda"
+                  folder="identitas"
+                  fotoUrl={formInfo.foto_hero_url ?? null}
+                  onChange={(url) =>
+                    setFormInfo({ ...formInfo, foto_hero_url: url })
+                  }
+                />
+              </div>
+            </section>
+
+            {/* Kontak Kantor Desa */}
+            <section className="card-surface flex h-full flex-col gap-4 rounded-md p-5 sm:p-6">
+              <h3 className="font-sans text-base font-bold text-content">
+                Alamat, Jam Pelayanan, &amp; Kontak Resmi
+              </h3>
+
+              <div>
+                <label
+                  htmlFor="info-alamat"
+                  className="block text-sm font-bold text-content"
+                >
+                  Alamat Lengkap Kantor Desa *
+                </label>
+                <textarea
+                  id="info-alamat"
+                  required
+                  rows={3}
+                  value={formInfo.alamat_kantor}
+                  onChange={(e) =>
+                    setFormInfo({ ...formInfo, alamat_kantor: e.target.value })
+                  }
+                  className="mt-1.5 w-full rounded border border-border-strong bg-surface p-3 text-sm text-content focus:border-primary"
+                />
+              </div>
+
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label
+                    htmlFor="info-jam"
+                    className="block text-sm font-bold text-content"
+                  >
+                    Jam Pelayanan Kantor Desa *
+                  </label>
+                  <input
+                    id="info-jam"
+                    type="text"
+                    required
+                    value={formInfo.jam_pelayanan}
+                    onChange={(e) =>
+                      setFormInfo({
+                        ...formInfo,
+                        jam_pelayanan: e.target.value,
+                      })
+                    }
+                    placeholder="Contoh: Senin - Jumat, 08.00 - 15.00 WIB"
+                    className="mt-1.5 min-h-[42px] w-full rounded border border-border-strong bg-surface px-3 py-2 text-sm text-content focus:border-primary"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="info-wa"
+                    className="block text-sm font-bold text-content"
+                  >
+                    Nomor WhatsApp Pelayanan Kantor Desa *
+                  </label>
+                  <input
+                    id="info-wa"
+                    type="text"
+                    required
+                    value={formInfo.nomor_whatsapp}
+                    onChange={(e) =>
+                      setFormInfo({
+                        ...formInfo,
+                        nomor_whatsapp: e.target.value,
+                      })
+                    }
+                    placeholder="Contoh: 081234567890"
+                    className="mt-1.5 min-h-[42px] w-full rounded border border-border-strong bg-surface px-3 py-2 text-sm text-content focus:border-primary"
+                  />
+                </div>
+
+                <div className="sm:col-span-2">
+                  <label
+                    htmlFor="info-tanggal"
+                    className="block text-sm font-bold text-content"
+                  >
+                    Label &ldquo;Terakhir Diperbarui&rdquo; di Footer
+                  </label>
+                  <div className="mt-1.5 flex gap-2">
+                    <input
+                      id="info-tanggal"
+                      type="text"
+                      value={formInfo.terakhir_diperbarui}
+                      onChange={(e) =>
+                        setFormInfo({
+                          ...formInfo,
+                          terakhir_diperbarui: e.target.value,
+                        })
+                      }
+                      placeholder="Contoh: 28 Desember 2026"
+                      className="min-h-[42px] min-w-0 flex-1 rounded border border-border-strong bg-surface px-3 py-2 text-sm text-content focus:border-primary"
+                    />
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setFormInfo({
+                          ...formInfo,
+                          terakhir_diperbarui: formatTanggalHariIniIndonesia(),
+                        })
+                      }
+                      className="inline-flex min-h-[42px] shrink-0 items-center gap-1.5 rounded border border-border-strong bg-surface px-3 text-xs font-semibold text-content hover:bg-surface-subtle"
+                    >
+                      <FontAwesomeIcon
+                        icon={faCalendarCheck}
+                        className="h-3.5 w-3.5 text-primary-text"
+                        aria-hidden="true"
+                      />
+                      <span>Hari Ini</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div className="sm:col-span-2">
+                  <label
+                    htmlFor="info-embed"
+                    className="block text-sm font-bold text-content"
+                  >
+                    Tautan Google Maps Kantor Desa (Opsional)
+                  </label>
+                  <input
+                    id="info-embed"
+                    type="text"
+                    value={formInfo.peta_embed_url ?? ''}
+                    onChange={(e) => {
+                      const nilai = e.target.value;
+                      const cocokIframe = nilai.match(/src=["']([^"']+)["']/i);
+                      setFormInfo({
+                        ...formInfo,
+                        peta_embed_url: (cocokIframe?.[1] ?? nilai) || null,
+                      });
+                    }}
+                    placeholder="Tautan berbagi Google Maps atau URL /maps/embed"
+                    className="mt-1.5 min-h-[42px] w-full rounded border border-border-strong bg-surface px-3 py-2 text-sm text-content focus:border-primary"
+                  />
+                  <p className="mt-1 text-xs text-content-muted">
+                    Dapat diisi tautan berbagi Google Maps biasa (untuk tombol
+                    rute) atau URL khusus sematan <code>/maps/embed</code>.
+                  </p>
+                </div>
+              </div>
+            </section>
+          </div>
 
           <div className="flex justify-end border-t border-border-subtle pt-4">
             <button
@@ -775,12 +817,37 @@ export default function PanelSuratKontakAdmin() {
           </div>
         </form>
       ) : (
-        <div className="space-y-3">
-          {daftarSurat.map((item) => (
-            <article
-              key={item.id}
-              className="card-surface flex flex-col justify-between gap-4 rounded-md p-4 sm:flex-row sm:items-center sm:p-5"
-            >
+        <div className="space-y-4">
+          {daftarSurat.length > 0 && (
+            <CariAdminBar
+              nilai={kataCariSurat}
+              onChange={setKataCariSurat}
+              placeholder="Cari nama surat atau syarat berkas..."
+              labelAria="Cari layanan surat"
+              jumlahHasil={suratTersaring.length}
+              jumlahTotal={daftarSurat.length}
+              satuan="layanan surat"
+            />
+          )}
+
+          {suratTersaring.length === 0 && daftarSurat.length > 0 ? (
+            <div className="card-surface space-y-3 rounded-md p-8 text-center text-sm text-content-muted">
+              <p>Tidak ada layanan surat yang cocok dengan pencarian Anda.</p>
+              <button
+                type="button"
+                onClick={() => setKataCariSurat('')}
+                className="inline-flex min-h-[38px] items-center rounded border border-border-strong bg-surface px-4 py-1.5 text-xs font-semibold text-content hover:bg-surface-subtle"
+              >
+                Reset pencarian
+              </button>
+            </div>
+          ) : (
+            <div className="space-y-3">
+              {suratTersaring.map((item) => (
+                <article
+                  key={item.id}
+                  className="card-surface flex flex-col justify-between gap-4 rounded-md p-4 sm:flex-row sm:items-center sm:p-5"
+                >
               <div className="min-w-0">
                 <p className="text-xs font-bold text-primary-text uppercase">
                   Urutan #{item.urutan} &bull; {item.persyaratan.length} syarat
@@ -821,7 +888,9 @@ export default function PanelSuratKontakAdmin() {
                 </button>
               </div>
             </article>
-          ))}
+              ))}
+            </div>
+          )}
         </div>
       )}
 

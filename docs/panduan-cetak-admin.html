@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Panduan Admin, Serah Terima &amp; Daftar Konfirmasi - Desa Tanjungsari</title>
+    <style>
+      @page {
+        size: A4;
+        margin: 15mm;
+      }
+
+      :root {
+        --primary: #1f5137;
+        --primary-soft: #eef4f0;
+        --text: #18211b;
+        --muted: #4b5a51;
+        --border: #cfd9d2;
+        --bg: #f6f8f6;
+        --surface: #ffffff;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Segoe UI", Roboto, Arial, sans-serif;
+        font-size: 13.5px;
+        line-height: 1.55;
+        color: var(--text);
+        background: var(--bg);
+      }
+
+      .bilah-aksi {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 12px 20px;
+        background: var(--primary);
+        color: #fff;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14);
+      }
+
+      .bilah-aksi nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .bilah-aksi a {
+        color: #fff;
+        text-decoration: none;
+        font-size: 12.5px;
+        padding: 5px 10px;
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        border-radius: 4px;
+      }
+
+      .bilah-aksi a:hover {
+        background: rgba(255, 255, 255, 0.15);
+      }
+
+      .tombol-cetak {
+        cursor: pointer;
+        border: 0;
+        border-radius: 4px;
+        background: #ffffff;
+        color: var(--primary);
+        font-weight: 700;
+        font-size: 13px;
+        padding: 8px 16px;
+      }
+
+      .tombol-cetak:hover {
+        background: #e9f2ec;
+      }
+
+      .kertas {
+        max-width: 210mm;
+        margin: 20px auto;
+        padding: 18mm 16mm;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+      }
+
+      header.sampul {
+        border-bottom: 3px solid var(--primary);
+        padding-bottom: 14px;
+        margin-bottom: 20px;
+      }
+
+      .kicker {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--primary);
+        margin: 0 0 6px;
+      }
+
+      h1 {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 24px;
+        line-height: 1.25;
+        margin: 0 0 6px;
+        color: var(--text);
+      }
+
+      h2 {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 18px;
+        color: var(--primary);
+        border-bottom: 1.5px solid var(--border);
+        padding-bottom: 5px;
+        margin: 24px 0 12px;
+      }
+
+      h3 {
+        font-size: 14px;
+        margin: 14px 0 6px;
+        color: var(--text);
+      }
+
+      p {
+        margin: 0 0 9px;
+      }
+
+      .sub {
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .info-box {
+        background: var(--primary-soft);
+        border-left: 3px solid var(--primary);
+        padding: 10px 14px;
+        margin: 12px 0;
+        font-size: 12.5px;
+        break-inside: avoid;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 10px 0 16px;
+        font-size: 12.5px;
+        break-inside: auto;
+      }
+
+      tr {
+        break-inside: avoid;
+      }
+
+      th,
+      td {
+        border: 1px solid var(--border);
+        padding: 7px 9px;
+        text-align: left;
+        vertical-align: top;
+      }
+
+      th {
+        background: var(--primary-soft);
+        color: var(--text);
+        font-weight: 700;
+      }
+
+      .kolom-cek {
+        width: 34px;
+        text-align: center;
+      }
+
+      .kotak {
+        display: inline-block;
+        width: 13px;
+        height: 13px;
+        border: 1.5px solid var(--primary);
+        vertical-align: middle;
+      }
+
+      .grid-gambar {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin: 12px 0 16px;
+        break-inside: avoid;
+      }
+
+      figure {
+        margin: 0;
+        border: 1px solid var(--border);
+        padding: 6px;
+        background: #fff;
+        break-inside: avoid;
+      }
+
+      figure img {
+        width: 100%;
+        height: auto;
+        display: block;
+        border: 1px solid #e3e9e5;
+      }
+
+      figcaption {
+        margin-top: 5px;
+        font-size: 11px;
+        color: var(--muted);
+        text-align: center;
+      }
+
+      ul,
+      ol {
+        margin: 6px 0 12px;
+        padding-left: 20px;
+      }
+
+      li {
+        margin-bottom: 4px;
+      }
+
+      .halaman-baru {
+        page-break-before: always;
+        break-before: page;
+      }
+
+      .ttd {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+        margin-top: 24px;
+        break-inside: avoid;
+      }
+
+      .ttd-kotak {
+        border: 1px solid var(--border);
+        padding: 12px 14px;
+        min-height: 120px;
+      }
+
+      .garis-ttd {
+        margin-top: 54px;
+        border-top: 1px solid var(--text);
+        padding-top: 4px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      code {
+        font-family: Consolas, "Courier New", monospace;
+        font-size: 11.5px;
+        background: #eef2ef;
+        padding: 1px 4px;
+        border-radius: 3px;
+      }
+
+      @media print {
+        body {
+          background: #fff;
+        }
+        .bilah-aksi {
+          display: none !important;
+        }
+        .kertas {
+          max-width: none;
+          margin: 0;
+          padding: 0;
+          border: 0;
+          box-shadow: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bilah-aksi">
+      <nav aria-label="Navigasi dokumen cetak">
+        <a href="#bagian-panduan">I. Panduan Admin</a>
+        <a href="#bagian-serah-terima">II. Serah Terima &amp; .desa.id</a>
+        <a href="#bagian-konfirmasi">III. Daftar Konfirmasi Desa</a>
+      </nav>
+      <button type="button" class="tombol-cetak" onclick="window.print()">
+        Cetak / Simpan sebagai PDF
+      </button>
+    </div>
+
+    <main class="kertas">
+      <!-- ==================== SAMPUL & BAGIAN I ==================== -->
+      <header class="sampul">
+        <p class="kicker">Dokumen Operasional &amp; Serah Terima Website Resmi</p>
+        <h1>Panduan Admin, Serah Terima, &amp; Daftar Konfirmasi<br />Desa Tanjungsari</h1>
+        <p class="sub">
+          Kecamatan Sukaresik, Kabupaten Tasikmalaya | Alamat sementara:
+          <code>https://web-desa-tanjungsari.123kkntanjungsari.workers.dev/</code>
+        </p>
+      </header>
+
+      <section id="bagian-panduan">
+        <h2>Bagian I: Panduan Pengelola Website (<code>/admin</code>)</h2>
+
+        <p>
+          Website ini terdiri dari tiga layanan gratis: <strong>Cloudflare Workers</strong>
+          (menampilkan situs publik), <strong>Supabase</strong> (database &amp; penyimpanan foto),
+          serta <strong>GitHub</strong> (penyimpanan kode, keep-alive tiap 3 hari, dan cadangan
+          data mingguan).
+        </p>
+
+        <div class="info-box">
+          <strong>Prinsip Keamanan:</strong> Jangan pernah menyimpan data pribadi individu warga
+          (seperti NIK, nomor KK, atau alamat rumah pribadi). Menu Statistik hanya menyimpan angka
+          rekap agregat. Setelah selesai mengedit konten, selalu tekan tombol <strong>Keluar</strong>.
+        </div>
+
+        <h3>1. Cara Masuk ke Panel Pengelola</h3>
+        <ol>
+          <li>Buka website resmi Desa Tanjungsari di komputer atau HP.</li>
+          <li>Gulir ke bagian bawah (Footer), lalu klik tautan kecil <strong>Login Perangkat Desa</strong> (atau buka <code>/admin</code>).</li>
+          <li>Masukkan <strong>Email Admin</strong> dan <strong>Kata Sandi</strong> resmi yang telah didaftarkan.</li>
+          <li>Klik <strong>Masuk ke Ruang Kerja</strong>. Pendaftaran akun baru dari luar dimatikan demi keamanan.</li>
+        </ol>
+
+        <div class="grid-gambar">
+          <figure>
+            <img src="gambar/06-login-admin.png" alt="Layar login Panel Pengelola" />
+            <figcaption>Tampilan layar login Panel Pengelola (/admin)</figcaption>
+          </figure>
+          <figure>
+            <img src="gambar/01-beranda.png" alt="Tampilan beranda website Desa Tanjungsari" />
+            <figcaption>Tampilan Beranda publik Desa Tanjungsari</figcaption>
+          </figure>
+        </div>
+
+        <h3>2. Ringkasan 8 Menu Panel Pengelola</h3>
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 24%;">Nama Menu</th>
+              <th>Fungsi Utama</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Ringkasan</strong></td>
+              <td>Menampilkan 6 kartu statistik konten yang bisa langsung diklik, daftar 5 berita terakhir, dan ringkasan kontak aktif.</td>
+            </tr>
+            <tr>
+              <td><strong>2. Berita</strong></td>
+              <td>Menambah/mengedit berita dengan Editor Teks Kaya (subjudul, tebal, miring, daftar, kutipan), unggah foto (otomatis WebP &le; 2 MB), dan status Draf/Terbit.</td>
+            </tr>
+            <tr>
+              <td><strong>3. UMKM</strong></td>
+              <td>Mengelola produk unggulan warga, kategori, harga, foto, nomor WA penjual (dengan izin pemilik), dan tautan titik lokasi peta.</td>
+            </tr>
+            <tr>
+              <td><strong>4. Wisata</strong></td>
+              <td>Mengelola destinasi wisata (grid 3x4 kartu), daya tarik, fasilitas, jam kunjung, tiket, sorotan utama, dan tautan titik peta.</td>
+            </tr>
+            <tr>
+              <td><strong>5. Statistik</strong></td>
+              <td>Memperbarui angka agregat penduduk, KK, dusun, RW, gender, kelompok usia, pendidikan, dan pekerjaan. Grafik berubah otomatis.</td>
+            </tr>
+            <tr>
+              <td><strong>6. Perangkat &amp; Lembaga</strong></td>
+              <td>Mengatur pejabat bagan pohon, mengunggah <strong>Foto Struktur Cetak</strong> resmi, serta mengelola pengurus &amp; <strong>Logo Lembaga</strong>.</td>
+            </tr>
+            <tr>
+              <td><strong>7. Profil &amp; Peta</strong></td>
+              <td>Mengubah sejarah singkat, visi, misi, batas administratif, serta menentukan koordinat titik pin langsung pada peta interaktif.</td>
+            </tr>
+            <tr>
+              <td><strong>8. Surat &amp; Kontak</strong></td>
+              <td>Mengedit syarat layanan surat, alamat kantor, jam pelayanan, WhatsApp resmi, foto Hero, tautan Google Maps, dan sakelar Pita Mode Data Contoh.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>3. Pemeliharaan Berkala &amp; Cadangan Data</h3>
+        <ul>
+          <li><strong>Keep-Alive otomatis (tiap 3 hari):</strong> mencegah proyek gratis Supabase terjeda karena tidak aktif. Dapat dicek di tab <strong>Actions</strong> GitHub.</li>
+          <li><strong>Backup mingguan otomatis (Minggu 03.00 WIB):</strong> mengekspor 10 tabel publik ke JSON. Unduh melalui GitHub -&gt; <strong>Actions</strong> -&gt; <strong>Backup Mingguan Data Publik Supabase</strong> -&gt; bagian <strong>Artifacts</strong> (tersimpan 90 hari).</li>
+          <li><strong>Catatan 60 hari GitHub Actions:</strong> jika tidak ada perubahan kode selama 60 hari, GitHub menjeda jadwal otomatis. Klik tombol <strong>Enable workflow</strong> di tab <strong>Actions</strong> untuk mengaktifkan kembali.</li>
+          <li><strong>Ganti Logo Resmi Desa:</strong> dilakukan satu kali lewat repositori (<code>public/</code> dan <code>src/components/LogoDesa.tsx</code>) saat file asli PNG transparan/SVG diterima dari kantor desa.</li>
+        </ul>
+      </section>
+
+      <!-- ==================== BAGIAN II ==================== -->
+      <section id="bagian-serah-terima" class="halaman-baru">
+        <h2>Bagian II: Checklist Serah Terima &amp; Domain <code>.desa.id</code></h2>
+
+        <table>
+          <tbody>
+            <tr>
+              <th style="width: 34%;">Tanggal Serah Terima</th>
+              <td>[Tanggal Serah Terima]</td>
+            </tr>
+            <tr>
+              <th>Penanggung Jawab Desa (PIC)</th>
+              <td>[Nama Perangkat Desa] - [Jabatan]</td>
+            </tr>
+            <tr>
+              <th>Email Resmi Pengelola Desa</th>
+              <td>[Email Resmi Desa]</td>
+            </tr>
+            <tr>
+              <th>Kontak Teknis Tim KKN</th>
+              <td>[Nama / Kontak Teknis Tim KKN]</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>A. Pengalihan Akun, Keamanan &amp; GitHub Actions</h3>
+        <table>
+          <thead>
+            <tr>
+              <th class="kolom-cek">Cek</th>
+              <th>Butir Pemeriksaan</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="kolom-cek"><span class="kotak"></span></td><td>Email resmi desa disiapkan untuk menerima seluruh akun layanan (bukan email pribadi mahasiswa).</td></tr>
+            <tr><td class="kolom-cek"><span class="kotak"></span></td><td>Akun <strong>GitHub</strong>, <strong>Supabase</strong>, dan <strong>Cloudflare</strong> sudah dialihkan/mengundang email resmi desa sebagai pemilik.</td></tr>
+            <tr><td class="kolom-cek"><span class="kotak"></span></td><td>Autentikasi Dua Faktor (<strong>2FA</strong>) diaktifkan pada email desa, GitHub, Supabase, dan Cloudflare.</td></tr>
+            <tr><td class="kolom-cek"><span class="kotak"></span></td><td>Akun admin <code>/admin</code> milik perangkat desa aktif di <code>public.admins</code>; pendaftaran publik Supabase tetap nonaktif.</td></tr>
+            <tr><td class="kolom-cek"><span class="kotak"></span></td><td>Dua GitHub Secrets sudah diisi (<code>SUPABASE_URL</code> dan <code>SUPABASE_ANON_KEY</code> publik, bukan <code>service_role</code>).</td></tr>
+            <tr><td class="kolom-cek"><span class="kotak"></span></td><td>Workflow <strong>Keep-Alive</strong> dan <strong>Backup Mingguan</strong> sudah diuji manual lewat tombol <em>Run workflow</em> dan berstatus hijau.</td></tr>
+            <tr><td class="kolom-cek"><span class="kotak"></span></td><td>Data uji pager dihapus (<code>DELETE</code> di akhir <code>supabase/seed_uji_pager.sql</code>) dan <strong>Pita Mode Data Contoh</strong> dimatikan saat rilis resmi.</td></tr>
+            <tr><td class="kolom-cek"><span class="kotak"></span></td><td>Tidak ada file <code>.env</code>, sandi, atau kunci <code>service_role</code> di repositori GitHub Public.</td></tr>
+          </tbody>
+        </table>
+
+        <h3>B. Ringkasan Pengajuan &amp; Penyambungan Domain <code>.desa.id</code></h3>
+        <div class="info-box">
+          <strong>Penting:</strong> Domain <code>.desa.id</code> didaftarkan resmi oleh Pemerintah Desa (Sekdes/Kasi/Kaur) melalui
+          <strong>Diskominfo Kabupaten Tasikmalaya</strong> atau portal <code>https://domain.go.id</code>.
+          Biaya tahun pertama umumnya <strong>gratis</strong> (tahun ke-2 dst. sekitar Rp55.000/tahun).
+          Penyambungan domain ke <strong>Cloudflare Free</strong> bersifat <strong>100% gratis</strong> (sudah termasuk SSL/HTTPS otomatis).
+        </div>
+        <ol>
+          <li>Siapkan berkas: KTP Kades &amp; PIC, SK Kades, SK Perangkat Desa, Surat Permohonan, Surat Kuasa bermaterai, dan Perda pembentukan desa (bila diminta).</li>
+          <li>Usulkan nama domain (contoh: <code>tanjungsari-sukaresik.desa.id</code> atau <code>tanjungsari-tasikmalaya.desa.id</code>).</li>
+          <li>Setelah aktif, tambahkan domain ke dashboard Cloudflare (paket <strong>Free</strong>) lalu salin <strong>2 Nameserver Cloudflare</strong> ke <code>domain.go.id</code> / melalui Diskominfo.</li>
+          <li>Setelah status domain di Cloudflare <strong>Active</strong>, buka Worker <code>web-desa-tanjungsari</code> -&gt; <strong>Settings</strong> -&gt; <strong>Domains &amp; Routes</strong> -&gt; tambahkan sebagai <strong>Custom Domain</strong>.</li>
+        </ol>
+
+        <div class="ttd">
+          <div class="ttd-kotak">
+            <strong>Yang Menyerahkan (Tim KKN)</strong>
+            <div class="garis-ttd">Nama: [Nama Perwakilan Tim KKN]<br />Peran: [Peran / Tim KKN]</div>
+          </div>
+          <div class="ttd-kotak">
+            <strong>Yang Menerima (Pemerintah Desa)</strong>
+            <div class="garis-ttd">Nama: [Nama Perangkat Desa]<br />Jabatan: [Jabatan]</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== BAGIAN III ==================== -->
+      <section id="bagian-konfirmasi" class="halaman-baru">
+        <h2>Bagian III: Daftar Konfirmasi &amp; Kebutuhan Data ke Pihak Desa</h2>
+        <p class="sub">
+          Lembar centang siap bawa saat rapat/audiensi di Kantor Desa Tanjungsari untuk mengganti seluruh data contoh dengan data resmi.
+        </p>
+
+        <table>
+          <thead>
+            <tr>
+              <th class="kolom-cek">Cek</th>
+              <th style="width: 24%;">Kategori</th>
+              <th>Hal yang Perlu Dipastikan / Diminta ke Desa</th>
+              <th style="width: 20%;">Catatan</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="kolom-cek"><span class="kotak"></span></td>
+              <td><strong>1. Akun &amp; PIC</strong></td>
+              <td>Nama &amp; jabatan PIC admin utama, email resmi desa (bukan pribadi), jumlah akun admin yang dibutuhkan, serta kesediaan mengaktifkan 2FA.</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td class="kolom-cek"><span class="kotak"></span></td>
+              <td><strong>2. Domain <code>.desa.id</code></strong></td>
+              <td>Cek apakah desa sudah punya domain; pilih nama domain (<code>tanjungsari-sukaresik.desa.id</code>); kesiapan berkas &amp; anggaran perpanjangan tahun ke-2 (&plusmn;Rp55.000/thn).</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td class="kolom-cek"><span class="kotak"></span></td>
+              <td><strong>3. Logo &amp; Foto Asli</strong></td>
+              <td>File logo resmi desa (PNG transparan/SVG) dan foto asli balai desa/suasana desa (berizin) untuk mengganti gambar sementara.</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td class="kolom-cek"><span class="kotak"></span></td>
+              <td><strong>4. Kontak Kantor</strong></td>
+              <td>Alamat lengkap + kode pos, jam buka loket pelayanan, nomor WhatsApp resmi aktif, dan tautan Google Maps Kantor Desa.</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td class="kolom-cek"><span class="kotak"></span></td>
+              <td><strong>5. Profil Desa</strong></td>
+              <td>Naskah sejarah singkat desa serta teks resmi Visi dan Misi sesuai dokumen RPJMDes terbaru.</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td class="kolom-cek"><span class="kotak"></span></td>
+              <td><strong>6. Perangkat Desa</strong></td>
+              <td>Nama lengkap bergelar, jabatan, masa jabatan, tupoksi, foto opsional, serta file/foto jelas <strong>Bagan Struktur Cetak</strong> balai desa.</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td class="kolom-cek"><span class="kotak"></span></td>
+              <td><strong>7. Lembaga Masyarakat</strong></td>
+              <td>Data pengurus aktif, fungsi, dan jadwal layanan BPD, LPM, TP-PKK, Karang Taruna, BUMDes, Posyandu + file logo tiap lembaga (bila ada).</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td class="kolom-cek"><span class="kotak"></span></td>
+              <td><strong>8. Peta &amp; Batas</strong></td>
+              <td>Verifikasi poligon batas desa di <code>/peta-desa</code>, batas resmi Utara/Timur/Selatan/Barat, luas Ha, jumlah dusun/RW/RT, mdpl, dan titik pin lokasi penting.</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td class="kolom-cek"><span class="kotak"></span></td>
+              <td><strong>9. Statistik Agregat</strong></td>
+              <td>Rekap resmi terbaru (penduduk, KK vs LKIP 2025: 1.677 KK, gender, usia, dusun, pendidikan, pekerjaan) beserta bulan/tahun &amp; sumber. Tanpa NIK/No KK.</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td class="kolom-cek"><span class="kotak"></span></td>
+              <td><strong>10. Layanan Surat</strong></td>
+              <td>Daftar lengkap jenis surat, syarat berkas tiap surat, jumlah rangkap, pengantar RT/RW, dan catatan biaya/estimasi waktu.</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td class="kolom-cek"><span class="kotak"></span></td>
+              <td><strong>11. Berita Awal</strong></td>
+              <td>3 sampai 5 berita/pengumuman kegiatan resmi terbaru lengkap dengan foto dokumentasi siap tayang saat peluncuran.</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td class="kolom-cek"><span class="kotak"></span></td>
+              <td><strong>12. UMKM &amp; Wisata</strong></td>
+              <td>Daftar produk UMKM (foto, harga, pelaku, <strong>izin publikasi nomor WA</strong>) serta destinasi wisata (foto, daya tarik, fasilitas, jam kunjung, tiket).</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td class="kolom-cek"><span class="kotak"></span></td>
+              <td><strong>13. Pelatihan &amp; Go-Live</strong></td>
+              <td>Jadwal pelatihan admin 30-60 menit, izin hapus data contoh/uji pager, mematikan pita mode data contoh, dan tanggal rilis resmi ke warga.</td>
+              <td></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </body>
+</html>

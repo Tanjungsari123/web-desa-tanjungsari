@@ -116,11 +116,11 @@ supabase/migrations/   # SQL & kebijakan RLS (Tahap 8)
 - Perbarui **kartu Berita** di Beranda (pengumuman utama **dan** ketiga daftar berita pendamping) serta halaman `/berita` agar **semuanya menampilkan foto thumbnail yang relevan** dengan topik kegiatan desa.
 
 **Selesai jika**
-- [ ] Kesan *AI slop* (pill-badge berulang, sudut bulat besar seragam, kotak-ikon berlebih) hilang di seluruh halaman yang ada
-- [ ] Toggle Light/Dark Mode di Navbar berfungsi mulus dan pilihan tersimpan saat halaman di-refresh
-- [ ] Semua dropdown Navbar berfungsi di desktop maupun HP tanpa scroll horizontal
-- [ ] Semua kartu berita di Beranda dan halaman Berita menampilkan foto bertema relevan
-- [ ] `npm run lint` dan `npm run build` berhasil
+- [x] Kesan *AI slop* (pill-badge berulang, sudut bulat besar seragam, kotak-ikon berlebih) hilang di seluruh halaman yang ada
+- [x] Toggle Light/Dark Mode di Navbar berfungsi mulus dan pilihan tersimpan saat halaman di-refresh
+- [x] Semua dropdown Navbar berfungsi di desktop maupun HP tanpa scroll horizontal
+- [x] Semua kartu berita di Beranda dan halaman Berita menampilkan foto bertema relevan
+- [x] `npm run lint` dan `npm run build` berhasil
 
 ---
 
@@ -134,9 +134,9 @@ supabase/migrations/   # SQL & kebijakan RLS (Tahap 8)
 - Bangun data, lapisan `src/lib/lembaga.ts`, dan halaman **Lembaga Masyarakat (`/lembaga`)** untuk BPD, LPM, TP-PKK, Karang Taruna, BUMDes, dan Posyandu, lengkap dengan fungsi lembaga, susunan pengurus placeholder, serta modal rincian peran tiap lembaga.
 
 **Selesai jika**
-- [ ] Bagan pohon perangkat desa tampil proporsional di `390px`, `768px`, dan `1280px` tanpa memotong teks
-- [ ] Modal detail perangkat desa dan lembaga masyarakat dapat dibuka/ditutup dengan klik maupun tombol `Escape`
-- [ ] Halaman `/lembaga` terhubung penuh dari dropdown *Profil Desa* dan lolos `npm run build`
+- [x] Bagan pohon perangkat desa tampil proporsional di `390px`, `768px`, dan `1280px` tanpa memotong teks
+- [x] Modal detail perangkat desa dan lembaga masyarakat dapat dibuka/ditutup dengan klik maupun tombol `Escape`
+- [x] Halaman `/lembaga` terhubung penuh dari dropdown *Profil Desa* dan lolos `npm run build`
 
 ---
 
@@ -149,9 +149,9 @@ supabase/migrations/   # SQL & kebijakan RLS (Tahap 8)
 - Pasang ringkasan peta batas wilayah di **Beranda** (menggantikan kotak placeholder peta statis) dan bangun halaman penuh **Peta Wilayah Desa (`/peta-desa`)** yang memuat kartu luas wilayah, jumlah dusun, serta tabel batas administratif desa (*Utara, Timur, Selatan, Barat*).
 
 **Selesai jika**
-- [ ] Peta menampilkan garis batas wilayah desa dan marker titik penting yang bisa difilter kategorinya
-- [ ] Peta dimuat secara *lazy* sehingga tidak membebani kecepatan awal halaman lain
-- [ ] Tampil rapi di HP dan desktop tanpa mengganggu scroll halaman, serta `npm run build` berhasil
+- [x] Peta menampilkan garis batas wilayah desa dan marker titik penting yang bisa difilter kategorinya
+- [x] Peta dimuat secara *lazy* sehingga tidak membebani kecepatan awal halaman lain
+- [x] Tampil rapi di HP dan desktop tanpa mengganggu scroll halaman, serta `npm run build` berhasil
 
 ---
 
@@ -165,9 +165,9 @@ supabase/migrations/   # SQL & kebijakan RLS (Tahap 8)
 - Bangun halaman penuh **Statistik & Infografis Desa (`/statistik`)** serta tambahkan tautan menuju infografis lengkap dari section *Desa dalam Angka* di Beranda.
 
 **Selesai jika**
-- [ ] Kelima visualisasi grafik & infografis tampil akurat, terbaca jelas di HP `390px` maupun desktop, dan mendukung Light/Dark Mode
-- [ ] Aman saat data statistik kosong atau gagal dimuat
-- [ ] `npm run lint` dan `npm run build` berhasil
+- [x] Kelima visualisasi grafik & infografis tampil akurat, terbaca jelas di HP `390px` maupun desktop, dan mendukung Light/Dark Mode
+- [x] Aman saat data statistik kosong atau gagal dimuat
+- [x] `npm run lint` dan `npm run build` berhasil
 
 ---
 
@@ -184,9 +184,9 @@ supabase/migrations/   # SQL & kebijakan RLS (Tahap 8)
 - Jalankan audit menyeluruh **Lighthouse mobile** untuk memastikan performa, aksesibilitas, *best practices*, dan SEO tetap berada di atas target `90` setelah seluruh halaman publik selesai.
 
 **Selesai jika**
-- [ ] Halaman `/umkm` (filter + modal + tombol WA) dan `/wisata` (modal + integrasi ke `/peta-desa`) berfungsi penuh
-- [ ] Skor Lighthouse mobile > 90 untuk Performance, Accessibility, Best Practices, dan SEO (laporkan skor aktual)
-- [ ] Pengguna menyetujui seluruh tampilan publik di HP dan desktop sebelum masuk ke backend
+- [x] Halaman `/umkm` (filter + modal + tombol WA) dan `/wisata` (modal + integrasi ke `/peta-desa`) berfungsi penuh
+- [x] Skor Lighthouse mobile > 90 untuk Performance, Accessibility, Best Practices, dan SEO (laporkan skor aktual)
+- [x] Pengguna menyetujui seluruh tampilan publik di HP dan desktop sebelum masuk ke backend
 
 ---
 
@@ -208,9 +208,9 @@ supabase/migrations/   # SQL & kebijakan RLS (Tahap 8)
 - Pendaftaran publik di Supabase Auth dimatikan; akun admin dibuat manual.
 
 **Selesai jika**
-- [ ] Pengujian RLS dengan kunci `anon` terbukti: baca data terbit berhasil, draf tersembunyi, tulis/hapus ditolak
-- [ ] Seluruh halaman publik tampil benar membaca data dari Supabase
-- [ ] Agent melaporkan hasil pengujian RLS tersebut
+- [x] Pengujian RLS dengan kunci `anon` terbukti: baca data terbit berhasil, draf tersembunyi, tulis/hapus ditolak
+- [x] Seluruh halaman publik tampil benar membaca data dari Supabase
+- [x] Agent melaporkan hasil pengujian RLS tersebut
 
 ---
 
@@ -230,8 +230,8 @@ supabase/migrations/   # SQL & kebijakan RLS (Tahap 8)
 - Konfirmasi sebelum menghapus dan pesan galat bahasa Indonesia yang jelas.
 
 **Selesai jika**
-- [ ] Admin dapat menambah/mengubah data & foto dan hasilnya langsung tampil di halaman publik tanpa menyentuh kode
-- [ ] Pengunjung biasa maupun akun login non-admin ditolak akses tulisnya
+- [x] Admin dapat menambah/mengubah data & foto dan hasilnya langsung tampil di halaman publik tanpa menyentuh kode
+- [x] Pengunjung biasa maupun akun login non-admin ditolak akses tulisnya
 
 ---
 
@@ -244,8 +244,8 @@ supabase/migrations/   # SQL & kebijakan RLS (Tahap 8)
 - **Checklist Serah Terima:** pengalihan akun GitHub, Supabase, dan Cloudflare ke email resmi desa, pengaktifan 2FA, penunjukan penanggung jawab perangkat desa, dan kontak teknis.
 
 **Selesai jika**
-- [ ] Kedua workflow GitHub Actions berhasil diuji manual
-- [ ] Panduan admin dan checklist serah terima tersedia lengkap di repositori
+- [ ] Kedua workflow GitHub Actions berhasil diuji manual oleh pemilik repo setelah mengisi Secrets `SUPABASE_URL` dan `SUPABASE_ANON_KEY` (skrip lokal sudah teruji lulus)
+- [x] Panduan admin, daftar konfirmasi desa, versi HTML siap cetak, dan checklist serah terima tersedia lengkap di folder `docs/`
 
 ---
 
@@ -283,4 +283,6 @@ Isi saat ada perubahan dari rencana ini (tanggal, keputusan, alasan).
 | 2026-12-12 | Palet warna 60-30-10 *Clean Natural Sage* dengan dukungan Light & Dark Mode | Menggantikan palet krem-terakota awal; aturan 60-30-10, skala brand `50–950`, netral bertint hijau, warna semantik terpisah, dan kontras WCAG 2.2 AA membuat portal lebih tenang dan nyaman dibaca. |
 | 2026-12-12 | Tipografi editorial (`Fraunces` + `Plus Jakarta Sans`) dibundel lokal via `@fontsource` | Memberi hierarki editorial tegas sambil menjaga kecepatan muat tinggi di Lighthouse. |
 | 2026-12-12 | Overhaul visual Anti-AI-Slop + Toggle Tema manual + Pattern & Vektor khas Tasikmalaya | Menghapus *pill-badge* transparan berulang, sudut bulat berlebihan (diganti *micro-radius* `4px–6px`), dan kotak-ikon repetitif; menyatukan penanda data contoh menjadi 1 strip tipis; menambah tombol toggle Light/Dark (`localStorage`), pattern SVG kontur/anyaman tipis (4–6%), ornamen vektor lanskap desa, serta foto bertema relevan di semua kartu berita. |
-| 2026-12-12 | Perluasan fitur publik & navigasi Dropdown (Tree Perangkat, Lembaga, Peta Batas Desa, Statistik Grafik, UMKM, Wisata) | Menjawab kebutuhan portal desa yang utuh: struktur organisasi berbentuk pohon interaktif bermodal, halaman Lembaga Masyarakat, Peta Wilayah Leaflet + OpenStreetMap dengan poligon batas desa GeoJSON statis, halaman Statistik & Infografis bergrafik SVG, serta halaman UMKM Unggulan & Wisata Desa; seluruh konten dinamis dikelola lewat Supabase & Panel Admin (`/admin`, tautan di Footer) pada Tahap 8–9. |
+| 2026-12-12 | Perluasan fitur publik & navigasi Dropdown (Tree Perangkat, Lembaga, Peta Batas Desa, Statistik Grafik, UMKM, Wisata) | Menjawab kebutuhan portal desa yang utuh: struktur organisasi berbentuk pohon interaktif bermodal, halaman Lembaga Masyarakat, Peta Wilayah Leaflet + OpenStreetMap dengan poligon batas desa GeoJSON statis, halaman Statistik & Infografis bergrafik SVG, serta halaman UMKM Unggulan & Wisata Desa; seluruh konten dinamis dikelola lewat Supabase & Panel Admin (`/admin`, tautan di Footer) pada Tahap 8-9. |
+| 2026-12-22 | Revisi pasca-Tahap 9 (Default Light Mode, Sidebar Admin gelap, Ringkasan Dashboard, Rich Text Berita, Foto Struktur Cetak, Logo Lembaga, Ikon Pin Peta, Pemilih Lokasi Peta Interaktif) | Memudahkan pengelola desa bekerja di Panel Admin, menghilangkan teks penanda simulasi, dan memberi pengalaman baca yang lebih bersih di halaman publik. |
+| 2026-12-29 | Tahap 10 untuk repo Public: Keep-Alive & Backup data publik via `anon` key + Dokumentasi siap cetak di `docs/` | Repositori GitHub bersifat Public sehingga backup mingguan hanya mengekspor 10 tabel publik terbit via REST API `anon` key (tanpa `service_role` maupun sandi database) sebagai Artifact 90 hari. Dilengkapi `PANDUAN_ADMIN.md`, `CHECKLIST_SERAH_TERIMA.md` (termasuk panduan domain `.desa.id`), `DAFTAR_KONFIRMASI_KE_DESA.md`, dan `panduan-cetak-admin.html`. |

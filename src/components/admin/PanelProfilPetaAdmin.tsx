@@ -1,4 +1,4 @@
-import { Suspense, lazy, useCallback, useEffect, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
   faArrowLeft,
@@ -17,6 +17,7 @@ import {
 } from '../../lib/peta';
 import { getSupabaseClient, hapusSemuaCachePublik } from '../../lib/supabase';
 import { terjemahkanGalatAdmin } from '../../lib/admin';
+import CariAdminBar from './CariAdminBar';
 import InputDaftarTeks from './InputDaftarTeks';
 import {
   DialogKonfirmasiHapus,
@@ -94,6 +95,7 @@ export default function PanelProfilPetaAdmin() {
   });
 
   const [daftarTitik, setDaftarTitik] = useState<BarisTitikPetaAdmin[]>([]);
+  const [kataCariTitik, setKataCariTitik] = useState('');
   const [modeFormTitik, setModeFormTitik] = useState(false);
   const [formTitik, setFormTitik] = useState(FORM_TITIK_AWAL);
   const [targetHapusTitik, setTargetHapusTitik] =
@@ -182,6 +184,21 @@ export default function PanelProfilPetaAdmin() {
   useEffect(() => {
     void muatSemua();
   }, [muatSemua]);
+
+  const titikTersaring = useMemo(() => {
+    const kueri = kataCariTitik.trim().toLowerCase();
+    if (!kueri) return daftarTitik;
+    return daftarTitik.filter(
+      (item) =>
+        item.nama.toLowerCase().includes(kueri) ||
+        item.dusun.toLowerCase().includes(kueri) ||
+        item.deskripsi.toLowerCase().includes(kueri) ||
+        item.keterangan_lokasi.toLowerCase().includes(kueri) ||
+        ambilInfoKategoriPeta(item.kategori)
+          .label.toLowerCase()
+          .includes(kueri),
+    );
+  }, [daftarTitik, kataCariTitik]);
 
   // --- Operasi Profil & Batas Wilayah ---
   const ubahParagrafSejarah = (indeks: number, nilai: string) => {
@@ -373,205 +390,216 @@ export default function PanelProfilPetaAdmin() {
 
         <form
           onSubmit={(e) => void simpanTitik(e)}
-          className="card-surface space-y-5 rounded-md p-5 sm:p-7"
+          className="card-surface space-y-6 rounded-md p-5 sm:p-7"
         >
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div className="sm:col-span-2">
-              <label
-                htmlFor="nama-titik"
-                className="block text-sm font-bold text-content"
-              >
-                Nama Lokasi / Fasilitas *
-              </label>
-              <input
-                id="nama-titik"
-                type="text"
-                required
-                value={formTitik.nama}
-                onChange={(e) =>
-                  setFormTitik({ ...formTitik, nama: e.target.value })
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-stretch">
+            {/* Kiri Desktop (7 Kolom): Peta Pemilih Titik Interaktif */}
+            <div className="lg:col-span-7">
+              <Suspense
+                fallback={
+                  <div className="flex h-[340px] items-center justify-center rounded-md border border-border-subtle bg-surface-subtle text-sm text-content-muted">
+                    Menyiapkan peta interaktif pemilih koordinat...
+                  </div>
                 }
-                placeholder="Contoh: Kantor Desa Tanjungsari / Masjid Jami"
-                className="mt-1.5 min-h-[44px] w-full rounded border border-border-strong bg-surface px-3.5 py-2 text-sm text-content focus:border-primary"
-              />
+              >
+                <PemilihLokasiPetaAdmin
+                  lat={formTitik.lat}
+                  lng={formTitik.lng}
+                  kategori={formTitik.kategori}
+                  idSedangDiedit={formTitik.id}
+                  titikLain={daftarTitik}
+                  onChangeKoordinat={(latBaru, lngBaru) =>
+                    setFormTitik((lama) => ({
+                      ...lama,
+                      lat: latBaru,
+                      lng: lngBaru,
+                    }))
+                  }
+                />
+              </Suspense>
             </div>
 
-            <div>
-              <label
-                htmlFor="kategori-titik"
-                className="block text-sm font-bold text-content"
-              >
-                Kategori Pin Peta
-              </label>
-              <select
-                id="kategori-titik"
-                value={formTitik.kategori}
-                onChange={(e) =>
-                  setFormTitik({
-                    ...formTitik,
-                    kategori: e.target.value as KategoriTitikPeta,
-                  })
-                }
-                className="mt-1.5 min-h-[44px] w-full rounded border border-border-strong bg-surface px-3.5 py-2 text-sm text-content focus:border-primary"
-              >
-                {DAFTAR_KATEGORI_PETA.map((k) => (
-                  <option key={k.kode} value={k.kode}>
-                    {k.label}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div>
-              <label
-                htmlFor="dusun-titik"
-                className="block text-sm font-bold text-content"
-              >
-                Wilayah Dusun *
-              </label>
-              <input
-                id="dusun-titik"
-                type="text"
-                required
-                value={formTitik.dusun}
-                onChange={(e) =>
-                  setFormTitik({ ...formTitik, dusun: e.target.value })
-                }
-                placeholder="Contoh: Dusun I"
-                className="mt-1.5 min-h-[44px] w-full rounded border border-border-strong bg-surface px-3.5 py-2 text-sm text-content focus:border-primary"
-              />
-            </div>
-          </div>
-
-          {/* Pemilih Titik Interaktif di Peta */}
-          <Suspense
-            fallback={
-              <div className="flex h-[340px] items-center justify-center rounded-md border border-border-subtle bg-surface-subtle text-sm text-content-muted">
-                Menyiapkan peta interaktif pemilih koordinat...
+            {/* Kanan Desktop (5 Kolom): Isian Detail & Deskripsi Lokasi */}
+            <div className="space-y-4 lg:col-span-5">
+              <div>
+                <label
+                  htmlFor="nama-titik"
+                  className="block text-sm font-bold text-content"
+                >
+                  Nama Lokasi / Fasilitas *
+                </label>
+                <input
+                  id="nama-titik"
+                  type="text"
+                  required
+                  value={formTitik.nama}
+                  onChange={(e) =>
+                    setFormTitik({ ...formTitik, nama: e.target.value })
+                  }
+                  placeholder="Contoh: Kantor Desa Tanjungsari / Masjid Jami"
+                  className="mt-1.5 min-h-[42px] w-full rounded border border-border-strong bg-surface px-3.5 py-2 text-sm text-content focus:border-primary"
+                />
               </div>
-            }
-          >
-            <PemilihLokasiPetaAdmin
-              lat={formTitik.lat}
-              lng={formTitik.lng}
-              kategori={formTitik.kategori}
-              idSedangDiedit={formTitik.id}
-              titikLain={daftarTitik}
-              onChangeKoordinat={(latBaru, lngBaru) =>
-                setFormTitik((lama) => ({
-                  ...lama,
-                  lat: latBaru,
-                  lng: lngBaru,
-                }))
-              }
-            />
-          </Suspense>
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div>
-              <label
-                htmlFor="lat-titik"
-                className="block text-sm font-bold text-content"
-              >
-                Koordinat Lintang (Latitude) *
-              </label>
-              <input
-                id="lat-titik"
-                type="number"
-                step="any"
-                required
-                value={formTitik.lat}
-                onChange={(e) =>
-                  setFormTitik({ ...formTitik, lat: Number(e.target.value) })
-                }
-                placeholder="-7.1365"
-                className="mt-1.5 min-h-[44px] w-full rounded border border-border-strong bg-surface px-3.5 py-2 text-sm text-content focus:border-primary"
-              />
+              <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+                <div>
+                  <label
+                    htmlFor="kategori-titik"
+                    className="block text-sm font-bold text-content"
+                  >
+                    Kategori Pin Peta
+                  </label>
+                  <select
+                    id="kategori-titik"
+                    value={formTitik.kategori}
+                    onChange={(e) =>
+                      setFormTitik({
+                        ...formTitik,
+                        kategori: e.target.value as KategoriTitikPeta,
+                      })
+                    }
+                    className="mt-1.5 min-h-[42px] w-full rounded border border-border-strong bg-surface px-3 py-2 text-sm text-content focus:border-primary"
+                  >
+                    {DAFTAR_KATEGORI_PETA.map((k) => (
+                      <option key={k.kode} value={k.kode}>
+                        {k.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="dusun-titik"
+                    className="block text-sm font-bold text-content"
+                  >
+                    Wilayah Dusun *
+                  </label>
+                  <input
+                    id="dusun-titik"
+                    type="text"
+                    required
+                    value={formTitik.dusun}
+                    onChange={(e) =>
+                      setFormTitik({ ...formTitik, dusun: e.target.value })
+                    }
+                    placeholder="Contoh: Dusun I"
+                    className="mt-1.5 min-h-[42px] w-full rounded border border-border-strong bg-surface px-3 py-2 text-sm text-content focus:border-primary"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="lat-titik"
+                    className="block text-sm font-bold text-content"
+                  >
+                    Lintang (Latitude) *
+                  </label>
+                  <input
+                    id="lat-titik"
+                    type="number"
+                    step="any"
+                    required
+                    value={formTitik.lat}
+                    onChange={(e) =>
+                      setFormTitik({
+                        ...formTitik,
+                        lat: Number(e.target.value),
+                      })
+                    }
+                    placeholder="-7.1365"
+                    className="mt-1.5 min-h-[42px] w-full rounded border border-border-strong bg-surface px-3 py-2 text-sm text-content focus:border-primary"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="lng-titik"
+                    className="block text-sm font-bold text-content"
+                  >
+                    Bujur (Longitude) *
+                  </label>
+                  <input
+                    id="lng-titik"
+                    type="number"
+                    step="any"
+                    required
+                    value={formTitik.lng}
+                    onChange={(e) =>
+                      setFormTitik({
+                        ...formTitik,
+                        lng: Number(e.target.value),
+                      })
+                    }
+                    placeholder="108.2035"
+                    className="mt-1.5 min-h-[42px] w-full rounded border border-border-strong bg-surface px-3 py-2 text-sm text-content focus:border-primary"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="patokan-titik"
+                    className="block text-sm font-bold text-content"
+                  >
+                    Patokan Lokasi
+                  </label>
+                  <input
+                    id="patokan-titik"
+                    type="text"
+                    value={formTitik.keterangan_lokasi}
+                    onChange={(e) =>
+                      setFormTitik({
+                        ...formTitik,
+                        keterangan_lokasi: e.target.value,
+                      })
+                    }
+                    placeholder="Contoh: Tepi jalan poros"
+                    className="mt-1.5 min-h-[42px] w-full rounded border border-border-strong bg-surface px-3 py-2 text-sm text-content focus:border-primary"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="urutan-titik"
+                    className="block text-sm font-bold text-content"
+                  >
+                    Urutan Direktori
+                  </label>
+                  <input
+                    id="urutan-titik"
+                    type="number"
+                    min={1}
+                    value={formTitik.urutan}
+                    onChange={(e) =>
+                      setFormTitik({
+                        ...formTitik,
+                        urutan: Number(e.target.value) || 1,
+                      })
+                    }
+                    className="mt-1.5 min-h-[42px] w-full rounded border border-border-strong bg-surface px-3 py-2 text-sm text-content focus:border-primary"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label
+                  htmlFor="deskripsi-titik"
+                  className="block text-sm font-bold text-content"
+                >
+                  Deskripsi Singkat Lokasi *
+                </label>
+                <textarea
+                  id="deskripsi-titik"
+                  required
+                  rows={3}
+                  value={formTitik.deskripsi}
+                  onChange={(e) =>
+                    setFormTitik({ ...formTitik, deskripsi: e.target.value })
+                  }
+                  className="mt-1.5 w-full rounded border border-border-strong bg-surface p-3 text-sm leading-relaxed text-content focus:border-primary"
+                />
+              </div>
             </div>
-
-            <div>
-              <label
-                htmlFor="lng-titik"
-                className="block text-sm font-bold text-content"
-              >
-                Koordinat Bujur (Longitude) *
-              </label>
-              <input
-                id="lng-titik"
-                type="number"
-                step="any"
-                required
-                value={formTitik.lng}
-                onChange={(e) =>
-                  setFormTitik({ ...formTitik, lng: Number(e.target.value) })
-                }
-                placeholder="108.2035"
-                className="mt-1.5 min-h-[44px] w-full rounded border border-border-strong bg-surface px-3.5 py-2 text-sm text-content focus:border-primary"
-              />
-            </div>
-
-            <div>
-              <label
-                htmlFor="patokan-titik"
-                className="block text-sm font-bold text-content"
-              >
-                Patokan / Keterangan Lokasi
-              </label>
-              <input
-                id="patokan-titik"
-                type="text"
-                value={formTitik.keterangan_lokasi}
-                onChange={(e) =>
-                  setFormTitik({
-                    ...formTitik,
-                    keterangan_lokasi: e.target.value,
-                  })
-                }
-                placeholder="Contoh: Tepi jalan poros utama desa"
-                className="mt-1.5 min-h-[44px] w-full rounded border border-border-strong bg-surface px-3.5 py-2 text-sm text-content focus:border-primary"
-              />
-            </div>
-
-            <div>
-              <label
-                htmlFor="urutan-titik"
-                className="block text-sm font-bold text-content"
-              >
-                Urutan Direktori
-              </label>
-              <input
-                id="urutan-titik"
-                type="number"
-                min={1}
-                value={formTitik.urutan}
-                onChange={(e) =>
-                  setFormTitik({
-                    ...formTitik,
-                    urutan: Number(e.target.value) || 1,
-                  })
-                }
-                className="mt-1.5 min-h-[44px] w-full rounded border border-border-strong bg-surface px-3.5 py-2 text-sm text-content focus:border-primary"
-              />
-            </div>
-          </div>
-
-          <div>
-            <label
-              htmlFor="deskripsi-titik"
-              className="block text-sm font-bold text-content"
-            >
-              Deskripsi Singkat Lokasi *
-            </label>
-            <textarea
-              id="deskripsi-titik"
-              required
-              rows={3}
-              value={formTitik.deskripsi}
-              onChange={(e) =>
-                setFormTitik({ ...formTitik, deskripsi: e.target.value })
-              }
-              className="mt-1.5 w-full rounded border border-border-strong bg-surface p-3 text-sm leading-relaxed text-content focus:border-primary"
-            />
           </div>
 
           <div className="flex flex-wrap items-center justify-end gap-3 border-t border-border-subtle pt-4">
@@ -637,6 +665,7 @@ export default function PanelProfilPetaAdmin() {
           type="button"
           onClick={() => {
             setSubTab('profil');
+            setKataCariTitik('');
             setNotifikasi(null);
           }}
           className={`min-h-[40px] rounded border px-4 py-2 text-sm font-semibold transition-colors ${
@@ -651,6 +680,7 @@ export default function PanelProfilPetaAdmin() {
           type="button"
           onClick={() => {
             setSubTab('titik_peta');
+            setKataCariTitik('');
             setNotifikasi(null);
           }}
           className={`min-h-[40px] rounded border px-4 py-2 text-sm font-semibold transition-colors ${
@@ -674,94 +704,100 @@ export default function PanelProfilPetaAdmin() {
         </div>
       ) : subTab === 'profil' ? (
         <form onSubmit={(e) => void simpanProfil(e)} className="space-y-6">
-          {/* Sejarah Desa */}
-          <section className="card-surface space-y-4 rounded-md p-5 sm:p-6">
-            <div>
-              <h3 className="font-sans text-base font-bold text-content">
-                Sejarah Singkat Desa Tanjungsari
-              </h3>
-              <p className="text-xs text-content-muted">
-                Setiap kotak teks mewakili satu paragraf pada halaman Profil
-                Desa.
-              </p>
-            </div>
+          {/* Baris 2 Kolom: Sejarah Singkat (Kiri) & Visi Misi (Kanan) */}
+          <div className="grid grid-cols-1 gap-6 xl:grid-cols-2 xl:items-stretch">
+            {/* Sejarah Desa */}
+            <section className="card-surface flex h-full flex-col gap-4 rounded-md p-5 sm:p-6">
+              <div>
+                <h3 className="font-sans text-base font-bold text-content">
+                  Sejarah Singkat Desa Tanjungsari
+                </h3>
+                <p className="text-xs text-content-muted">
+                  Setiap kotak teks mewakili satu paragraf pada halaman Profil
+                  Desa.
+                </p>
+              </div>
 
-            <div className="space-y-3">
-              {formProfil.sejarah.map((paragraf, indeks) => (
-                <div key={indeks} className="flex items-start gap-2.5">
-                  <span className="font-editorial flex h-9 w-8 shrink-0 items-center justify-center rounded border border-border-subtle bg-surface-subtle text-xs font-bold text-primary-text">
-                    P{indeks + 1}
-                  </span>
-                  <textarea
-                    rows={3}
-                    value={paragraf}
-                    onChange={(e) =>
-                      ubahParagrafSejarah(indeks, e.target.value)
-                    }
-                    aria-label={`Paragraf sejarah ${indeks + 1}`}
-                    placeholder="Tulis paragraf sejarah desa..."
-                    className="min-w-0 flex-1 rounded border border-border-strong bg-surface p-3 text-sm leading-relaxed text-content focus:border-primary"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => hapusParagrafSejarah(indeks)}
-                    aria-label={`Hapus paragraf ${indeks + 1}`}
-                    className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded border border-border-subtle bg-surface text-content-muted hover:border-status-error-border hover:bg-status-error-bg hover:text-status-error-text"
-                  >
-                    <FontAwesomeIcon
-                      icon={faTrash}
-                      className="h-3.5 w-3.5"
-                      aria-hidden="true"
+              <div className="space-y-3">
+                {formProfil.sejarah.map((paragraf, indeks) => (
+                  <div key={indeks} className="flex items-start gap-2.5">
+                    <span className="font-editorial flex h-9 w-8 shrink-0 items-center justify-center rounded border border-border-subtle bg-surface-subtle text-xs font-bold text-primary-text">
+                      P{indeks + 1}
+                    </span>
+                    <textarea
+                      rows={4}
+                      value={paragraf}
+                      onChange={(e) =>
+                        ubahParagrafSejarah(indeks, e.target.value)
+                      }
+                      aria-label={`Paragraf sejarah ${indeks + 1}`}
+                      placeholder="Tulis paragraf sejarah desa..."
+                      className="min-w-0 flex-1 rounded border border-border-strong bg-surface p-3 text-sm leading-relaxed text-content focus:border-primary"
                     />
-                  </button>
-                </div>
-              ))}
-            </div>
+                    <button
+                      type="button"
+                      onClick={() => hapusParagrafSejarah(indeks)}
+                      aria-label={`Hapus paragraf ${indeks + 1}`}
+                      className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded border border-border-subtle bg-surface text-content-muted hover:border-status-error-border hover:bg-status-error-bg hover:text-status-error-text"
+                    >
+                      <FontAwesomeIcon
+                        icon={faTrash}
+                        className="h-3.5 w-3.5"
+                        aria-hidden="true"
+                      />
+                    </button>
+                  </div>
+                ))}
+              </div>
 
-            <button
-              type="button"
-              onClick={tambahParagrafSejarah}
-              className="inline-flex min-h-[38px] items-center gap-1.5 rounded border border-border-strong bg-surface px-3 py-1.5 text-xs font-semibold text-content hover:bg-surface-subtle"
-            >
-              <FontAwesomeIcon
-                icon={faPlus}
-                className="h-3 w-3 text-primary-text"
-                aria-hidden="true"
+              <div className="mt-auto pt-2">
+                <button
+                  type="button"
+                  onClick={tambahParagrafSejarah}
+                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded border border-border-strong bg-surface px-3 py-1.5 text-xs font-semibold text-content hover:bg-surface-subtle"
+                >
+                  <FontAwesomeIcon
+                    icon={faPlus}
+                    className="h-3 w-3 text-primary-text"
+                    aria-hidden="true"
+                  />
+                  <span>Tambah Paragraf Sejarah</span>
+                </button>
+              </div>
+            </section>
+
+            {/* Visi & Misi */}
+            <section className="card-surface flex h-full flex-col gap-5 rounded-md p-5 sm:p-6">
+              <div>
+                <label
+                  htmlFor="visi-desa"
+                  className="block text-sm font-bold text-content"
+                >
+                  Visi Pemerintah Desa *
+                </label>
+                <textarea
+                  id="visi-desa"
+                  required
+                  rows={3}
+                  value={formProfil.visi}
+                  onChange={(e) =>
+                    setFormProfil({ ...formProfil, visi: e.target.value })
+                  }
+                  className="mt-1.5 w-full rounded border border-border-strong bg-surface p-3 text-sm leading-relaxed text-content focus:border-primary"
+                />
+              </div>
+
+              <InputDaftarTeks
+                label="Misi Pembangunan Desa"
+                keterangan="Daftar butir misi resmi Pemerintah Desa Tanjungsari."
+                nilai={formProfil.misi}
+                onChange={(misi) => setFormProfil({ ...formProfil, misi })}
+                placeholder="Tulis poin misi pembangunan desa..."
+                labelTambah="Tambah poin misi"
+                className="flex-1"
               />
-              <span>Tambah Paragraf Sejarah</span>
-            </button>
-          </section>
-
-          {/* Visi & Misi */}
-          <section className="card-surface space-y-5 rounded-md p-5 sm:p-6">
-            <div>
-              <label
-                htmlFor="visi-desa"
-                className="block text-sm font-bold text-content"
-              >
-                Visi Pemerintah Desa *
-              </label>
-              <textarea
-                id="visi-desa"
-                required
-                rows={3}
-                value={formProfil.visi}
-                onChange={(e) =>
-                  setFormProfil({ ...formProfil, visi: e.target.value })
-                }
-                className="mt-1.5 w-full rounded border border-border-strong bg-surface p-3 text-sm leading-relaxed text-content focus:border-primary"
-              />
-            </div>
-
-            <InputDaftarTeks
-              label="Misi Pembangunan Desa"
-              keterangan="Daftar butir misi resmi Pemerintah Desa Tanjungsari."
-              nilai={formProfil.misi}
-              onChange={(misi) => setFormProfil({ ...formProfil, misi })}
-              placeholder="Tulis poin misi pembangunan desa..."
-              labelTambah="Tambah poin misi"
-            />
-          </section>
+            </section>
+          </div>
 
           {/* Geografi & Batas Wilayah */}
           <section className="card-surface space-y-5 rounded-md p-5 sm:p-6">
@@ -842,18 +878,18 @@ export default function PanelProfilPetaAdmin() {
               </div>
             </div>
 
-            <div className="space-y-3">
+            <div className="grid grid-cols-1 gap-3 xl:grid-cols-2">
               {formProfil.batas_administratif.map((baris, idx) => (
                 <div
                   key={baris.arah}
-                  className="grid grid-cols-1 gap-2.5 rounded border border-border-subtle bg-surface-subtle p-3.5 sm:grid-cols-12 sm:items-center"
+                  className="space-y-2.5 rounded border border-border-subtle bg-surface-subtle p-3.5"
                 >
-                  <div className="sm:col-span-2">
-                    <span className="inline-block rounded border border-primary bg-primary px-2.5 py-1 text-xs font-bold text-primary-foreground uppercase">
-                      {baris.arah}
+                  <div className="flex items-center justify-between">
+                    <span className="inline-block rounded border border-primary bg-primary px-2.5 py-0.5 text-xs font-bold text-primary-foreground uppercase">
+                      Sebelah {baris.arah}
                     </span>
                   </div>
-                  <div className="sm:col-span-3">
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                     <input
                       type="text"
                       value={baris.berbatasan_dengan}
@@ -864,8 +900,6 @@ export default function PanelProfilPetaAdmin() {
                       aria-label={`Batas ${baris.arah} desa`}
                       className="min-h-[40px] w-full rounded border border-border-strong bg-surface px-3 py-1.5 text-sm text-content focus:border-primary"
                     />
-                  </div>
-                  <div className="sm:col-span-3">
                     <input
                       type="text"
                       value={baris.wilayah_induk}
@@ -877,18 +911,16 @@ export default function PanelProfilPetaAdmin() {
                       className="min-h-[40px] w-full rounded border border-border-strong bg-surface px-3 py-1.5 text-sm text-content focus:border-primary"
                     />
                   </div>
-                  <div className="sm:col-span-4">
-                    <input
-                      type="text"
-                      value={baris.penanda_batas}
-                      onChange={(e) =>
-                        ubahBatas(idx, 'penanda_batas', e.target.value)
-                      }
-                      placeholder="Penanda alam (sungai, jalan, patok)"
-                      aria-label={`Penanda batas ${baris.arah}`}
-                      className="min-h-[40px] w-full rounded border border-border-strong bg-surface px-3 py-1.5 text-sm text-content focus:border-primary"
-                    />
-                  </div>
+                  <input
+                    type="text"
+                    value={baris.penanda_batas}
+                    onChange={(e) =>
+                      ubahBatas(idx, 'penanda_batas', e.target.value)
+                    }
+                    placeholder="Penanda alam (sungai, jalan, patok)"
+                    aria-label={`Penanda batas ${baris.arah}`}
+                    className="min-h-[40px] w-full rounded border border-border-strong bg-surface px-3 py-1.5 text-sm text-content focus:border-primary"
+                  />
                 </div>
               ))}
             </div>
@@ -910,14 +942,39 @@ export default function PanelProfilPetaAdmin() {
           </div>
         </form>
       ) : (
-        <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
-          {daftarTitik.map((item) => {
-            const infoKat = ambilInfoKategoriPeta(item.kategori);
-            return (
-              <article
-                key={item.id}
-                className="card-surface flex flex-col justify-between gap-3 rounded-md p-4"
+        <div className="space-y-4">
+          {daftarTitik.length > 0 && (
+            <CariAdminBar
+              nilai={kataCariTitik}
+              onChange={setKataCariTitik}
+              placeholder="Cari nama lokasi, kategori, atau dusun..."
+              labelAria="Cari titik lokasi peta"
+              jumlahHasil={titikTersaring.length}
+              jumlahTotal={daftarTitik.length}
+              satuan="titik lokasi"
+            />
+          )}
+
+          {titikTersaring.length === 0 && daftarTitik.length > 0 ? (
+            <div className="card-surface space-y-3 rounded-md p-8 text-center text-sm text-content-muted">
+              <p>Tidak ada titik lokasi yang cocok dengan pencarian Anda.</p>
+              <button
+                type="button"
+                onClick={() => setKataCariTitik('')}
+                className="inline-flex min-h-[38px] items-center rounded border border-border-strong bg-surface px-4 py-1.5 text-xs font-semibold text-content hover:bg-surface-subtle"
               >
+                Reset pencarian
+              </button>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
+              {titikTersaring.map((item) => {
+                const infoKat = ambilInfoKategoriPeta(item.kategori);
+                return (
+                  <article
+                    key={item.id}
+                    className="card-surface flex flex-col justify-between gap-3 rounded-md p-4"
+                  >
                 <div className="flex items-start gap-3">
                   <span
                     style={{ backgroundColor: infoKat.warnaPin }}
@@ -968,7 +1025,9 @@ export default function PanelProfilPetaAdmin() {
                 </div>
               </article>
             );
-          })}
+              })}
+            </div>
+          )}
         </div>
       )}
 

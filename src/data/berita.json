@@ -46,5 +46,101 @@
     "gambar_url": null,
     "terbit": false,
     "dibuat_pada": "2026-12-11T10:00:00+07:00"
+  },
+  {
+    "id": 101,
+    "judul": "Sosialisasi Pemilahan Sampah Rumah Tangga di Empat Dusun",
+    "isi": "Pemerintah Desa Tanjungsari bersama kader lingkungan mengadakan sosialisasi pemilahan sampah organik dan anorganik bagi rumah tangga di setiap dusun.",
+    "gambar_url": "/images/contoh/kerja-bakti-warga.webp",
+    "terbit": true,
+    "dibuat_pada": "2026-11-18T08:00:00+07:00"
+  },
+  {
+    "id": 102,
+    "judul": "Penyuluhan Budidaya Padi Ramah Lingkungan Bersama Kelompok Tani",
+    "isi": "Kelompok tani Desa Tanjungsari mengikuti kegiatan penyuluhan pemanfaatan pupuk kompos dan pengendalian hama terpadu menjelang musim tanam.",
+    "gambar_url": "/images/contoh/tandur-padi-jabar.webp",
+    "terbit": true,
+    "dibuat_pada": "2026-11-15T09:00:00+07:00"
+  },
+  {
+    "id": 103,
+    "judul": "Pelatihan Pengemasan Produk Kuliner bagi Pelaku UMKM Desa",
+    "isi": "Pelaku usaha olahan pangan mengikuti pelatihan peningkatan mutu kemasan dan pelabelan produk agar siap dipasarkan lebih luas.",
+    "gambar_url": "/images/contoh/keripik-singkong.webp",
+    "terbit": true,
+    "dibuat_pada": "2026-11-12T09:30:00+07:00"
+  },
+  {
+    "id": 104,
+    "judul": "Jadwal Pelayanan Mobil Perpustakaan Keliling di Halaman Balai Desa",
+    "isi": "Anak-anak dan pelajar Desa Tanjungsari dapat memanfaatkan layanan baca buku gratis melalui kunjungan perpustakaan keliling pekan ini.",
+    "gambar_url": "/images/contoh/pelayanan-balai-desa.webp",
+    "terbit": true,
+    "dibuat_pada": "2026-11-09T08:30:00+07:00"
+  },
+  {
+    "id": 105,
+    "judul": "Kerja Bakti Pemeliharaan Jaringan Irigasi Tersier Pesawahan",
+    "isi": "Petani bersama warga melaksanakan pembersihan saluran irigasi tersier guna menjaga kelancaran distribusi air ke petak sawah warga.",
+    "gambar_url": "/images/contoh/sawah-tasikmalaya.webp",
+    "terbit": true,
+    "dibuat_pada": "2026-11-06T07:30:00+07:00"
+  },
+  {
+    "id": 106,
+    "judul": "Kelas Ibu Hamil dan Penyuluhan Gizi Balita oleh Kader Posyandu",
+    "isi": "Bidan desa dan kader Posyandu menyelenggarakan edukasi pemenuhan gizi seimbang serta pemantauan tumbuh kembang balita secara berkala.",
+    "gambar_url": "/images/contoh/kegiatan-posyandu.webp",
+    "terbit": true,
+    "dibuat_pada": "2026-11-03T09:00:00+07:00"
+  },
+  {
+    "id": 107,
+    "judul": "Pertemuan Rutin Pengrajin Anyaman Bambu Dusun III",
+    "isi": "Kelompok pengrajin bambu berkumpul membahas ketersediaan bahan baku serta standar kerapian anyaman untuk pesanan luar daerah.",
+    "gambar_url": "/images/contoh/anyaman-tasikmalaya.webp",
+    "terbit": true,
+    "dibuat_pada": "2026-10-29T13:30:00+07:00"
+  },
+  {
+    "id": 108,
+    "judul": "Turnamen Bola Voli Persahabatan Antar-RW Karang Taruna",
+    "isi": "Karang Taruna Desa Tanjungsari menggelar pertandingan olahraga sore antar-RW untuk mempererat silaturahmi pemuda desa.",
+    "gambar_url": "/images/contoh/musyawarah-warga.webp",
+    "terbit": true,
+    "dibuat_pada": "2026-10-25T15:30:00+07:00"
+  },
+  {
+    "id": 109,
+    "judul": "Pembaruan Data Administrasi Kependudukan Warga Pendatang dan Pindah",
+    "isi": "Perangkat desa mengimbau ketua RT untuk melaporkan perubahan data mutasi penduduk agar buku induk kependudukan desa tetap mutakhir.",
+    "gambar_url": "/images/contoh/pelayanan-balai-desa.webp",
+    "terbit": true,
+    "dibuat_pada": "2026-10-20T08:00:00+07:00"
+  },
+  {
+    "id": 110,
+    "judul": "Penanaman Pohon Pelindung di Sepanjang Tepian Jalan Usaha Tani",
+    "isi": "Warga bersama perangkat kewilayahan menanam bibit pohon pelindung di tepi jalur usaha tani untuk menjaga keteduhan dan daya serap air.",
+    "gambar_url": "/images/contoh/sungai-pedesaan-jabar.webp",
+    "terbit": true,
+    "dibuat_pada": "2026-10-15T07:30:00+07:00"
+  },
+  {
+    "id": 111,
+    "judul": "Pelatihan Administrasi Pembukuan Sederhana bagi Kelompok Usaha Warga",
+    "isi": "Pendampingan pencatatan arus kas masuk dan keluar bagi pelaku usaha mikro agar pengelolaan modal usaha rumah tangga lebih rapi.",
+    "gambar_url": "/images/contoh/gula-aren-desa.webp",
+    "terbit": true,
+    "dibuat_pada": "2026-10-10T09:30:00+07:00"
+  },
+  {
+    "id": 112,
+    "judul": "Rapat Koordinasi Kesiapsiagaan Musim Penghujan Tingkat Desa",
+    "isi": "Pemerintah desa bersama pengurus lingkungan memetakan titik rawan genangan dan jadwal ronda malam selama musim penghujan.",
+    "gambar_url": "/images/contoh/musyawarah-warga.webp",
+    "terbit": true,
+    "dibuat_pada": "2026-10-05T13:00:00+07:00"
   }
 ]

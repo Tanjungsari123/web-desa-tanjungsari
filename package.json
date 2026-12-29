@@ -8,7 +8,9 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "test:rls": "node scripts/uji-rls-supabase.mjs"
+    "test:rls": "node scripts/uji-rls-supabase.mjs",
+    "keepalive:supabase": "node scripts/keepalive-supabase.mjs",
+    "backup:publik": "node scripts/backup-data-publik.mjs"
   },
   "dependencies": {
     "@fontsource/fraunces": "^5.3.1",

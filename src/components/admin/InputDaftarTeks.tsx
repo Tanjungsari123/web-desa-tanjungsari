@@ -8,6 +8,7 @@ interface InputDaftarTeksProps {
   onChange: (daftarBaru: string[]) => void;
   placeholder?: string;
   labelTambah?: string;
+  className?: string;
 }
 
 /**
@@ -21,6 +22,7 @@ export default function InputDaftarTeks({
   onChange,
   placeholder = 'Tulis rincian poin di sini...',
   labelTambah = 'Tambah poin',
+  className = '',
 }: InputDaftarTeksProps) {
   const daftar = nilai.length > 0 ? nilai : [''];
 
@@ -43,7 +45,7 @@ export default function InputDaftarTeks({
   };
 
   return (
-    <div className="space-y-2">
+    <div className={`flex flex-col gap-2.5 ${className}`}>
       <div>
         <p className="text-sm font-bold text-content">{label}</p>
         {keterangan && (
@@ -84,18 +86,20 @@ export default function InputDaftarTeks({
         ))}
       </div>
 
-      <button
-        type="button"
-        onClick={tambahBaris}
-        className="inline-flex min-h-[38px] items-center gap-1.5 rounded border border-border-strong bg-surface px-3 py-1.5 text-xs font-semibold text-content transition-colors hover:bg-surface-subtle"
-      >
-        <FontAwesomeIcon
-          icon={faPlus}
-          className="h-3 w-3 text-primary-text"
-          aria-hidden="true"
-        />
-        <span>{labelTambah}</span>
-      </button>
+      <div className="mt-auto pt-1">
+        <button
+          type="button"
+          onClick={tambahBaris}
+          className="inline-flex min-h-[38px] items-center gap-1.5 rounded border border-border-strong bg-surface px-3 py-1.5 text-xs font-semibold text-content transition-colors hover:bg-surface-subtle"
+        >
+          <FontAwesomeIcon
+            icon={faPlus}
+            className="h-3 w-3 text-primary-text"
+            aria-hidden="true"
+          />
+          <span>{labelTambah}</span>
+        </button>
+      </div>
     </div>
   );
 }

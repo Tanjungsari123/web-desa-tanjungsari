@@ -102,7 +102,7 @@ function EditorRincianKategori({
   };
 
   return (
-    <section className="card-surface space-y-4 rounded-md p-5 sm:p-6">
+    <section className="card-surface flex h-full flex-col gap-4 rounded-md p-5 sm:p-6">
       <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h3 className="font-sans text-base font-bold text-content">{judul}</h3>
@@ -189,18 +189,20 @@ function EditorRincianKategori({
         ))}
       </div>
 
-      <button
-        type="button"
-        onClick={tambahBaris}
-        className="inline-flex min-h-[38px] items-center gap-1.5 rounded border border-border-strong bg-surface px-3 py-1.5 text-xs font-semibold text-content hover:bg-surface-subtle"
-      >
-        <FontAwesomeIcon
-          icon={faPlus}
-          className="h-3 w-3 text-primary-text"
-          aria-hidden="true"
-        />
-        <span>{labelTambah}</span>
-      </button>
+      <div className="mt-auto pt-2">
+        <button
+          type="button"
+          onClick={tambahBaris}
+          className="inline-flex min-h-[38px] items-center gap-1.5 rounded border border-border-strong bg-surface px-3 py-1.5 text-xs font-semibold text-content hover:bg-surface-subtle"
+        >
+          <FontAwesomeIcon
+            icon={faPlus}
+            className="h-3 w-3 text-primary-text"
+            aria-hidden="true"
+          />
+          <span>{labelTambah}</span>
+        </button>
+      </div>
     </section>
   );
 }
@@ -458,8 +460,10 @@ export default function PanelStatistikAdmin() {
         onTutup={() => setNotifikasi(null)}
       />
 
+      {/* Baris 1 (2 Kolom): Ringkasan Angka Utama (Kiri) + Komposisi Gender (Kanan) */}
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-12 xl:items-stretch">
       {/* 1. Ringkasan Angka Utama */}
-      <section className="card-surface space-y-4 rounded-md p-5 sm:p-6">
+      <section className="card-surface flex h-full flex-col justify-between gap-4 rounded-md p-5 sm:p-6 xl:col-span-7">
         <h3 className="font-sans text-base font-bold text-content">
           1. Ringkasan Angka Utama (Beranda &amp; Kepala Statistik)
         </h3>
@@ -617,7 +621,7 @@ export default function PanelStatistikAdmin() {
       </section>
 
       {/* 2. Komposisi Jenis Kelamin */}
-      <section className="card-surface space-y-4 rounded-md p-5 sm:p-6">
+      <section className="card-surface flex h-full flex-col gap-4 rounded-md p-5 sm:p-6 xl:col-span-5">
         <h3 className="font-sans text-base font-bold text-content">
           2. Komposisi Jenis Kelamin (Grafik Donut)
         </h3>
@@ -669,7 +673,7 @@ export default function PanelStatistikAdmin() {
         </div>
 
         <div
-          className={`flex flex-col gap-2.5 rounded border p-3.5 text-xs sm:flex-row sm:items-center sm:justify-between ${
+          className={`mt-auto flex flex-col gap-2.5 rounded border p-3.5 text-xs sm:flex-row sm:items-center sm:justify-between ${
             selisihGender === 0
               ? 'border-status-success-border bg-status-success-bg text-status-success-text'
               : 'border-status-warning-border bg-status-warning-bg text-status-warning-text'
@@ -699,9 +703,12 @@ export default function PanelStatistikAdmin() {
           )}
         </div>
       </section>
+      </div>
 
+      {/* Baris 2 (2 Kolom): Sebaran Dusun (Kiri) + Struktur Kelompok Usia (Kanan) */}
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-2 xl:items-stretch">
       {/* 3. Sebaran Penduduk per Dusun */}
-      <section className="card-surface space-y-4 rounded-md p-5 sm:p-6">
+      <section className="card-surface flex h-full flex-col gap-4 rounded-md p-5 sm:p-6">
         <div>
           <h3 className="font-sans text-base font-bold text-content">
             3. Sebaran Penduduk, KK, &amp; RW per Dusun
@@ -817,49 +824,51 @@ export default function PanelStatistikAdmin() {
           ))}
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <button
-            type="button"
-            onClick={tambahDusun}
-            className="inline-flex min-h-[38px] items-center gap-1.5 rounded border border-border-strong bg-surface px-3 py-1.5 text-xs font-semibold text-content hover:bg-surface-subtle"
-          >
-            <FontAwesomeIcon
-              icon={faPlus}
-              className="h-3 w-3 text-primary-text"
-              aria-hidden="true"
-            />
-            <span>Tambah Dusun</span>
-          </button>
-
-          <p className="text-xs font-semibold text-content-muted">
-            Rekap dusun: {formatAngka(totalPendudukDusun)} jiwa &bull;{' '}
-            {formatAngka(totalKkDusun)} KK &bull; {formatAngka(totalRwDusun)} RW
-          </p>
-        </div>
-
-        {selisihPendudukDusun !== 0 && (
-          <div className="flex flex-col gap-2.5 rounded border border-status-warning-border bg-status-warning-bg p-3.5 text-xs text-status-warning-text sm:flex-row sm:items-center sm:justify-between">
-            <p className="font-medium">
-              Jumlah penduduk dari rincian dusun ({formatAngka(totalPendudukDusun)}{' '}
-              jiwa) berbeda{' '}
-              {selisihPendudukDusun > 0 ? '+' : ''}
-              {formatAngka(selisihPendudukDusun)} jiwa dari angka Total Penduduk
-              di atas.
-            </p>
+        <div className="mt-auto space-y-3 pt-2">
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <button
               type="button"
-              onClick={samakanDariDusun}
-              className="inline-flex min-h-[34px] shrink-0 items-center gap-1.5 self-start rounded border border-current bg-surface px-3 py-1 font-bold text-content hover:bg-surface-subtle sm:self-auto"
+              onClick={tambahDusun}
+              className="inline-flex min-h-[38px] items-center gap-1.5 rounded border border-border-strong bg-surface px-3 py-1.5 text-xs font-semibold text-content hover:bg-surface-subtle"
             >
               <FontAwesomeIcon
-                icon={faArrowsRotate}
+                icon={faPlus}
                 className="h-3 w-3 text-primary-text"
                 aria-hidden="true"
               />
-              <span>Samakan total penduduk dari rincian dusun</span>
+              <span>Tambah Dusun</span>
             </button>
+
+            <p className="text-xs font-semibold text-content-muted">
+              Rekap dusun: {formatAngka(totalPendudukDusun)} jiwa &bull;{' '}
+              {formatAngka(totalKkDusun)} KK &bull; {formatAngka(totalRwDusun)} RW
+            </p>
           </div>
-        )}
+
+          {selisihPendudukDusun !== 0 && (
+            <div className="flex flex-col gap-2.5 rounded border border-status-warning-border bg-status-warning-bg p-3.5 text-xs text-status-warning-text sm:flex-row sm:items-center sm:justify-between">
+              <p className="font-medium">
+                Jumlah penduduk dari rincian dusun ({formatAngka(totalPendudukDusun)}{' '}
+                jiwa) berbeda{' '}
+                {selisihPendudukDusun > 0 ? '+' : ''}
+                {formatAngka(selisihPendudukDusun)} jiwa dari angka Total Penduduk
+                di atas.
+              </p>
+              <button
+                type="button"
+                onClick={samakanDariDusun}
+                className="inline-flex min-h-[34px] shrink-0 items-center gap-1.5 self-start rounded border border-current bg-surface px-3 py-1 font-bold text-content hover:bg-surface-subtle sm:self-auto"
+              >
+                <FontAwesomeIcon
+                  icon={faArrowsRotate}
+                  className="h-3 w-3 text-primary-text"
+                  aria-hidden="true"
+                />
+                <span>Samakan total penduduk dari rincian dusun</span>
+              </button>
+            </div>
+          )}
+        </div>
       </section>
 
       {/* 4. Kelompok Usia */}
@@ -872,7 +881,10 @@ export default function PanelStatistikAdmin() {
         labelTambah="Tambah Kelompok Usia"
         placeholderLabel="Contoh: 0-14 Tahun"
       />
+      </div>
 
+      {/* Baris 3 (2 Kolom): Tingkat Pendidikan (Kiri) + Mata Pencaharian (Kanan) */}
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-2 xl:items-stretch">
       {/* 5. Tingkat Pendidikan */}
       <EditorRincianKategori
         judul="5. Tingkat Pendidikan"
@@ -894,6 +906,7 @@ export default function PanelStatistikAdmin() {
         labelTambah="Tambah Jenis Pekerjaan"
         placeholderLabel="Contoh: Petani & Pekebun"
       />
+      </div>
 
       <div className="flex justify-end border-t border-border-subtle pt-4">
         <button

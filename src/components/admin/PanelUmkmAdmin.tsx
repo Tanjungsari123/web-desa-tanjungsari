@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
   faArrowLeft,
@@ -9,11 +9,14 @@ import {
 } from '@fortawesome/free-solid-svg-icons';
 import type { KategoriUmkm, TitikPetaItem } from '../../lib/types';
 import { DAFTAR_KATEGORI_UMKM } from '../../lib/umkm';
+import { usePaginasi } from '../../lib/paginasi';
 import { getSupabaseClient, hapusSemuaCachePublik } from '../../lib/supabase';
 import {
   hapusFotoLamaMediaDesa,
   terjemahkanGalatAdmin,
 } from '../../lib/admin';
+import Pager from '../Pager';
+import CariAdminBar from './CariAdminBar';
 import InputDaftarTeks from './InputDaftarTeks';
 import {
   DialogKonfirmasiHapus,
@@ -58,6 +61,7 @@ const FORM_AWAL: Omit<BarisUmkmAdmin, 'id'> & { id: number | null } = {
 
 export default function PanelUmkmAdmin() {
   const [daftar, setDaftar] = useState<BarisUmkmAdmin[]>([]);
+  const [kataCari, setKataCari] = useState('');
   const [daftarTitikPeta, setDaftarTitikPeta] = useState<TitikPetaItem[]>([]);
   const [memuat, setMemuat] = useState(true);
   const [menyimpan, setMenyimpan] = useState(false);
@@ -128,6 +132,22 @@ export default function PanelUmkmAdmin() {
   useEffect(() => {
     void muatData();
   }, [muatData]);
+
+  const daftarTersaring = useMemo(() => {
+    const kueri = kataCari.trim().toLowerCase();
+    if (!kueri) return daftar;
+    return daftar.filter(
+      (item) =>
+        item.nama_produk.toLowerCase().includes(kueri) ||
+        item.kategori.toLowerCase().includes(kueri) ||
+        item.pelaku_usaha.toLowerCase().includes(kueri) ||
+        item.dusun.toLowerCase().includes(kueri) ||
+        item.kisaran_harga.toLowerCase().includes(kueri) ||
+        item.ringkasan.toLowerCase().includes(kueri),
+    );
+  }, [daftar, kataCari]);
+
+  const halaman = usePaginasi(daftarTersaring, kataCari);
 
   const bukaTambah = () => {
     setNotifikasi(null);
@@ -445,57 +465,66 @@ export default function PanelUmkmAdmin() {
             </div>
           </div>
 
-          <UnggahFotoAdmin
-            label="Foto Produk UMKM"
-            folder="umkm"
-            fotoUrl={form.foto_url}
-            onChange={(url) => setForm({ ...form, foto_url: url })}
-          />
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:items-stretch">
+            <div className="space-y-4">
+              <div>
+                <label
+                  htmlFor="ringkasan-umkm"
+                  className="block text-sm font-bold text-content"
+                >
+                  Ringkasan Singkat (Tampil di Kartu Katalog) *
+                </label>
+                <textarea
+                  id="ringkasan-umkm"
+                  required
+                  rows={3}
+                  value={form.ringkasan}
+                  onChange={(e) =>
+                    setForm({ ...form, ringkasan: e.target.value })
+                  }
+                  className="mt-1.5 w-full rounded border border-border-strong bg-surface p-3 text-sm text-content focus:border-primary"
+                />
+              </div>
 
-          <div>
-            <label
-              htmlFor="ringkasan-umkm"
-              className="block text-sm font-bold text-content"
-            >
-              Ringkasan Singkat (Tampil di Kartu Katalog) *
-            </label>
-            <textarea
-              id="ringkasan-umkm"
-              required
-              rows={2}
-              value={form.ringkasan}
-              onChange={(e) => setForm({ ...form, ringkasan: e.target.value })}
-              className="mt-1.5 w-full rounded border border-border-strong bg-surface p-3 text-sm text-content focus:border-primary"
-            />
+              <div>
+                <label
+                  htmlFor="deskripsi-umkm"
+                  className="block text-sm font-bold text-content"
+                >
+                  Deskripsi Lengkap Produk *
+                </label>
+                <textarea
+                  id="deskripsi-umkm"
+                  required
+                  rows={5}
+                  value={form.deskripsi_lengkap}
+                  onChange={(e) =>
+                    setForm({ ...form, deskripsi_lengkap: e.target.value })
+                  }
+                  className="mt-1.5 w-full rounded border border-border-strong bg-surface p-3 text-sm leading-relaxed text-content focus:border-primary"
+                />
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-5">
+              <UnggahFotoAdmin
+                label="Foto Produk UMKM"
+                folder="umkm"
+                fotoUrl={form.foto_url}
+                onChange={(url) => setForm({ ...form, foto_url: url })}
+              />
+
+              <InputDaftarTeks
+                label="Keunggulan Produk & Keterangan Pemesanan"
+                keterangan="Tambahkan poin keunggulan produk satu per satu."
+                nilai={form.keunggulan}
+                onChange={(keunggulan) => setForm({ ...form, keunggulan })}
+                placeholder="Contoh: Bahan baku alami tanpa pengawet"
+                labelTambah="Tambah keunggulan"
+                className="flex-1"
+              />
+            </div>
           </div>
-
-          <div>
-            <label
-              htmlFor="deskripsi-umkm"
-              className="block text-sm font-bold text-content"
-            >
-              Deskripsi Lengkap Produk *
-            </label>
-            <textarea
-              id="deskripsi-umkm"
-              required
-              rows={4}
-              value={form.deskripsi_lengkap}
-              onChange={(e) =>
-                setForm({ ...form, deskripsi_lengkap: e.target.value })
-              }
-              className="mt-1.5 w-full rounded border border-border-strong bg-surface p-3 text-sm leading-relaxed text-content focus:border-primary"
-            />
-          </div>
-
-          <InputDaftarTeks
-            label="Keunggulan Produk & Keterangan Pemesanan"
-            keterangan="Tambahkan poin keunggulan produk satu per satu."
-            nilai={form.keunggulan}
-            onChange={(keunggulan) => setForm({ ...form, keunggulan })}
-            placeholder="Contoh: Bahan baku alami tanpa pengawet"
-            labelTambah="Tambah keunggulan"
-          />
 
           <div className="flex flex-wrap items-center justify-end gap-3 border-t border-border-subtle pt-4">
             <button
@@ -561,12 +590,35 @@ export default function PanelUmkmAdmin() {
           Belum ada data produk UMKM.
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
-          {daftar.map((item) => (
-            <article
-              key={item.id}
-              className="card-surface flex flex-col justify-between gap-3 rounded-md p-4"
-            >
+        <div className="space-y-4">
+          <CariAdminBar
+            nilai={kataCari}
+            onChange={setKataCari}
+            placeholder="Cari nama produk, kategori, pelaku usaha, atau dusun..."
+            labelAria="Cari produk UMKM"
+            jumlahHasil={daftarTersaring.length}
+            jumlahTotal={daftar.length}
+            satuan="produk UMKM"
+          />
+
+          {daftarTersaring.length === 0 ? (
+            <div className="card-surface space-y-3 rounded-md p-8 text-center text-sm text-content-muted">
+              <p>Tidak ada produk UMKM yang cocok dengan pencarian Anda.</p>
+              <button
+                type="button"
+                onClick={() => setKataCari('')}
+                className="inline-flex min-h-[38px] items-center rounded border border-border-strong bg-surface px-4 py-1.5 text-xs font-semibold text-content hover:bg-surface-subtle"
+              >
+                Reset pencarian
+              </button>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
+              {halaman.item.map((item) => (
+                <article
+                  key={item.id}
+                  className="card-surface flex flex-col justify-between gap-3 rounded-md p-4"
+                >
               <div className="flex items-start gap-3.5">
                 {item.foto_url && (
                   <img
@@ -629,9 +681,22 @@ export default function PanelUmkmAdmin() {
                 </button>
               </div>
             </article>
-          ))}
+              ))}
+            </div>
+          )}
         </div>
       )}
+
+      <Pager
+        halaman={halaman.halaman}
+        totalHalaman={halaman.totalHalaman}
+        onUbahHalaman={halaman.setHalaman}
+        dari={halaman.dari}
+        sampai={halaman.sampai}
+        total={halaman.total}
+        labelItem="produk UMKM"
+        labelNavigasi="Navigasi halaman daftar produk UMKM"
+      />
 
       <DialogKonfirmasiHapus
         terbuka={targetHapus !== null}

@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
-  faArrowRight,
   faBars,
   faChevronDown,
   faMoon,
@@ -175,9 +174,9 @@ export default function Header() {
                   to={item.path!}
                   end={item.path === '/'}
                   className={({ isActive }) =>
-                    `relative inline-flex min-h-[44px] items-center rounded px-2.5 text-[15px] font-semibold transition-colors xl:px-3 ${
+                    `inline-flex min-h-[44px] items-center rounded px-2.5 text-[15px] font-semibold transition-colors xl:px-3 ${
                       isActive
-                        ? 'text-primary-text after:absolute after:inset-x-2.5 after:bottom-1 after:h-[2px] after:bg-primary'
+                        ? 'bg-primary text-primary-foreground'
                         : 'text-content-muted hover:bg-surface-subtle hover:text-content'
                     }`
                   }
@@ -201,9 +200,9 @@ export default function Header() {
                   }
                   aria-expanded={terbuka}
                   aria-haspopup="true"
-                  className={`relative inline-flex min-h-[44px] items-center gap-1.5 rounded px-2.5 text-[15px] font-semibold transition-colors xl:px-3 ${
+                  className={`inline-flex min-h-[44px] items-center gap-1.5 rounded px-2.5 text-[15px] font-semibold transition-colors xl:px-3 ${
                     grupAktif
-                      ? 'text-primary-text after:absolute after:inset-x-2.5 after:bottom-1 after:h-[2px] after:bg-primary'
+                      ? 'bg-primary text-primary-foreground'
                       : terbuka
                         ? 'bg-surface-subtle text-content'
                         : 'text-content-muted hover:bg-surface-subtle hover:text-content'
@@ -213,7 +212,13 @@ export default function Header() {
                   <FontAwesomeIcon
                     icon={faChevronDown}
                     className={`h-3 w-3 transition-transform duration-150 ${
-                      terbuka ? 'rotate-180 text-primary-text' : ''
+                      terbuka ? 'rotate-180' : ''
+                    } ${
+                      grupAktif
+                        ? 'text-primary-foreground'
+                        : terbuka
+                          ? 'text-primary-text'
+                          : ''
                     }`}
                     aria-hidden="true"
                   />
@@ -235,37 +240,27 @@ export default function Header() {
                           role="menuitem"
                           aria-current={aktif ? 'page' : undefined}
                           onClick={() => setDropdownDesktop(null)}
-                          className="group block rounded px-3 py-2.5 transition-colors hover:bg-surface-subtle"
+                          className={`block rounded px-3 py-2.5 transition-colors ${
+                            aktif
+                              ? 'bg-primary text-primary-foreground'
+                              : 'text-content hover:bg-surface-subtle'
+                          }`}
                         >
-                          <span className="flex items-center justify-between gap-2">
-                            <span
-                              className={`inline-flex items-center gap-2 text-sm font-bold leading-snug transition-colors ${
-                                aktif
-                                  ? 'text-primary-text'
-                                  : 'text-content group-hover:text-primary-text'
-                              }`}
-                            >
-                              {aktif && (
-                                <span
-                                  aria-hidden="true"
-                                  className="h-1.5 w-1.5 shrink-0 rounded-full bg-primary"
-                                />
-                              )}
-                              <span>{sub.label}</span>
-                            </span>
-
-                            {aktif && (
-                              <FontAwesomeIcon
-                                icon={faArrowRight}
-                                className="h-3 w-3 shrink-0 text-primary-text"
-                                aria-hidden="true"
-                              />
-                            )}
+                          <span
+                            className={`block text-sm font-bold leading-snug ${
+                              aktif
+                                ? 'text-primary-foreground'
+                                : 'text-content'
+                            }`}
+                          >
+                            {sub.label}
                           </span>
 
                           <span
-                            className={`mt-0.5 block text-xs text-content-muted ${
-                              aktif ? 'pl-3.5' : ''
+                            className={`mt-0.5 block text-xs ${
+                              aktif
+                                ? 'text-primary-foreground opacity-90'
+                                : 'text-content-muted'
                             }`}
                           >
                             {sub.deskripsi}
@@ -332,31 +327,14 @@ export default function Header() {
                       to={item.path!}
                       end={item.path === '/'}
                       className={({ isActive }) =>
-                        `flex min-h-[44px] items-center justify-between rounded px-2.5 text-[15px] font-semibold transition-colors hover:bg-surface-subtle ${
-                          isActive ? 'text-primary-text' : 'text-content'
+                        `flex min-h-[44px] items-center rounded px-2.5 text-[15px] font-semibold transition-colors ${
+                          isActive
+                            ? 'bg-primary text-primary-foreground'
+                            : 'text-content hover:bg-surface-subtle'
                         }`
                       }
                     >
-                      {({ isActive }) => (
-                        <>
-                          <span className="inline-flex items-center gap-2">
-                            {isActive && (
-                              <span
-                                aria-hidden="true"
-                                className="h-1.5 w-1.5 shrink-0 rounded-full bg-primary"
-                              />
-                            )}
-                            <span>{item.label}</span>
-                          </span>
-                          {isActive && (
-                            <FontAwesomeIcon
-                              icon={faArrowRight}
-                              className="h-3 w-3 text-primary-text"
-                              aria-hidden="true"
-                            />
-                          )}
-                        </>
-                      )}
+                      {item.label}
                     </NavLink>
                   </li>
                 );
@@ -375,15 +353,23 @@ export default function Header() {
                       setAkordeonMobile(terbuka ? '' : item.label)
                     }
                     aria-expanded={terbuka}
-                    className={`flex min-h-[44px] w-full items-center justify-between rounded px-2.5 text-left text-[15px] font-semibold transition-colors hover:bg-surface-subtle ${
-                      grupAktif ? 'text-primary-text' : 'text-content'
+                    className={`flex min-h-[44px] w-full items-center justify-between rounded px-2.5 text-left text-[15px] font-semibold transition-colors ${
+                      grupAktif
+                        ? 'bg-primary text-primary-foreground hover:bg-primary-hover'
+                        : 'text-content hover:bg-surface-subtle'
                     }`}
                   >
                     <span>{item.label}</span>
                     <FontAwesomeIcon
                       icon={faChevronDown}
-                      className={`h-3.5 w-3.5 text-content-muted transition-transform duration-150 ${
-                        terbuka ? 'rotate-180 text-primary-text' : ''
+                      className={`h-3.5 w-3.5 transition-transform duration-150 ${
+                        terbuka ? 'rotate-180' : ''
+                      } ${
+                        grupAktif
+                          ? 'text-primary-foreground'
+                          : terbuka
+                            ? 'text-primary-text'
+                            : 'text-content-muted'
                       }`}
                       aria-hidden="true"
                     />
@@ -399,34 +385,26 @@ export default function Header() {
                             <Link
                               to={sub.path}
                               aria-current={aktif ? 'page' : undefined}
-                              className="block min-h-[44px] rounded px-2.5 py-1.5 transition-colors hover:bg-surface-subtle"
+                              className={`block min-h-[44px] rounded px-2.5 py-1.5 transition-colors ${
+                                aktif
+                                  ? 'bg-primary text-primary-foreground'
+                                  : 'text-content hover:bg-surface-subtle'
+                              }`}
                             >
-                              <span className="flex items-center justify-between gap-2">
-                                <span
-                                  className={`inline-flex items-center gap-2 text-sm font-semibold ${
-                                    aktif ? 'text-primary-text' : 'text-content'
-                                  }`}
-                                >
-                                  {aktif && (
-                                    <span
-                                      aria-hidden="true"
-                                      className="h-1.5 w-1.5 shrink-0 rounded-full bg-primary"
-                                    />
-                                  )}
-                                  <span>{sub.label}</span>
-                                </span>
-
-                                {aktif && (
-                                  <FontAwesomeIcon
-                                    icon={faArrowRight}
-                                    className="h-3 w-3 shrink-0 text-primary-text"
-                                    aria-hidden="true"
-                                  />
-                                )}
+                              <span
+                                className={`block text-sm font-semibold ${
+                                  aktif
+                                    ? 'text-primary-foreground'
+                                    : 'text-content'
+                                }`}
+                              >
+                                {sub.label}
                               </span>
                               <span
-                                className={`block text-xs text-content-muted ${
-                                  aktif ? 'pl-3.5' : ''
+                                className={`block text-xs ${
+                                  aktif
+                                    ? 'text-primary-foreground opacity-90'
+                                    : 'text-content-muted'
                                 }`}
                               >
                                 {sub.deskripsi}

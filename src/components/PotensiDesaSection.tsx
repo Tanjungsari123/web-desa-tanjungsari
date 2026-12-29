@@ -12,7 +12,6 @@ const DAFTAR_POTENSI = [
     tujuan: '/umkm',
     foto: '/images/contoh/anyaman-tasikmalaya.webp',
     alt: 'Pengrajin menganyam bambu di Tasikmalaya',
-    label: 'Lihat katalog UMKM',
   },
   {
     kicker: 'Potensi Alam & Budaya',
@@ -22,7 +21,6 @@ const DAFTAR_POTENSI = [
     tujuan: '/wisata',
     foto: '/images/contoh/sawah-tasikmalaya.webp',
     alt: 'Hamparan sawah di Tasikmalaya',
-    label: 'Jelajahi wisata desa',
   },
 ];
 
@@ -47,7 +45,7 @@ export default function PotensiDesaSection() {
           <Link
             key={item.tujuan}
             to={item.tujuan}
-            className="card-surface group flex flex-row items-stretch overflow-hidden rounded-md transition-colors hover:border-border-strong sm:flex-col"
+            className="card-interaktif group flex flex-row items-stretch overflow-hidden rounded-md sm:flex-col"
           >
             <div className="w-28 shrink-0 p-2.5 pr-0 sm:w-full sm:p-3 sm:pb-0">
               <FotoDesa
@@ -63,7 +61,18 @@ export default function PotensiDesaSection() {
 
             <div className="flex min-w-0 flex-1 flex-col justify-between p-3.5 sm:p-5">
               <div>
-                <p className="kicker-editorial">{item.kicker}</p>
+                <div className="flex items-center justify-between gap-2">
+                  <p className="kicker-editorial">{item.kicker}</p>
+                  <span
+                    aria-hidden="true"
+                    className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded border border-border-subtle bg-surface-subtle text-primary-text transition-colors duration-200 group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground"
+                  >
+                    <FontAwesomeIcon
+                      icon={faArrowRight}
+                      className="h-3 w-3 transition-transform duration-200 group-hover:translate-x-0.5"
+                    />
+                  </span>
+                </div>
                 <h3 className="font-editorial mt-1 text-lg font-bold text-content transition-colors group-hover:text-primary-text sm:text-2xl">
                   {item.judul}
                 </h3>
@@ -71,14 +80,6 @@ export default function PotensiDesaSection() {
                   {item.deskripsi}
                 </p>
               </div>
-              <span className="mt-2.5 inline-flex items-center gap-2 text-xs font-bold text-primary-text sm:mt-4 sm:text-sm">
-                <span>{item.label}</span>
-                <FontAwesomeIcon
-                  icon={faArrowRight}
-                  className="h-3 w-3 transition-transform group-hover:translate-x-1"
-                  aria-hidden="true"
-                />
-              </span>
             </div>
           </Link>
         ))}
