@@ -12,9 +12,14 @@ update public.info_desa
 set terakhir_diperbarui = 'Juli 2025'
 where id = 1;
 
--- 2. Perbarui luas wilayah, ketinggian, dan batas administratif pada profil_desa
+-- 2. Perbarui sejarah, luas wilayah, ketinggian, dan batas administratif pada profil_desa
 update public.profil_desa
 set
+  sejarah = '[
+    "Desa Tanjungsari merupakan salah satu dari delapan desa di Kecamatan Sukaresik, Kabupaten Tasikmalaya, Jawa Barat, yang terbentuk sebagai hasil pemekaran wilayah Desa Tanjungkerta pada tahun 1980. Secara geografis, wilayah desa ini berada pada ketinggian sekitar 500 mdpl, berjarak kurang lebih 3,5 kilometer dari pusat pemerintahan Kecamatan Sukaresik, serta diapit oleh dua aliran sungai utama yakni Sungai Cikidang dan Sungai Citanduy.",
+    "Wilayah administratif Desa Tanjungsari terbagi ke dalam empat dusun—yakni Dusun Bojongsoban, Dusun Hegarsari, Dusun Cicalung, dan Dusun Mekarsari—yang saat ini mencakup 9 Rukun Warga (RW) dan 28 Rukun Tetangga (RT) dengan total 5.143 jiwa (1.546 KK) berdasarkan Profil Desa Juli 2025.",
+    "Kehidupan sosial ekonomi masyarakat bertumpu kuat pada sektor pertanian tanaman pangan yang didukung jaringan bendungan irigasi bersumber dari Sungai Cikidang hingga bermuara ke Sungai Citanduy. Semangat gotong royong dan kelembagaan warga telah mengakar lama, ditandai antara lain oleh berdirinya Kelompok Tani \"Sukarakatiga\" sejak tahun 1992, gerakan Dasawisma TP-PKK, serta Karang Taruna desa yang berdiri sejak tahun 2007."
+  ]'::jsonb,
   luas_hektare = 316.19,
   ketinggian_mdpl = 500,
   batas_administratif = '[
@@ -34,7 +39,7 @@ set
       "arah": "Selatan",
       "berbatasan_dengan": "Desa Sukaresik",
       "wilayah_induk": "Kecamatan Sukaresik, Kab. Tasikmalaya",
-      "penanda_batas": "Batas wilayah selatan di Kecamatan Sukaresik"
+      "penanda_batas": "Aliran Sungai Cikidang & batas Desa Sukaresik"
     },
     {
       "arah": "Barat",
@@ -91,7 +96,7 @@ set
   ]'::jsonb
 where id = 1;
 
--- 4. Perbarui nama Perangkat Desa yang tercantum di dokumen Profil Desa 2025
+-- 4. Perbarui nama Perangkat Desa yang tercantum di dokumen Profil Desa 2025 & nama 4 dusun
 update public.perangkat_desa
 set nama = 'Amas, S.E.'
 where id = 1 or kategori_jabatan = 'kepala_desa';
@@ -103,6 +108,50 @@ where id = 2 or lower(jabatan) = 'sekretaris desa';
 update public.perangkat_desa
 set nama = 'Hilman Aditya Nugraha'
 where id = 6 or lower(jabatan) = 'kasi pemerintahan';
+
+update public.perangkat_desa
+set
+  nama = '[Nama Kepala Dusun Bojongsoban]',
+  jabatan = 'Kepala Dusun Bojongsoban',
+  tupoksi = '[
+    "Membina ketenteraman, ketertiban, dan kerukunan warga di wilayah Dusun Bojongsoban bersama Ketua RT dan RW.",
+    "Mengawasi pelaksanaan pembangunan fisik maupun program kemasyarakatan di lingkungan Dusun Bojongsoban.",
+    "Menjembatani aspirasi, pendataan warga, serta pengantar pelayanan administrasi masyarakat Dusun Bojongsoban ke kantor desa."
+  ]'::jsonb
+where id = 9;
+
+update public.perangkat_desa
+set
+  nama = '[Nama Kepala Dusun Hegarsari]',
+  jabatan = 'Kepala Dusun Hegarsari',
+  tupoksi = '[
+    "Membina ketenteraman, ketertiban, dan kerukunan warga di wilayah Dusun Hegarsari bersama Ketua RT dan RW.",
+    "Mengawasi pelaksanaan pembangunan fisik maupun program kemasyarakatan di lingkungan Dusun Hegarsari.",
+    "Menjembatani aspirasi, pendataan warga, serta pengantar pelayanan administrasi masyarakat Dusun Hegarsari ke kantor desa."
+  ]'::jsonb
+where id = 10;
+
+update public.perangkat_desa
+set
+  nama = '[Nama Kepala Dusun Cicalung]',
+  jabatan = 'Kepala Dusun Cicalung',
+  tupoksi = '[
+    "Membina ketenteraman, ketertiban, dan kerukunan warga di wilayah Dusun Cicalung bersama Ketua RT dan RW.",
+    "Mengawasi pelaksanaan pembangunan fisik maupun program kemasyarakatan di lingkungan Dusun Cicalung.",
+    "Menjembatani aspirasi, pendataan warga, serta pengantar pelayanan administrasi masyarakat Dusun Cicalung ke kantor desa."
+  ]'::jsonb
+where id = 11;
+
+update public.perangkat_desa
+set
+  nama = '[Nama Kepala Dusun Mekarsari]',
+  jabatan = 'Kepala Dusun Mekarsari',
+  tupoksi = '[
+    "Membina ketenteraman, ketertiban, dan kerukunan warga di wilayah Dusun Mekarsari bersama Ketua RT dan RW.",
+    "Mengawasi pelaksanaan pembangunan fisik maupun program kemasyarakatan di lingkungan Dusun Mekarsari.",
+    "Menjembatani aspirasi, pendataan warga, serta pengantar pelayanan administrasi masyarakat Dusun Mekarsari ke kantor desa."
+  ]'::jsonb
+where id = 12;
 
 -- 5. Perbarui susunan pengurus BPD & rincian lembaga kemasyarakatan
 update public.lembaga_desa
@@ -123,11 +172,11 @@ set deskripsi = 'Wadah partisipasi warga (dibentuk berdasarkan SK Kepala Desa de
 where id = 2 or upper(singkatan) = 'LPM';
 
 update public.lembaga_desa
-set deskripsi = 'Gerakan kemasyarakatan yang dibentuk berdasarkan SK Kepala Desa dengan 15 orang pengurus (Pokja I s.d. Pokja IV) untuk memberdayakan keluarga di Desa Tanjungsari melalui 10 Program Pokok PKK, meliputi pendidikan keluarga, ketahanan pangan rumah tangga, kesehatan, dan kerajinan.'
+set deskripsi = 'Gerakan kemasyarakatan yang dibentuk berdasarkan SK Kepala Desa dengan 15 orang pengurus (Pokja I s.d. Pokja IV) melalui wadah Dasawisma di Dusun Bojongsoban, Hegarsari, Cicalung, dan Mekarsari untuk memberdayakan keluarga melalui 10 Program Pokok PKK, meliputi pendidikan keluarga, ketahanan pangan rumah tangga, kesehatan, dan kerajinan.'
 where id = 3 or upper(singkatan) = 'TP-PKK';
 
 update public.lembaga_desa
-set deskripsi = 'Organisasi sosial kepemudaan (dibentuk berdasarkan SK Kepala Desa dengan 15 orang pengurus) sebagai wadah pengembangan generasi muda desa di bidang olahraga, kesenian, kewirausahaan pemuda, dan aksi tanggap sosial kemasyarakatan.'
+set deskripsi = 'Organisasi sosial kepemudaan yang berdiri sejak tahun 2007 (dibentuk berdasarkan SK Kepala Desa dengan 15 orang pengurus) sebagai wadah pengembangan generasi muda desa di bidang olahraga, kesenian, kewirausahaan pemuda, dan aksi tanggap sosial kemasyarakatan.'
 where id = 4 or upper(singkatan) = 'KT';
 
 update public.lembaga_desa
@@ -142,10 +191,45 @@ set
 where id = 5 or upper(singkatan) = 'BUMDES';
 
 update public.lembaga_desa
-set deskripsi = 'Layanan kesehatan dasar berbasis masyarakat yang tersebar pada 8 unit Posyandu di Desa Tanjungsari (didukung 1 unit Puskesmas Pembantu) untuk pemantauan tumbuh kembang balita, kesehatan ibu hamil, serta pemeriksaan lansia.'
+set
+  deskripsi = 'Layanan kesehatan dasar berbasis masyarakat yang tersebar pada 8 unit Posyandu di Desa Tanjungsari (didukung 1 unit Puskesmas Pembantu) untuk pemantauan tumbuh kembang balita, kesehatan ibu hamil, serta pemeriksaan lansia.',
+  pengurus = jsonb_set(
+    pengurus,
+    '{3}',
+    '{"jabatan": "Kader Posyandu Tiap Dusun", "nama": "[Kader Posyandu Dusun Bojongsoban, Hegarsari, Cicalung, & Mekarsari]"}'::jsonb,
+    false
+  )
 where id = 6 or upper(singkatan) = 'POSYANDU';
 
--- 6. Perbarui keterangan jumlah fasilitas resmi pada titik_peta
+-- 6. Perbarui nama 4 dusun & keterangan jumlah fasilitas resmi pada titik_peta
+update public.titik_peta
+set
+  nama = 'Wilayah Dusun Bojongsoban',
+  dusun = 'Dusun Bojongsoban',
+  keterangan_lokasi = 'Wilayah kerja Kepala Dusun Bojongsoban'
+where id = 2;
+
+update public.titik_peta
+set
+  nama = 'Wilayah Dusun Hegarsari',
+  dusun = 'Dusun Hegarsari',
+  keterangan_lokasi = 'Wilayah kerja Kepala Dusun Hegarsari'
+where id = 3;
+
+update public.titik_peta
+set
+  nama = 'Wilayah Dusun Cicalung',
+  dusun = 'Dusun Cicalung',
+  keterangan_lokasi = 'Wilayah kerja Kepala Dusun Cicalung'
+where id = 4;
+
+update public.titik_peta
+set
+  nama = 'Wilayah Dusun Mekarsari',
+  dusun = 'Dusun Mekarsari',
+  keterangan_lokasi = 'Wilayah kerja Kepala Dusun Mekarsari'
+where id = 5;
+
 update public.titik_peta
 set
   nama = 'Puskesmas Pembantu & Posyandu Tanjungsari',

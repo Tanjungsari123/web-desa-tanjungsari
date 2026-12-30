@@ -124,14 +124,14 @@
   {
     "id": 9,
     "parent_id": 1,
-    "nama": "[Nama Kepala Dusun I]",
-    "jabatan": "Kepala Dusun I",
+    "nama": "[Nama Kepala Dusun Bojongsoban]",
+    "jabatan": "Kepala Dusun Bojongsoban",
     "kategori_jabatan": "kewilayahan",
     "masa_jabatan": "[Masa Jabatan Sesuai SK Pengangkatan]",
     "tupoksi": [
-      "Membina ketenteraman, ketertiban, dan kerukunan warga di wilayah Dusun I bersama Ketua RT dan RW.",
-      "Mengawasi pelaksanaan pembangunan fisik maupun program kemasyarakatan di lingkungan Dusun I.",
-      "Menjembatani aspirasi, pendataan warga, serta pengantar pelayanan administrasi masyarakat Dusun I ke kantor desa."
+      "Membina ketenteraman, ketertiban, dan kerukunan warga di wilayah Dusun Bojongsoban bersama Ketua RT dan RW.",
+      "Mengawasi pelaksanaan pembangunan fisik maupun program kemasyarakatan di lingkungan Dusun Bojongsoban.",
+      "Menjembatani aspirasi, pendataan warga, serta pengantar pelayanan administrasi masyarakat Dusun Bojongsoban ke kantor desa."
     ],
     "urutan": 9,
     "foto_url": null
@@ -139,14 +139,14 @@
   {
     "id": 10,
     "parent_id": 1,
-    "nama": "[Nama Kepala Dusun II]",
-    "jabatan": "Kepala Dusun II",
+    "nama": "[Nama Kepala Dusun Hegarsari]",
+    "jabatan": "Kepala Dusun Hegarsari",
     "kategori_jabatan": "kewilayahan",
     "masa_jabatan": "[Masa Jabatan Sesuai SK Pengangkatan]",
     "tupoksi": [
-      "Membina ketenteraman, ketertiban, dan kerukunan warga di wilayah Dusun II bersama Ketua RT dan RW.",
-      "Mengawasi pelaksanaan pembangunan fisik maupun program kemasyarakatan di lingkungan Dusun II.",
-      "Menjembatani aspirasi, pendataan warga, serta pengantar pelayanan administrasi masyarakat Dusun II ke kantor desa."
+      "Membina ketenteraman, ketertiban, dan kerukunan warga di wilayah Dusun Hegarsari bersama Ketua RT dan RW.",
+      "Mengawasi pelaksanaan pembangunan fisik maupun program kemasyarakatan di lingkungan Dusun Hegarsari.",
+      "Menjembatani aspirasi, pendataan warga, serta pengantar pelayanan administrasi masyarakat Dusun Hegarsari ke kantor desa."
     ],
     "urutan": 10,
     "foto_url": null
@@ -154,14 +154,14 @@
   {
     "id": 11,
     "parent_id": 1,
-    "nama": "[Nama Kepala Dusun III]",
-    "jabatan": "Kepala Dusun III",
+    "nama": "[Nama Kepala Dusun Cicalung]",
+    "jabatan": "Kepala Dusun Cicalung",
     "kategori_jabatan": "kewilayahan",
     "masa_jabatan": "[Masa Jabatan Sesuai SK Pengangkatan]",
     "tupoksi": [
-      "Membina ketenteraman, ketertiban, dan kerukunan warga di wilayah Dusun III bersama Ketua RT dan RW.",
-      "Mengawasi pelaksanaan pembangunan fisik maupun program kemasyarakatan di lingkungan Dusun III.",
-      "Menjembatani aspirasi, pendataan warga, serta pengantar pelayanan administrasi masyarakat Dusun III ke kantor desa."
+      "Membina ketenteraman, ketertiban, dan kerukunan warga di wilayah Dusun Cicalung bersama Ketua RT dan RW.",
+      "Mengawasi pelaksanaan pembangunan fisik maupun program kemasyarakatan di lingkungan Dusun Cicalung.",
+      "Menjembatani aspirasi, pendataan warga, serta pengantar pelayanan administrasi masyarakat Dusun Cicalung ke kantor desa."
     ],
     "urutan": 11,
     "foto_url": null
@@ -169,14 +169,14 @@
   {
     "id": 12,
     "parent_id": 1,
-    "nama": "[Nama Kepala Dusun IV]",
-    "jabatan": "Kepala Dusun IV",
+    "nama": "[Nama Kepala Dusun Mekarsari]",
+    "jabatan": "Kepala Dusun Mekarsari",
     "kategori_jabatan": "kewilayahan",
     "masa_jabatan": "[Masa Jabatan Sesuai SK Pengangkatan]",
     "tupoksi": [
-      "Membina ketenteraman, ketertiban, dan kerukunan warga di wilayah Dusun IV bersama Ketua RT dan RW.",
-      "Mengawasi pelaksanaan pembangunan fisik maupun program kemasyarakatan di lingkungan Dusun IV.",
-      "Menjembatani aspirasi, pendataan warga, serta pengantar pelayanan administrasi masyarakat Dusun IV ke kantor desa."
+      "Membina ketenteraman, ketertiban, dan kerukunan warga di wilayah Dusun Mekarsari bersama Ketua RT dan RW.",
+      "Mengawasi pelaksanaan pembangunan fisik maupun program kemasyarakatan di lingkungan Dusun Mekarsari.",
+      "Menjembatani aspirasi, pendataan warga, serta pengantar pelayanan administrasi masyarakat Dusun Mekarsari ke kantor desa."
     ],
     "urutan": 12,
     "foto_url": null

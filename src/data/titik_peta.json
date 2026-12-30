@@ -10,39 +10,39 @@
   },
   {
     "id": 2,
-    "nama": "Wilayah Permukiman Dusun I",
+    "nama": "Wilayah Dusun Bojongsoban",
     "kategori": "dusun",
-    "dusun": "Dusun I",
+    "dusun": "Dusun Bojongsoban",
     "koordinat": [-7.1434, 108.1912],
     "deskripsi": "Kawasan permukiman warga dan lahan pertanian bagian barat-utara Desa Tanjungsari.",
-    "keterangan_lokasi": "Wilayah kerja Kepala Dusun I"
+    "keterangan_lokasi": "Wilayah kerja Kepala Dusun Bojongsoban"
   },
   {
     "id": 3,
-    "nama": "Wilayah Permukiman Dusun II",
+    "nama": "Wilayah Dusun Hegarsari",
     "kategori": "dusun",
-    "dusun": "Dusun II",
+    "dusun": "Dusun Hegarsari",
     "koordinat": [-7.1438, 108.1982],
     "deskripsi": "Kawasan permukiman warga serta hamparan pesawahan irigasi di bagian timur-utara desa.",
-    "keterangan_lokasi": "Wilayah kerja Kepala Dusun II"
+    "keterangan_lokasi": "Wilayah kerja Kepala Dusun Hegarsari"
   },
   {
     "id": 4,
-    "nama": "Wilayah Permukiman Dusun III",
+    "nama": "Wilayah Dusun Cicalung",
     "kategori": "dusun",
-    "dusun": "Dusun III",
+    "dusun": "Dusun Cicalung",
     "koordinat": [-7.1510, 108.1904],
     "deskripsi": "Kawasan permukiman warga dan sentra kerajinan rumah tangga di bagian barat-selatan desa.",
-    "keterangan_lokasi": "Wilayah kerja Kepala Dusun III"
+    "keterangan_lokasi": "Wilayah kerja Kepala Dusun Cicalung"
   },
   {
     "id": 5,
-    "nama": "Wilayah Permukiman Dusun IV",
+    "nama": "Wilayah Dusun Mekarsari",
     "kategori": "dusun",
-    "dusun": "Dusun IV",
+    "dusun": "Dusun Mekarsari",
     "koordinat": [-7.1514, 108.1986],
     "deskripsi": "Kawasan permukiman warga bagian tenggara yang berdekatan dengan aliran Sungai Citanduy.",
-    "keterangan_lokasi": "Wilayah kerja Kepala Dusun IV"
+    "keterangan_lokasi": "Wilayah kerja Kepala Dusun Mekarsari"
   },
   {
     "id": 6,

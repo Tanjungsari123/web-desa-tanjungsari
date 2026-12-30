@@ -138,8 +138,8 @@ export function ambilInisialPerangkat(nama: string, jabatan: string): string {
       .trim()
       .toUpperCase();
     if (kodeDusun) {
-      const angkaDusun = PETA_ROMAWI_DUSUN[kodeDusun] ?? kodeDusun.slice(0, 2);
-      return `D${angkaDusun}`;
+      const kodeRingkas = PETA_ROMAWI_DUSUN[kodeDusun] ?? kodeDusun.slice(0, 1);
+      return `D${kodeRingkas}`;
     }
   }
 

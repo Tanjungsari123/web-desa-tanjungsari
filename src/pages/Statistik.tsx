@@ -460,9 +460,10 @@ export default function Statistik() {
                     />
                   ) : (
                     <div className="rounded border border-dashed border-border-strong bg-surface-subtle p-4 text-xs leading-relaxed text-content-muted sm:text-sm">
-                      Rincian sebaran jumlah penduduk, KK, dan RW per dusun (
-                      {statistik.jumlah_dusun} Dusun, {statistik.jumlah_rw} RW)
-                      belum tercantum dalam dokumen Profil Desa Juli 2025.
+                      Rincian sebaran jumlah penduduk, KK, dan RW per dusun
+                      (Dusun Bojongsoban, Hegarsari, Cicalung, dan Mekarsari;{' '}
+                      {statistik.jumlah_rw} RW) belum tercantum dalam dokumen
+                      Profil Desa Juli 2025.
                     </div>
                   )}
                 </div>
