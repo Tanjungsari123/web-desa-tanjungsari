@@ -69,6 +69,7 @@ export type KategoriJabatanPerangkat =
 
 export interface PerangkatDesaItem {
   id: number;
+  parent_id?: number | null;
   nama: string;
   jabatan: string;
   kategori_jabatan: KategoriJabatanPerangkat;

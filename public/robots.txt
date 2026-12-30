@@ -1,2 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /admin
+
+Sitemap: https://web-desa-tanjungsari.123kkntanjungsari.workers.dev/sitemap.xml

@@ -17,6 +17,8 @@ import {
 } from '../../lib/peta';
 import { getSupabaseClient, hapusSemuaCachePublik } from '../../lib/supabase';
 import { terjemahkanGalatAdmin } from '../../lib/admin';
+import { useSeleksiMassal } from '../../lib/seleksiMassal';
+import BilahSeleksiMassal, { CheckboxItemAdmin } from './BilahSeleksiMassal';
 import CariAdminBar from './CariAdminBar';
 import InputDaftarTeks from './InputDaftarTeks';
 import {
@@ -88,7 +90,7 @@ export default function PanelProfilPetaAdmin() {
     sejarah: [''],
     visi: '',
     misi: [''],
-    luas_hektare: 407.74,
+    luas_hektare: 316.19,
     ketinggian_mdpl: 500,
     catatan_wilayah: '',
     batas_administratif: buatBatasDefault(),
@@ -100,6 +102,8 @@ export default function PanelProfilPetaAdmin() {
   const [formTitik, setFormTitik] = useState(FORM_TITIK_AWAL);
   const [targetHapusTitik, setTargetHapusTitik] =
     useState<BarisTitikPetaAdmin | null>(null);
+  const [konfirmasiHapusMassalTitik, setKonfirmasiHapusMassalTitik] =
+    useState(false);
   const [menghapus, setMenghapus] = useState(false);
 
   const [notifikasi, setNotifikasi] = useState<PesanNotifikasiAdmin | null>(
@@ -154,7 +158,7 @@ export default function PanelProfilPetaAdmin() {
           sejarah: sejarahDb.length > 0 ? sejarahDb : [''],
           visi: String(p.visi ?? ''),
           misi: misiDb.length > 0 ? misiDb : [''],
-          luas_hektare: Number(p.luas_hektare ?? 407.74),
+          luas_hektare: Number(p.luas_hektare ?? 316.19),
           ketinggian_mdpl: Number(p.ketinggian_mdpl ?? 500),
           catatan_wilayah: catatanBersih,
           batas_administratif: batasLengkap,
@@ -199,6 +203,12 @@ export default function PanelProfilPetaAdmin() {
           .includes(kueri),
     );
   }, [daftarTitik, kataCariTitik]);
+
+  const seleksiTitik = useSeleksiMassal(
+    daftarTitik,
+    titikTersaring,
+    titikTersaring,
+  );
 
   // --- Operasi Profil & Batas Wilayah ---
   const ubahParagrafSejarah = (indeks: number, nilai: string) => {
@@ -330,6 +340,33 @@ export default function PanelProfilPetaAdmin() {
       setNotifikasi({ jenis: 'gagal', teks: terjemahkanGalatAdmin(err) });
     } finally {
       setMenyimpan(false);
+    }
+  };
+
+  const jalankanHapusMassalTitik = async () => {
+    if (seleksiTitik.jumlahTerpilih === 0) return;
+    setMenghapus(true);
+    try {
+      const daftarId = [...seleksiTitik.idTerpilih];
+      const client = await getSupabaseClient();
+      const { error } = await client
+        .from('titik_peta')
+        .delete()
+        .in('id', daftarId);
+      if (error) throw error;
+
+      hapusSemuaCachePublik();
+      setKonfirmasiHapusMassalTitik(false);
+      seleksiTitik.bersihkanSeleksi();
+      await muatSemua();
+      setNotifikasi({
+        jenis: 'berhasil',
+        teks: `${daftarId.length} titik lokasi peta berhasil dihapus secara permanen.`,
+      });
+    } catch (err) {
+      setNotifikasi({ jenis: 'gagal', teks: terjemahkanGalatAdmin(err) });
+    } finally {
+      setMenghapus(false);
     }
   };
 
@@ -666,6 +703,7 @@ export default function PanelProfilPetaAdmin() {
           onClick={() => {
             setSubTab('profil');
             setKataCariTitik('');
+            seleksiTitik.bersihkanSeleksi();
             setNotifikasi(null);
           }}
           className={`min-h-[40px] rounded border px-4 py-2 text-sm font-semibold transition-colors ${
@@ -944,15 +982,32 @@ export default function PanelProfilPetaAdmin() {
       ) : (
         <div className="space-y-4">
           {daftarTitik.length > 0 && (
-            <CariAdminBar
-              nilai={kataCariTitik}
-              onChange={setKataCariTitik}
-              placeholder="Cari nama lokasi, kategori, atau dusun..."
-              labelAria="Cari titik lokasi peta"
-              jumlahHasil={titikTersaring.length}
-              jumlahTotal={daftarTitik.length}
-              satuan="titik lokasi"
-            />
+            <>
+              <CariAdminBar
+                nilai={kataCariTitik}
+                onChange={setKataCariTitik}
+                placeholder="Cari nama lokasi, kategori, atau dusun..."
+                labelAria="Cari titik lokasi peta"
+                jumlahHasil={titikTersaring.length}
+                jumlahTotal={daftarTitik.length}
+                satuan="titik lokasi"
+              />
+
+              <BilahSeleksiMassal
+                jumlahTerpilih={seleksiTitik.jumlahTerpilih}
+                jumlahTampil={titikTersaring.length}
+                jumlahTersaring={titikTersaring.length}
+                satuan="titik lokasi"
+                semuaTampilTerpilih={seleksiTitik.semuaTampilTerpilih}
+                sebagianTampilTerpilih={seleksiTitik.sebagianTampilTerpilih}
+                semuaTersaringTerpilih={seleksiTitik.semuaTersaringTerpilih}
+                sedangMemproses={menghapus}
+                onToggleSemuaTampil={seleksiTitik.toggleSemuaTampil}
+                onPilihSemuaTersaring={seleksiTitik.pilihSemuaTersaring}
+                onBersihkanSeleksi={seleksiTitik.bersihkanSeleksi}
+                onHapusTerpilih={() => setKonfirmasiHapusMassalTitik(true)}
+              />
+            </>
           )}
 
           {titikTersaring.length === 0 && daftarTitik.length > 0 ? (
@@ -970,12 +1025,20 @@ export default function PanelProfilPetaAdmin() {
             <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
               {titikTersaring.map((item) => {
                 const infoKat = ambilInfoKategoriPeta(item.kategori);
+                const terpilih = seleksiTitik.apakahTerpilih(item.id);
                 return (
                   <article
                     key={item.id}
-                    className="card-surface flex flex-col justify-between gap-3 rounded-md p-4"
+                    className={`card-surface flex flex-col justify-between gap-3 rounded-md p-4 transition-colors ${
+                      terpilih ? 'border-primary ring-2 ring-primary/30' : ''
+                    }`}
                   >
                 <div className="flex items-start gap-3">
+                  <CheckboxItemAdmin
+                    checked={terpilih}
+                    onChange={() => seleksiTitik.toggleItem(item.id)}
+                    labelAria={`Pilih titik lokasi ${item.nama}`}
+                  />
                   <span
                     style={{ backgroundColor: infoKat.warnaPin }}
                     className="flex h-9 w-9 shrink-0 items-center justify-center rounded text-white"
@@ -1037,6 +1100,14 @@ export default function PanelProfilPetaAdmin() {
         sedangMenghapus={menghapus}
         onBatal={() => setTargetHapusTitik(null)}
         onKonfirmasi={() => void konfirmasiHapusTitik()}
+      />
+
+      <DialogKonfirmasiHapus
+        terbuka={konfirmasiHapusMassalTitik}
+        judulItem={`${seleksiTitik.jumlahTerpilih} titik lokasi peta terpilih`}
+        sedangMenghapus={menghapus}
+        onBatal={() => setKonfirmasiHapusMassalTitik(false)}
+        onKonfirmasi={() => void jalankanHapusMassalTitik()}
       />
     </div>
   );

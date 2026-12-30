@@ -18,10 +18,13 @@ import {
 import { usePaginasi } from '../../lib/paginasi';
 import { getSupabaseClient, hapusSemuaCachePublik } from '../../lib/supabase';
 import {
+  hapusBanyakFotoMediaDesa,
   hapusFotoLamaMediaDesa,
   terjemahkanGalatAdmin,
 } from '../../lib/admin';
+import { useSeleksiMassal } from '../../lib/seleksiMassal';
 import Pager from '../Pager';
+import BilahSeleksiMassal, { CheckboxItemAdmin } from './BilahSeleksiMassal';
 import CariAdminBar from './CariAdminBar';
 import EditorTeksBeritaAdmin from './EditorTeksBeritaAdmin';
 import {
@@ -62,6 +65,8 @@ export default function PanelBeritaAdmin() {
   const [form, setForm] = useState<FormBeritaState>(FORM_AWAL);
   const [kunciEditor, setKunciEditor] = useState<string>('baru-0');
   const [targetHapus, setTargetHapus] = useState<BeritaItem | null>(null);
+  const [konfirmasiHapusMassal, setKonfirmasiHapusMassal] = useState(false);
+  const [memprosesMassal, setMemprosesMassal] = useState(false);
   const [menghapus, setMenghapus] = useState(false);
   const [notifikasi, setNotifikasi] = useState<PesanNotifikasiAdmin | null>(
     null,
@@ -113,6 +118,7 @@ export default function PanelBeritaAdmin() {
   }, [daftar, kataCari]);
 
   const halaman = usePaginasi(daftarTersaring, kataCari);
+  const seleksi = useSeleksiMassal(daftar, halaman.item, daftarTersaring);
 
   const bukaTambah = () => {
     setNotifikasi(null);
@@ -208,6 +214,64 @@ export default function PanelBeritaAdmin() {
       });
     } catch (err) {
       setNotifikasi({ jenis: 'gagal', teks: terjemahkanGalatAdmin(err) });
+    }
+  };
+
+  const ubahStatusTerbitMassal = async (statusBaru: boolean) => {
+    if (seleksi.jumlahTerpilih === 0) return;
+    setMemprosesMassal(true);
+    setNotifikasi(null);
+    try {
+      const client = await getSupabaseClient();
+      const jumlah = seleksi.jumlahTerpilih;
+      const { error } = await client
+        .from('berita')
+        .update({ terbit: statusBaru })
+        .in('id', seleksi.idTerpilih);
+      if (error) throw error;
+
+      hapusSemuaCachePublik();
+      seleksi.bersihkanSeleksi();
+      await muatDaftar();
+      setNotifikasi({
+        jenis: 'berhasil',
+        teks: statusBaru
+          ? `${jumlah} berita terpilih berhasil diterbitkan ke halaman publik.`
+          : `${jumlah} berita terpilih berhasil disimpan sebagai draf.`,
+      });
+    } catch (err) {
+      setNotifikasi({ jenis: 'gagal', teks: terjemahkanGalatAdmin(err) });
+    } finally {
+      setMemprosesMassal(false);
+    }
+  };
+
+  const jalankanHapusMassal = async () => {
+    if (seleksi.jumlahTerpilih === 0) return;
+    setMenghapus(true);
+    try {
+      const daftarFoto = seleksi.itemTerpilih.map((b) => b.gambar_url);
+      const daftarId = [...seleksi.idTerpilih];
+      const client = await getSupabaseClient();
+      const { error } = await client
+        .from('berita')
+        .delete()
+        .in('id', daftarId);
+      if (error) throw error;
+
+      await hapusBanyakFotoMediaDesa(daftarFoto);
+      hapusSemuaCachePublik();
+      setKonfirmasiHapusMassal(false);
+      seleksi.bersihkanSeleksi();
+      await muatDaftar();
+      setNotifikasi({
+        jenis: 'berhasil',
+        teks: `${daftarId.length} berita berhasil dihapus secara permanen.`,
+      });
+    } catch (err) {
+      setNotifikasi({ jenis: 'gagal', teks: terjemahkanGalatAdmin(err) });
+    } finally {
+      setMenghapus(false);
     }
   };
 
@@ -431,6 +495,33 @@ export default function PanelBeritaAdmin() {
             satuan="berita"
           />
 
+          <BilahSeleksiMassal
+            jumlahTerpilih={seleksi.jumlahTerpilih}
+            jumlahTampil={halaman.item.length}
+            jumlahTersaring={daftarTersaring.length}
+            satuan="berita"
+            semuaTampilTerpilih={seleksi.semuaTampilTerpilih}
+            sebagianTampilTerpilih={seleksi.sebagianTampilTerpilih}
+            semuaTersaringTerpilih={seleksi.semuaTersaringTerpilih}
+            sedangMemproses={memprosesMassal || menghapus}
+            onToggleSemuaTampil={seleksi.toggleSemuaTampil}
+            onPilihSemuaTersaring={seleksi.pilihSemuaTersaring}
+            onBersihkanSeleksi={seleksi.bersihkanSeleksi}
+            onHapusTerpilih={() => setKonfirmasiHapusMassal(true)}
+            aksiTambahan={[
+              {
+                label: 'Terbitkan',
+                ikon: faEye,
+                onClick: () => void ubahStatusTerbitMassal(true),
+              },
+              {
+                label: 'Jadikan Draf',
+                ikon: faEyeSlash,
+                onClick: () => void ubahStatusTerbitMassal(false),
+              },
+            ]}
+          />
+
           {daftarTersaring.length === 0 ? (
             <div className="card-surface space-y-3 rounded-md p-8 text-center text-sm text-content-muted">
               <p>Tidak ada berita yang cocok dengan pencarian Anda.</p>
@@ -444,12 +535,22 @@ export default function PanelBeritaAdmin() {
             </div>
           ) : (
             <div className="space-y-3">
-              {halaman.item.map((item) => (
+              {halaman.item.map((item) => {
+                const terpilih = seleksi.apakahTerpilih(item.id);
+                return (
                 <article
                   key={item.id}
-                  className="card-surface flex flex-col justify-between gap-4 rounded-md p-4 sm:flex-row sm:items-center sm:p-5"
+                  className={`card-surface flex flex-col justify-between gap-4 rounded-md p-4 transition-colors sm:flex-row sm:items-center sm:p-5 ${
+                    terpilih ? 'border-primary ring-2 ring-primary/30' : ''
+                  }`}
                 >
                   <div className="flex min-w-0 items-start gap-3.5">
+                    <CheckboxItemAdmin
+                      checked={terpilih}
+                      onChange={() => seleksi.toggleItem(item.id)}
+                      labelAria={`Pilih berita ${item.judul}`}
+                      className="mt-0.5"
+                    />
                     {item.gambar_url && (
                       <img
                         src={item.gambar_url}
@@ -523,7 +624,8 @@ export default function PanelBeritaAdmin() {
                 </button>
               </div>
             </article>
-              ))}
+                );
+              })}
             </div>
           )}
         </div>
@@ -546,6 +648,14 @@ export default function PanelBeritaAdmin() {
         sedangMenghapus={menghapus}
         onBatal={() => setTargetHapus(null)}
         onKonfirmasi={() => void konfirmasiHapus()}
+      />
+
+      <DialogKonfirmasiHapus
+        terbuka={konfirmasiHapusMassal}
+        judulItem={`${seleksi.jumlahTerpilih} berita & pengumuman terpilih`}
+        sedangMenghapus={menghapus}
+        onBatal={() => setKonfirmasiHapusMassal(false)}
+        onKonfirmasi={() => void jalankanHapusMassal()}
       />
     </div>
   );

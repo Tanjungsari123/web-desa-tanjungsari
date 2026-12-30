@@ -1,130 +1,150 @@
 {
-  "jumlah_penduduk": 5420,
-  "jumlah_kk": 1677,
+  "jumlah_penduduk": 5143,
+  "jumlah_kk": 1546,
   "jumlah_dusun": 4,
-  "jumlah_rw": 8,
-  "luas_wilayah_ha": 407.74,
-  "terakhir_diperbarui": "Data Agregat Desa",
-  "keterangan": "Rekapitulasi data agregat kependudukan Pemerintah Desa Tanjungsari.",
+  "jumlah_rw": 9,
+  "luas_wilayah_ha": 316.19,
+  "terakhir_diperbarui": "Juli 2025",
+  "keterangan": "Sumber: Dokumen Daftar Isian Potensi Desa dan Kelurahan (Prodeskel) Desa Tanjungsari Bulan Juli Tahun 2025 (Kode PUM 3206392005; cakupan 4 Dusun, 9 RW, dan 28 RT).",
   "gender": {
-    "laki_laki": 2742,
-    "perempuan": 2678
+    "laki_laki": 2641,
+    "perempuan": 2502
   },
   "kelompok_usia": [
     {
       "label": "0 - 14 Thn",
-      "jumlah": 1264,
-      "keterangan": "Usia anak-anak dan pelajar pendidikan dasar"
+      "jumlah": 1090,
+      "keterangan": "Usia anak-anak dan pelajar pendidikan dasar (0-12 bulan s.d. 14 tahun)"
     },
     {
       "label": "15 - 24 Thn",
-      "jumlah": 918,
+      "jumlah": 821,
       "keterangan": "Usia remaja, pemuda, dan pendidikan menengah/tinggi"
     },
     {
       "label": "25 - 44 Thn",
-      "jumlah": 1642,
+      "jumlah": 1256,
       "keterangan": "Kelompok usia produktif dewasa muda"
     },
     {
       "label": "45 - 64 Thn",
-      "jumlah": 1116,
+      "jumlah": 969,
       "keterangan": "Kelompok usia produktif dewasa madya"
     },
     {
       "label": "65+ Thn",
-      "jumlah": 480,
-      "keterangan": "Warga lanjut usia (sasaran layanan Posyandu Lansia)"
+      "jumlah": 460,
+      "keterangan": "Warga lanjut usia (65 tahun hingga di atas 75 tahun)"
     }
   ],
-  "sebaran_dusun": [
-    {
-      "dusun": "Dusun I",
-      "penduduk": 1485,
-      "kk": 462,
-      "rw": 2
-    },
-    {
-      "dusun": "Dusun II",
-      "penduduk": 1390,
-      "kk": 431,
-      "rw": 2
-    },
-    {
-      "dusun": "Dusun III",
-      "penduduk": 1315,
-      "kk": 405,
-      "rw": 2
-    },
-    {
-      "dusun": "Dusun IV",
-      "penduduk": 1230,
-      "kk": 379,
-      "rw": 2
-    }
-  ],
+  "sebaran_dusun": [],
   "tingkat_pendidikan": [
     {
-      "label": "Belum / Tidak Sekolah",
-      "jumlah": 785,
-      "keterangan": "Termasuk usia balita dan anak pra-sekolah"
+      "label": "Tidak Tamat SLTP (Usia 18-56)",
+      "jumlah": 1971,
+      "keterangan": "Warga usia 18-56 tahun tidak tamat SLTP (L: 1.056, P: 915)"
     },
     {
-      "label": "SD / Sederajat",
-      "jumlah": 1640,
-      "keterangan": "Tamat atau sedang menempuh pendidikan dasar"
+      "label": "Sedang Sekolah (Usia 7-18)",
+      "jumlah": 922,
+      "keterangan": "Anak & remaja usia 7-18 tahun yang sedang menempuh sekolah (L: 442, P: 480)"
     },
     {
-      "label": "SMP / Sederajat",
-      "jumlah": 1395,
-      "keterangan": "Tamat pendidikan menengah pertama / MTs"
+      "label": "Tidak Tamat SLTA (Usia 18-56)",
+      "jumlah": 460,
+      "keterangan": "Warga usia 18-56 tahun tidak tamat SLTA (L: 243, P: 217)"
     },
     {
-      "label": "SMA / SMK / Sederajat",
-      "jumlah": 1265,
-      "keterangan": "Tamat pendidikan menengah atas / kejuruan / MA"
+      "label": "Tamat SD / Sederajat",
+      "jumlah": 292,
+      "keterangan": "Tamat pendidikan dasar SD/MI sederajat (L: 198, P: 94)"
     },
     {
-      "label": "Diploma & Sarjana",
-      "jumlah": 335,
-      "keterangan": "Lulusan perguruan tinggi (D1 hingga S1/S2)"
+      "label": "Belum TK & Tidak Sekolah",
+      "jumlah": 142,
+      "keterangan": "Usia 3-6 thn belum masuk TK (127 jiwa) & usia 18-56 thn tidak pernah sekolah (15 jiwa)"
+    },
+    {
+      "label": "Tidak Tamat SD (Usia 18-56)",
+      "jumlah": 124,
+      "keterangan": "Warga usia 18-56 tahun tidak tamat SD (L: 56, P: 68)"
+    },
+    {
+      "label": "Sedang TK / Play Group",
+      "jumlah": 102,
+      "keterangan": "Anak usia 3-6 tahun yang sedang TK/RA/Play Group (L: 54, P: 48)"
+    },
+    {
+      "label": "Tamat Diploma (D-1 & D-2)",
+      "jumlah": 53,
+      "keterangan": "Lulusan D-1 (15 jiwa) dan D-2 (38 jiwa)"
+    },
+    {
+      "label": "Tamat SMA / Sederajat",
+      "jumlah": 23,
+      "keterangan": "Tamat pendidikan menengah atas SMA/MA sederajat (L: 15, P: 8)"
+    },
+    {
+      "label": "Tamat SMP / Sederajat",
+      "jumlah": 18,
+      "keterangan": "Tamat pendidikan menengah pertama SMP/MTs sederajat (L: 11, P: 7)"
     }
   ],
   "pekerjaan_utama": [
     {
-      "label": "Petani & Pekebun",
-      "jumlah": 1490,
-      "keterangan": "Penggarap sawah padi dan kebun tanaman pangan"
+      "label": "Buruh Tani",
+      "jumlah": 1129,
+      "keterangan": "Pekerja sektor pertanian tanaman pangan (L: 1.073, P: 56)"
     },
     {
-      "label": "Pelajar & Belum Bekerja",
-      "jumlah": 1700,
-      "keterangan": "Anak usia sekolah, mahasiswa, dan tanggungan keluarga"
+      "label": "Petani",
+      "jumlah": 842,
+      "keterangan": "Petani penggarap sawah dan lahan kebun desa (L: 561, P: 281)"
     },
     {
-      "label": "Buruh Tani & Harian",
-      "jumlah": 640,
-      "keterangan": "Pekerja harian sektor pertanian dan bangunan desa"
+      "label": "Pegawai Negeri Sipil (PNS)",
+      "jumlah": 67,
+      "keterangan": "Aparatur Sipil Negara (L: 35, P: 32)"
     },
     {
-      "label": "Pedagang & Pelaku UMKM",
-      "jumlah": 585,
-      "keterangan": "Usaha warung, kuliner olahan, dan niaga hasil desa"
+      "label": "Pedagang Keliling",
+      "jumlah": 29,
+      "keterangan": "Pelaku usaha perdagangan keliling warga (L: 17, P: 12)"
     },
     {
-      "label": "Karyawan Swasta & Jasa",
-      "jumlah": 495,
-      "keterangan": "Pekerja sektor usaha swasta, transportasi, dan jasa"
+      "label": "Pembantu Rumah Tangga",
+      "jumlah": 19,
+      "keterangan": "Pekerja jasa rumah tangga (P: 19)"
     },
     {
-      "label": "Pengrajin Rumah Tangga",
-      "jumlah": 345,
-      "keterangan": "Pengrajin anyaman bambu dan kerajinan lokal"
+      "label": "Pengusaha Kecil",
+      "jumlah": 15,
+      "keterangan": "Pelaku usaha mikro dan kecil di desa (L: 15)"
     },
     {
-      "label": "ASN, Guru, & Perangkat",
-      "jumlah": 165,
-      "keterangan": "Pendidik, tenaga kesehatan, aparatur sipil, dan perangkat desa"
+      "label": "Peternak",
+      "jumlah": 11,
+      "keterangan": "Pemilik usaha ternak sapi, kambing, domba, dan unggas (L: 11)"
+    },
+    {
+      "label": "TNI, POLRI & Pensiunan",
+      "jumlah": 11,
+      "keterangan": "Anggota TNI (4), POLRI (2), serta Pensiunan TNI/POLRI (5)"
+    },
+    {
+      "label": "Karyawan Perusahaan Swasta",
+      "jumlah": 9,
+      "keterangan": "Pekerja sektor perusahaan swasta (L: 5, P: 4)"
+    },
+    {
+      "label": "Bidan Swasta & Dukun Terlatih",
+      "jumlah": 7,
+      "keterangan": "Tenaga bidan swasta (5) dan dukun kampung terlatih (2)"
+    },
+    {
+      "label": "Pengrajin Industri Rumah Tangga",
+      "jumlah": 5,
+      "keterangan": "Pelaku usaha kerajinan dan industri rumah tangga (L: 5)"
     }
   ]
 }

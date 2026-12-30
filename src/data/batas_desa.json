@@ -1,35 +1,35 @@
 {
-  "luas_hektare": 407.74,
+  "luas_hektare": 316.19,
   "ketinggian_mdpl": 500,
   "jumlah_dusun": 4,
-  "jumlah_rw": 8,
+  "jumlah_rw": 9,
   "pusat_peta": [-7.1365, 108.2035],
   "zoom_default": 15,
   "catatan_data": "",
   "batas_administratif": [
     {
       "arah": "Utara",
-      "berbatasan_dengan": "Desa Puteran / Desa Tanjungkerta",
+      "berbatasan_dengan": "Desa Puteran",
       "wilayah_induk": "Kecamatan Pagerageung, Kab. Tasikmalaya",
-      "penanda_batas": "Jalur punggungan lahan pertanian & patok batas desa"
+      "penanda_batas": "Batas wilayah utara dengan Kecamatan Pagerageung"
     },
     {
       "arah": "Timur",
-      "berbatasan_dengan": "Wilayah Kecamatan Panumbangan",
+      "berbatasan_dengan": "Sungai Citanduy",
       "wilayah_induk": "Kabupaten Ciamis",
       "penanda_batas": "Aliran Sungai Citanduy"
     },
     {
       "arah": "Selatan",
-      "berbatasan_dengan": "Desa di Wilayah Kecamatan Sukaresik",
+      "berbatasan_dengan": "Desa Sukaresik",
       "wilayah_induk": "Kecamatan Sukaresik, Kab. Tasikmalaya",
-      "penanda_batas": "Aliran Sungai Cikidang & jaringan irigasi"
+      "penanda_batas": "Batas wilayah selatan di Kecamatan Sukaresik"
     },
     {
       "arah": "Barat",
-      "berbatasan_dengan": "Desa Sukamaju / Desa Sukapancar",
-      "wilayah_induk": "Kecamatan Pagerageung, Kab. Tasikmalaya",
-      "penanda_batas": "Hamparan pesawahan barat & jalan penghubung desa"
+      "berbatasan_dengan": "Desa Sukapancar",
+      "wilayah_induk": "Kecamatan Sukaresik, Kab. Tasikmalaya",
+      "penanda_batas": "Batas wilayah barat di Kecamatan Sukaresik"
     }
   ],
   "geojson_batas": {

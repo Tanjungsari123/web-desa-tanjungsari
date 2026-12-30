@@ -67,9 +67,7 @@ export async function getPerangkatDesa(): Promise<PerangkatDesaItem[]> {
     async (client) => {
       const { data, error } = await client
         .from('perangkat_desa')
-        .select(
-          'id, nama, jabatan, kategori_jabatan, masa_jabatan, tupoksi, urutan, foto_url',
-        )
+        .select('*')
         .order('urutan', { ascending: true });
 
       if (error) {
@@ -78,6 +76,12 @@ export async function getPerangkatDesa(): Promise<PerangkatDesaItem[]> {
 
       return (data ?? []).map((baris) => ({
         id: Number(baris.id),
+        parent_id:
+          'parent_id' in baris
+            ? baris.parent_id !== null && baris.parent_id !== undefined
+              ? Number(baris.parent_id)
+              : null
+            : undefined,
         nama: String(baris.nama ?? ''),
         jabatan: String(baris.jabatan ?? ''),
         kategori_jabatan: baris.kategori_jabatan as KategoriJabatanPerangkat,

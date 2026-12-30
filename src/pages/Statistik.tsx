@@ -67,12 +67,14 @@ export default function Statistik() {
 
   const dataDusun: ButirDataGrafik[] = useMemo(() => {
     if (!statistik?.sebaran_dusun) return [];
-    return statistik.sebaran_dusun.map((d) => ({
-      label: d.dusun,
-      jumlah: d.penduduk,
-      subLabel: `${d.kk} KK`,
-      keterangan: `${d.kk.toLocaleString('id-ID')} Kepala Keluarga di ${d.rw} RW`,
-    }));
+    return statistik.sebaran_dusun
+      .filter((d) => d.penduduk > 0 || d.kk > 0)
+      .map((d) => ({
+        label: d.dusun,
+        jumlah: d.penduduk,
+        subLabel: `${d.kk} KK`,
+        keterangan: `${d.kk.toLocaleString('id-ID')} Kepala Keluarga di ${d.rw} RW`,
+      }));
   }, [statistik]);
 
   const dataPendidikan: ButirDataGrafik[] = useMemo(() => {
@@ -93,6 +95,23 @@ export default function Statistik() {
     }));
   }, [statistik]);
 
+  const totalTerdataUsia = useMemo(
+    () => dataUsia.reduce((sum, item) => sum + item.jumlah, 0),
+    [dataUsia],
+  );
+  const totalTerdataDusun = useMemo(
+    () => dataDusun.reduce((sum, item) => sum + item.jumlah, 0),
+    [dataDusun],
+  );
+  const totalTerdataPendidikan = useMemo(
+    () => dataPendidikan.reduce((sum, item) => sum + item.jumlah, 0),
+    [dataPendidikan],
+  );
+  const totalTerdataPekerjaan = useMemo(
+    () => dataPekerjaan.reduce((sum, item) => sum + item.jumlah, 0),
+    [dataPekerjaan],
+  );
+
   const analisisTurunan = useMemo(() => {
     if (!statistik) return null;
 
@@ -104,7 +123,7 @@ export default function Statistik() {
           )
         : '0';
 
-    const luasHa = statistik.luas_wilayah_ha ?? 407.74;
+    const luasHa = statistik.luas_wilayah_ha ?? 316.19;
     const kepadatanPerHa =
       luasHa > 0
         ? (statistik.jumlah_penduduk / luasHa).toLocaleString('id-ID', {
@@ -117,10 +136,10 @@ export default function Statistik() {
       .filter((u) => /^(15|25|45)/.test(u.label))
       .reduce((sum, u) => sum + u.jumlah, 0);
 
-    const persenProduktif = hitungPersen(
-      jumlahUsiaProduktif,
-      statistik.jumlah_penduduk,
-    );
+    const acuanUsia =
+      totalTerdataUsia > 0 ? totalTerdataUsia : statistik.jumlah_penduduk;
+
+    const persenProduktif = hitungPersen(jumlahUsiaProduktif, acuanUsia);
 
     return {
       rataAnggotaKk,
@@ -129,7 +148,7 @@ export default function Statistik() {
       jumlahUsiaProduktif,
       persenProduktif,
     };
-  }, [statistik]);
+  }, [statistik, totalTerdataUsia]);
 
   return (
     <div>
@@ -389,13 +408,20 @@ export default function Statistik() {
                     </h2>
                     <p className="mt-1 text-xs text-content-muted sm:text-sm">
                       Sebaran warga dari usia anak-anak, pemuda, usia produktif,
-                      hingga lansia.
+                      hingga lansia
+                      {totalTerdataUsia > 0
+                        ? ` (${totalTerdataUsia.toLocaleString('id-ID')} jiwa terdata).`
+                        : '.'}
                     </p>
                   </div>
 
                   <GrafikBatangVertikal
                     data={dataUsia}
-                    totalAcuan={statistik.jumlah_penduduk}
+                    totalAcuan={
+                      totalTerdataUsia > 0
+                        ? totalTerdataUsia
+                        : statistik.jumlah_penduduk
+                    }
                   />
                 </div>
               </article>
@@ -423,10 +449,22 @@ export default function Statistik() {
                     </p>
                   </div>
 
-                  <GrafikBatangVertikal
-                    data={dataDusun}
-                    totalAcuan={statistik.jumlah_penduduk}
-                  />
+                  {dataDusun.length > 0 ? (
+                    <GrafikBatangVertikal
+                      data={dataDusun}
+                      totalAcuan={
+                        totalTerdataDusun > 0
+                          ? totalTerdataDusun
+                          : statistik.jumlah_penduduk
+                      }
+                    />
+                  ) : (
+                    <div className="rounded border border-dashed border-border-strong bg-surface-subtle p-4 text-xs leading-relaxed text-content-muted sm:text-sm">
+                      Rincian sebaran jumlah penduduk, KK, dan RW per dusun (
+                      {statistik.jumlah_dusun} Dusun, {statistik.jumlah_rw} RW)
+                      belum tercantum dalam dokumen Profil Desa Juli 2025.
+                    </div>
+                  )}
                 </div>
               </article>
 
@@ -449,13 +487,20 @@ export default function Statistik() {
                     </h2>
                     <p className="mt-1 text-xs text-content-muted sm:text-sm">
                       Komposisi latar belakang pendidikan masyarakat Desa
-                      Tanjungsari.
+                      Tanjungsari
+                      {totalTerdataPendidikan > 0
+                        ? ` (${totalTerdataPendidikan.toLocaleString('id-ID')} jiwa terdata).`
+                        : '.'}
                     </p>
                   </div>
 
                   <GrafikBatangHorizontal
                     data={dataPendidikan}
-                    totalAcuan={statistik.jumlah_penduduk}
+                    totalAcuan={
+                      totalTerdataPendidikan > 0
+                        ? totalTerdataPendidikan
+                        : statistik.jumlah_penduduk
+                    }
                   />
                 </div>
               </article>
@@ -477,14 +522,21 @@ export default function Statistik() {
                     <span>Mata Pencaharian &amp; Aktivitas Utama</span>
                   </h2>
                   <p className="mt-1 text-xs text-content-muted sm:text-sm">
-                    Sebaran bidang pekerjaan warga Desa Tanjungsari diurutkan
-                    dari proporsi terbesar.
+                    Sebaran bidang pekerjaan pokok warga Desa Tanjungsari
+                    diurutkan dari proporsi terbesar
+                    {totalTerdataPekerjaan > 0
+                      ? ` (${totalTerdataPekerjaan.toLocaleString('id-ID')} warga tercatat bermata pencaharian).`
+                      : '.'}
                   </p>
                 </div>
 
                 <GrafikBatangHorizontal
                   data={dataPekerjaan}
-                  totalAcuan={statistik.jumlah_penduduk}
+                  totalAcuan={
+                    totalTerdataPekerjaan > 0
+                      ? totalTerdataPekerjaan
+                      : statistik.jumlah_penduduk
+                  }
                   duaKolomDesktop={true}
                 />
               </article>

@@ -228,16 +228,37 @@ export function ekstrakPathMediaDesa(url?: string | null): string | null {
 export async function hapusFotoLamaMediaDesa(
   urlFotoLama?: string | null,
 ): Promise<void> {
-  const pathObjek = ekstrakPathMediaDesa(urlFotoLama);
-  if (!pathObjek || !apakahSupabaseAktif()) {
+  await hapusBanyakFotoMediaDesa([urlFotoLama]);
+}
+
+/**
+ * Menghapus banyak file foto sekaligus dari bucket `media-desa` dalam satu
+ * permintaan batch (mengabaikan foto contoh statis lokal).
+ */
+export async function hapusBanyakFotoMediaDesa(
+  daftarUrl: Array<string | null | undefined>,
+): Promise<void> {
+  if (!apakahSupabaseAktif() || daftarUrl.length === 0) {
+    return;
+  }
+
+  const daftarPath = Array.from(
+    new Set(
+      daftarUrl
+        .map((url) => ekstrakPathMediaDesa(url))
+        .filter((p): p is string => Boolean(p)),
+    ),
+  );
+
+  if (daftarPath.length === 0) {
     return;
   }
 
   try {
     const client = await getSupabaseClient();
-    await client.storage.from(BUCKET_MEDIA_DESA).remove([pathObjek]);
+    await client.storage.from(BUCKET_MEDIA_DESA).remove(daftarPath);
   } catch {
-    // Jangan gagalkan penyimpanan data utama apabila penghapusan file lama terkendala
+    // Jangan gagalkan penyimpanan/penghapusan data utama apabila penghapusan file lama terkendala
   }
 }
 

@@ -1,7 +1,8 @@
 [
   {
     "id": 1,
-    "nama": "[Nama Kepala Desa]",
+    "parent_id": null,
+    "nama": "Amas, S.E.",
     "jabatan": "Kepala Desa",
     "kategori_jabatan": "kepala_desa",
     "masa_jabatan": "[Periode Masa Jabatan Kepala Desa]",
@@ -16,7 +17,8 @@
   },
   {
     "id": 2,
-    "nama": "[Nama Sekretaris Desa]",
+    "parent_id": 1,
+    "nama": "Jamaludin, S.E.",
     "jabatan": "Sekretaris Desa",
     "kategori_jabatan": "sekretariat",
     "masa_jabatan": "[Masa Jabatan Sesuai SK Pengangkatan]",
@@ -31,6 +33,7 @@
   },
   {
     "id": 3,
+    "parent_id": 2,
     "nama": "[Nama Kaur Tata Usaha & Umum]",
     "jabatan": "Kaur Tata Usaha & Umum",
     "kategori_jabatan": "sekretariat",
@@ -45,6 +48,7 @@
   },
   {
     "id": 4,
+    "parent_id": 2,
     "nama": "[Nama Kaur Keuangan]",
     "jabatan": "Kaur Keuangan",
     "kategori_jabatan": "sekretariat",
@@ -59,6 +63,7 @@
   },
   {
     "id": 5,
+    "parent_id": 2,
     "nama": "[Nama Kaur Perencanaan]",
     "jabatan": "Kaur Perencanaan",
     "kategori_jabatan": "sekretariat",
@@ -73,7 +78,8 @@
   },
   {
     "id": 6,
-    "nama": "[Nama Kasi Pemerintahan]",
+    "parent_id": 1,
+    "nama": "Hilman Aditya Nugraha",
     "jabatan": "Kasi Pemerintahan",
     "kategori_jabatan": "pelaksana_teknis",
     "masa_jabatan": "[Masa Jabatan Sesuai SK Pengangkatan]",
@@ -87,6 +93,7 @@
   },
   {
     "id": 7,
+    "parent_id": 1,
     "nama": "[Nama Kasi Kesejahteraan]",
     "jabatan": "Kasi Kesejahteraan",
     "kategori_jabatan": "pelaksana_teknis",
@@ -101,6 +108,7 @@
   },
   {
     "id": 8,
+    "parent_id": 1,
     "nama": "[Nama Kasi Pelayanan]",
     "jabatan": "Kasi Pelayanan",
     "kategori_jabatan": "pelaksana_teknis",
@@ -115,6 +123,7 @@
   },
   {
     "id": 9,
+    "parent_id": 1,
     "nama": "[Nama Kepala Dusun I]",
     "jabatan": "Kepala Dusun I",
     "kategori_jabatan": "kewilayahan",
@@ -129,6 +138,7 @@
   },
   {
     "id": 10,
+    "parent_id": 1,
     "nama": "[Nama Kepala Dusun II]",
     "jabatan": "Kepala Dusun II",
     "kategori_jabatan": "kewilayahan",
@@ -143,6 +153,7 @@
   },
   {
     "id": 11,
+    "parent_id": 1,
     "nama": "[Nama Kepala Dusun III]",
     "jabatan": "Kepala Dusun III",
     "kategori_jabatan": "kewilayahan",
@@ -157,6 +168,7 @@
   },
   {
     "id": 12,
+    "parent_id": 1,
     "nama": "[Nama Kepala Dusun IV]",
     "jabatan": "Kepala Dusun IV",
     "kategori_jabatan": "kewilayahan",

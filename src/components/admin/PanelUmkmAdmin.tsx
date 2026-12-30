@@ -2,6 +2,8 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
   faArrowLeft,
+  faEye,
+  faEyeSlash,
   faFloppyDisk,
   faPenToSquare,
   faPlus,
@@ -12,10 +14,13 @@ import { DAFTAR_KATEGORI_UMKM } from '../../lib/umkm';
 import { usePaginasi } from '../../lib/paginasi';
 import { getSupabaseClient, hapusSemuaCachePublik } from '../../lib/supabase';
 import {
+  hapusBanyakFotoMediaDesa,
   hapusFotoLamaMediaDesa,
   terjemahkanGalatAdmin,
 } from '../../lib/admin';
+import { useSeleksiMassal } from '../../lib/seleksiMassal';
 import Pager from '../Pager';
+import BilahSeleksiMassal, { CheckboxItemAdmin } from './BilahSeleksiMassal';
 import CariAdminBar from './CariAdminBar';
 import InputDaftarTeks from './InputDaftarTeks';
 import {
@@ -68,6 +73,8 @@ export default function PanelUmkmAdmin() {
   const [modeForm, setModeForm] = useState(false);
   const [form, setForm] = useState(FORM_AWAL);
   const [targetHapus, setTargetHapus] = useState<BarisUmkmAdmin | null>(null);
+  const [konfirmasiHapusMassal, setKonfirmasiHapusMassal] = useState(false);
+  const [memprosesMassal, setMemprosesMassal] = useState(false);
   const [menghapus, setMenghapus] = useState(false);
   const [notifikasi, setNotifikasi] = useState<PesanNotifikasiAdmin | null>(
     null,
@@ -148,6 +155,7 @@ export default function PanelUmkmAdmin() {
   }, [daftar, kataCari]);
 
   const halaman = usePaginasi(daftarTersaring, kataCari);
+  const seleksi = useSeleksiMassal(daftar, halaman.item, daftarTersaring);
 
   const bukaTambah = () => {
     setNotifikasi(null);
@@ -215,6 +223,64 @@ export default function PanelUmkmAdmin() {
       setNotifikasi({ jenis: 'gagal', teks: terjemahkanGalatAdmin(err) });
     } finally {
       setMenyimpan(false);
+    }
+  };
+
+  const ubahStatusAktifMassal = async (aktifBaru: boolean) => {
+    if (seleksi.jumlahTerpilih === 0) return;
+    setMemprosesMassal(true);
+    setNotifikasi(null);
+    try {
+      const client = await getSupabaseClient();
+      const jumlah = seleksi.jumlahTerpilih;
+      const { error } = await client
+        .from('umkm')
+        .update({ aktif: aktifBaru })
+        .in('id', seleksi.idTerpilih);
+      if (error) throw error;
+
+      hapusSemuaCachePublik();
+      seleksi.bersihkanSeleksi();
+      await muatData();
+      setNotifikasi({
+        jenis: 'berhasil',
+        teks: aktifBaru
+          ? `${jumlah} produk UMKM terpilih berhasil diaktifkan di halaman publik.`
+          : `${jumlah} produk UMKM terpilih berhasil disembunyikan dari halaman publik.`,
+      });
+    } catch (err) {
+      setNotifikasi({ jenis: 'gagal', teks: terjemahkanGalatAdmin(err) });
+    } finally {
+      setMemprosesMassal(false);
+    }
+  };
+
+  const jalankanHapusMassal = async () => {
+    if (seleksi.jumlahTerpilih === 0) return;
+    setMenghapus(true);
+    try {
+      const daftarFoto = seleksi.itemTerpilih.map((u) => u.foto_url);
+      const daftarId = [...seleksi.idTerpilih];
+      const client = await getSupabaseClient();
+      const { error } = await client
+        .from('umkm')
+        .delete()
+        .in('id', daftarId);
+      if (error) throw error;
+
+      await hapusBanyakFotoMediaDesa(daftarFoto);
+      hapusSemuaCachePublik();
+      setKonfirmasiHapusMassal(false);
+      seleksi.bersihkanSeleksi();
+      await muatData();
+      setNotifikasi({
+        jenis: 'berhasil',
+        teks: `${daftarId.length} produk UMKM berhasil dihapus secara permanen.`,
+      });
+    } catch (err) {
+      setNotifikasi({ jenis: 'gagal', teks: terjemahkanGalatAdmin(err) });
+    } finally {
+      setMenghapus(false);
     }
   };
 
@@ -601,6 +667,33 @@ export default function PanelUmkmAdmin() {
             satuan="produk UMKM"
           />
 
+          <BilahSeleksiMassal
+            jumlahTerpilih={seleksi.jumlahTerpilih}
+            jumlahTampil={halaman.item.length}
+            jumlahTersaring={daftarTersaring.length}
+            satuan="produk UMKM"
+            semuaTampilTerpilih={seleksi.semuaTampilTerpilih}
+            sebagianTampilTerpilih={seleksi.sebagianTampilTerpilih}
+            semuaTersaringTerpilih={seleksi.semuaTersaringTerpilih}
+            sedangMemproses={memprosesMassal || menghapus}
+            onToggleSemuaTampil={seleksi.toggleSemuaTampil}
+            onPilihSemuaTersaring={seleksi.pilihSemuaTersaring}
+            onBersihkanSeleksi={seleksi.bersihkanSeleksi}
+            onHapusTerpilih={() => setKonfirmasiHapusMassal(true)}
+            aksiTambahan={[
+              {
+                label: 'Tampilkan',
+                ikon: faEye,
+                onClick: () => void ubahStatusAktifMassal(true),
+              },
+              {
+                label: 'Sembunyikan',
+                ikon: faEyeSlash,
+                onClick: () => void ubahStatusAktifMassal(false),
+              },
+            ]}
+          />
+
           {daftarTersaring.length === 0 ? (
             <div className="card-surface space-y-3 rounded-md p-8 text-center text-sm text-content-muted">
               <p>Tidak ada produk UMKM yang cocok dengan pencarian Anda.</p>
@@ -614,12 +707,22 @@ export default function PanelUmkmAdmin() {
             </div>
           ) : (
             <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
-              {halaman.item.map((item) => (
+              {halaman.item.map((item) => {
+                const terpilih = seleksi.apakahTerpilih(item.id);
+                return (
                 <article
                   key={item.id}
-                  className="card-surface flex flex-col justify-between gap-3 rounded-md p-4"
+                  className={`card-surface flex flex-col justify-between gap-3 rounded-md p-4 transition-colors ${
+                    terpilih ? 'border-primary ring-2 ring-primary/30' : ''
+                  }`}
                 >
-              <div className="flex items-start gap-3.5">
+              <div className="flex items-start gap-3">
+                <CheckboxItemAdmin
+                  checked={terpilih}
+                  onChange={() => seleksi.toggleItem(item.id)}
+                  labelAria={`Pilih produk UMKM ${item.nama_produk}`}
+                  className="mt-0.5"
+                />
                 {item.foto_url && (
                   <img
                     src={item.foto_url}
@@ -681,7 +784,8 @@ export default function PanelUmkmAdmin() {
                 </button>
               </div>
             </article>
-              ))}
+                );
+              })}
             </div>
           )}
         </div>
@@ -704,6 +808,14 @@ export default function PanelUmkmAdmin() {
         sedangMenghapus={menghapus}
         onBatal={() => setTargetHapus(null)}
         onKonfirmasi={() => void konfirmasiHapus()}
+      />
+
+      <DialogKonfirmasiHapus
+        terbuka={konfirmasiHapusMassal}
+        judulItem={`${seleksi.jumlahTerpilih} produk UMKM terpilih`}
+        sedangMenghapus={menghapus}
+        onBatal={() => setKonfirmasiHapusMassal(false)}
+        onKonfirmasi={() => void jalankanHapusMassal()}
       />
     </div>
   );

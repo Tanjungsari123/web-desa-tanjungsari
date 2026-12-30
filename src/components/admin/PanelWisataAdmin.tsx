@@ -2,6 +2,8 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
   faArrowLeft,
+  faEye,
+  faEyeSlash,
   faFloppyDisk,
   faPenToSquare,
   faPlus,
@@ -11,10 +13,13 @@ import type { KategoriWisata, TitikPetaItem } from '../../lib/types';
 import { usePaginasi } from '../../lib/paginasi';
 import { getSupabaseClient, hapusSemuaCachePublik } from '../../lib/supabase';
 import {
+  hapusBanyakFotoMediaDesa,
   hapusFotoLamaMediaDesa,
   terjemahkanGalatAdmin,
 } from '../../lib/admin';
+import { useSeleksiMassal } from '../../lib/seleksiMassal';
 import Pager from '../Pager';
+import BilahSeleksiMassal, { CheckboxItemAdmin } from './BilahSeleksiMassal';
 import CariAdminBar from './CariAdminBar';
 import InputDaftarTeks from './InputDaftarTeks';
 import {
@@ -75,6 +80,8 @@ export default function PanelWisataAdmin() {
   const [modeForm, setModeForm] = useState(false);
   const [form, setForm] = useState(FORM_AWAL);
   const [targetHapus, setTargetHapus] = useState<BarisWisataAdmin | null>(null);
+  const [konfirmasiHapusMassal, setKonfirmasiHapusMassal] = useState(false);
+  const [memprosesMassal, setMemprosesMassal] = useState(false);
   const [menghapus, setMenghapus] = useState(false);
   const [notifikasi, setNotifikasi] = useState<PesanNotifikasiAdmin | null>(
     null,
@@ -158,6 +165,7 @@ export default function PanelWisataAdmin() {
   }, [daftar, kataCari]);
 
   const halaman = usePaginasi(daftarTersaring, kataCari);
+  const seleksi = useSeleksiMassal(daftar, halaman.item, daftarTersaring);
 
   const bukaTambah = () => {
     setNotifikasi(null);
@@ -239,6 +247,64 @@ export default function PanelWisataAdmin() {
       setNotifikasi({ jenis: 'gagal', teks: terjemahkanGalatAdmin(err) });
     } finally {
       setMenyimpan(false);
+    }
+  };
+
+  const ubahStatusAktifMassal = async (aktifBaru: boolean) => {
+    if (seleksi.jumlahTerpilih === 0) return;
+    setMemprosesMassal(true);
+    setNotifikasi(null);
+    try {
+      const client = await getSupabaseClient();
+      const jumlah = seleksi.jumlahTerpilih;
+      const { error } = await client
+        .from('wisata_desa')
+        .update({ aktif: aktifBaru })
+        .in('id', seleksi.idTerpilih);
+      if (error) throw error;
+
+      hapusSemuaCachePublik();
+      seleksi.bersihkanSeleksi();
+      await muatData();
+      setNotifikasi({
+        jenis: 'berhasil',
+        teks: aktifBaru
+          ? `${jumlah} destinasi wisata terpilih berhasil diaktifkan di halaman publik.`
+          : `${jumlah} destinasi wisata terpilih berhasil disembunyikan dari halaman publik.`,
+      });
+    } catch (err) {
+      setNotifikasi({ jenis: 'gagal', teks: terjemahkanGalatAdmin(err) });
+    } finally {
+      setMemprosesMassal(false);
+    }
+  };
+
+  const jalankanHapusMassal = async () => {
+    if (seleksi.jumlahTerpilih === 0) return;
+    setMenghapus(true);
+    try {
+      const daftarFoto = seleksi.itemTerpilih.map((w) => w.foto_url);
+      const daftarId = [...seleksi.idTerpilih];
+      const client = await getSupabaseClient();
+      const { error } = await client
+        .from('wisata_desa')
+        .delete()
+        .in('id', daftarId);
+      if (error) throw error;
+
+      await hapusBanyakFotoMediaDesa(daftarFoto);
+      hapusSemuaCachePublik();
+      setKonfirmasiHapusMassal(false);
+      seleksi.bersihkanSeleksi();
+      await muatData();
+      setNotifikasi({
+        jenis: 'berhasil',
+        teks: `${daftarId.length} destinasi wisata berhasil dihapus secara permanen.`,
+      });
+    } catch (err) {
+      setNotifikasi({ jenis: 'gagal', teks: terjemahkanGalatAdmin(err) });
+    } finally {
+      setMenghapus(false);
     }
   };
 
@@ -619,6 +685,33 @@ export default function PanelWisataAdmin() {
             satuan="destinasi wisata"
           />
 
+          <BilahSeleksiMassal
+            jumlahTerpilih={seleksi.jumlahTerpilih}
+            jumlahTampil={halaman.item.length}
+            jumlahTersaring={daftarTersaring.length}
+            satuan="destinasi wisata"
+            semuaTampilTerpilih={seleksi.semuaTampilTerpilih}
+            sebagianTampilTerpilih={seleksi.sebagianTampilTerpilih}
+            semuaTersaringTerpilih={seleksi.semuaTersaringTerpilih}
+            sedangMemproses={memprosesMassal || menghapus}
+            onToggleSemuaTampil={seleksi.toggleSemuaTampil}
+            onPilihSemuaTersaring={seleksi.pilihSemuaTersaring}
+            onBersihkanSeleksi={seleksi.bersihkanSeleksi}
+            onHapusTerpilih={() => setKonfirmasiHapusMassal(true)}
+            aksiTambahan={[
+              {
+                label: 'Tampilkan',
+                ikon: faEye,
+                onClick: () => void ubahStatusAktifMassal(true),
+              },
+              {
+                label: 'Sembunyikan',
+                ikon: faEyeSlash,
+                onClick: () => void ubahStatusAktifMassal(false),
+              },
+            ]}
+          />
+
           {daftarTersaring.length === 0 ? (
             <div className="card-surface space-y-3 rounded-md p-8 text-center text-sm text-content-muted">
               <p>Tidak ada destinasi wisata yang cocok dengan pencarian Anda.</p>
@@ -632,12 +725,23 @@ export default function PanelWisataAdmin() {
             </div>
           ) : (
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-              {halaman.item.map((item) => (
+              {halaman.item.map((item) => {
+                const terpilih = seleksi.apakahTerpilih(item.id);
+                return (
                 <article
                   key={item.id}
-                  className="card-surface flex h-full flex-col overflow-hidden rounded-md"
+                  className={`card-surface flex h-full flex-col overflow-hidden rounded-md transition-colors ${
+                    terpilih ? 'border-primary ring-2 ring-primary/30' : ''
+                  }`}
                 >
-              <div className="aspect-[16/10] w-full overflow-hidden border-b border-border-subtle bg-surface-subtle">
+              <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-border-subtle bg-surface-subtle">
+                <div className="absolute top-2.5 left-2.5 z-10 rounded bg-surface shadow-sm">
+                  <CheckboxItemAdmin
+                    checked={terpilih}
+                    onChange={() => seleksi.toggleItem(item.id)}
+                    labelAria={`Pilih destinasi wisata ${item.nama_destinasi}`}
+                  />
+                </div>
                 {item.foto_url ? (
                   <img
                     src={item.foto_url}
@@ -705,7 +809,8 @@ export default function PanelWisataAdmin() {
                 </div>
               </div>
             </article>
-              ))}
+                );
+              })}
             </div>
           )}
         </div>
@@ -728,6 +833,14 @@ export default function PanelWisataAdmin() {
         sedangMenghapus={menghapus}
         onBatal={() => setTargetHapus(null)}
         onKonfirmasi={() => void konfirmasiHapus()}
+      />
+
+      <DialogKonfirmasiHapus
+        terbuka={konfirmasiHapusMassal}
+        judulItem={`${seleksi.jumlahTerpilih} destinasi wisata terpilih`}
+        sedangMenghapus={menghapus}
+        onBatal={() => setKonfirmasiHapusMassal(false)}
+        onKonfirmasi={() => void jalankanHapusMassal()}
       />
     </div>
   );

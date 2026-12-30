@@ -9,6 +9,7 @@ interface ModalDetailProps {
   kicker?: string;
   judul: string;
   subjudul?: string;
+  lebar?: 'standar' | 'lebar';
   children: ReactNode;
 }
 
@@ -21,6 +22,7 @@ export default function ModalDetail({
   kicker,
   judul,
   subjudul,
+  lebar = 'standar',
   children,
 }: ModalDetailProps) {
   const idJudul = useId();
@@ -110,7 +112,9 @@ export default function ModalDetail({
         role="dialog"
         aria-modal="true"
         aria-labelledby={idJudul}
-        className="card-elevated reveal-up relative flex max-h-[88vh] w-full max-w-2xl flex-col overflow-hidden rounded-md"
+        className={`card-elevated reveal-up relative flex max-h-[88vh] w-full flex-col overflow-hidden rounded-md ${
+          lebar === 'lebar' ? 'max-w-4xl' : 'max-w-2xl'
+        }`}
       >
         {/* Kepala Modal */}
         <div className="bg-pattern-topo flex items-start justify-between gap-4 border-b border-border-subtle bg-surface px-5 py-4 sm:px-7 sm:py-5">

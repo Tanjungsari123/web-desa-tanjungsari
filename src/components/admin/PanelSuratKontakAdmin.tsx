@@ -11,6 +11,8 @@ import {
 import type { InfoDesa, LayananSuratItem } from '../../lib/types';
 import { getSupabaseClient, hapusSemuaCachePublik } from '../../lib/supabase';
 import { terjemahkanGalatAdmin } from '../../lib/admin';
+import { useSeleksiMassal } from '../../lib/seleksiMassal';
+import BilahSeleksiMassal, { CheckboxItemAdmin } from './BilahSeleksiMassal';
 import CariAdminBar from './CariAdminBar';
 import InputDaftarTeks from './InputDaftarTeks';
 import {
@@ -69,6 +71,8 @@ export default function PanelSuratKontakAdmin() {
   const [formSurat, setFormSurat] = useState(FORM_SURAT_AWAL);
   const [targetHapusSurat, setTargetHapusSurat] =
     useState<LayananSuratItem | null>(null);
+  const [konfirmasiHapusMassalSurat, setKonfirmasiHapusMassalSurat] =
+    useState(false);
   const [menghapus, setMenghapus] = useState(false);
 
   const [notifikasi, setNotifikasi] = useState<PesanNotifikasiAdmin | null>(
@@ -144,6 +148,12 @@ export default function PanelSuratKontakAdmin() {
         (item.catatan ?? '').toLowerCase().includes(kueri),
     );
   }, [daftarSurat, kataCariSurat]);
+
+  const seleksiSurat = useSeleksiMassal(
+    daftarSurat,
+    suratTersaring,
+    suratTersaring,
+  );
 
   // --- Operasi Info Desa ---
   const simpanInfoDesa = async (event: React.FormEvent) => {
@@ -261,6 +271,33 @@ export default function PanelSuratKontakAdmin() {
       setNotifikasi({ jenis: 'gagal', teks: terjemahkanGalatAdmin(err) });
     } finally {
       setMenyimpan(false);
+    }
+  };
+
+  const jalankanHapusMassalSurat = async () => {
+    if (seleksiSurat.jumlahTerpilih === 0) return;
+    setMenghapus(true);
+    try {
+      const daftarId = [...seleksiSurat.idTerpilih];
+      const client = await getSupabaseClient();
+      const { error } = await client
+        .from('layanan_surat')
+        .delete()
+        .in('id', daftarId);
+      if (error) throw error;
+
+      hapusSemuaCachePublik();
+      setKonfirmasiHapusMassalSurat(false);
+      seleksiSurat.bersihkanSeleksi();
+      await muatSemua();
+      setNotifikasi({
+        jenis: 'berhasil',
+        teks: `${daftarId.length} jenis layanan surat berhasil dihapus secara permanen.`,
+      });
+    } catch (err) {
+      setNotifikasi({ jenis: 'gagal', teks: terjemahkanGalatAdmin(err) });
+    } finally {
+      setMenghapus(false);
     }
   };
 
@@ -819,15 +856,32 @@ export default function PanelSuratKontakAdmin() {
       ) : (
         <div className="space-y-4">
           {daftarSurat.length > 0 && (
-            <CariAdminBar
-              nilai={kataCariSurat}
-              onChange={setKataCariSurat}
-              placeholder="Cari nama surat atau syarat berkas..."
-              labelAria="Cari layanan surat"
-              jumlahHasil={suratTersaring.length}
-              jumlahTotal={daftarSurat.length}
-              satuan="layanan surat"
-            />
+            <>
+              <CariAdminBar
+                nilai={kataCariSurat}
+                onChange={setKataCariSurat}
+                placeholder="Cari nama surat atau syarat berkas..."
+                labelAria="Cari layanan surat"
+                jumlahHasil={suratTersaring.length}
+                jumlahTotal={daftarSurat.length}
+                satuan="layanan surat"
+              />
+
+              <BilahSeleksiMassal
+                jumlahTerpilih={seleksiSurat.jumlahTerpilih}
+                jumlahTampil={suratTersaring.length}
+                jumlahTersaring={suratTersaring.length}
+                satuan="layanan surat"
+                semuaTampilTerpilih={seleksiSurat.semuaTampilTerpilih}
+                sebagianTampilTerpilih={seleksiSurat.sebagianTampilTerpilih}
+                semuaTersaringTerpilih={seleksiSurat.semuaTersaringTerpilih}
+                sedangMemproses={menghapus}
+                onToggleSemuaTampil={seleksiSurat.toggleSemuaTampil}
+                onPilihSemuaTersaring={seleksiSurat.pilihSemuaTersaring}
+                onBersihkanSeleksi={seleksiSurat.bersihkanSeleksi}
+                onHapusTerpilih={() => setKonfirmasiHapusMassalSurat(true)}
+              />
+            </>
           )}
 
           {suratTersaring.length === 0 && daftarSurat.length > 0 ? (
@@ -843,12 +897,23 @@ export default function PanelSuratKontakAdmin() {
             </div>
           ) : (
             <div className="space-y-3">
-              {suratTersaring.map((item) => (
+              {suratTersaring.map((item) => {
+                const terpilih = seleksiSurat.apakahTerpilih(item.id);
+                return (
                 <article
                   key={item.id}
-                  className="card-surface flex flex-col justify-between gap-4 rounded-md p-4 sm:flex-row sm:items-center sm:p-5"
+                  className={`card-surface flex flex-col justify-between gap-4 rounded-md p-4 transition-colors sm:flex-row sm:items-center sm:p-5 ${
+                    terpilih ? 'border-primary ring-2 ring-primary/30' : ''
+                  }`}
                 >
-              <div className="min-w-0">
+              <div className="flex min-w-0 items-start gap-3.5">
+                <CheckboxItemAdmin
+                  checked={terpilih}
+                  onChange={() => seleksiSurat.toggleItem(item.id)}
+                  labelAria={`Pilih layanan surat ${item.nama_surat}`}
+                  className="mt-0.5"
+                />
+                <div className="min-w-0">
                 <p className="text-xs font-bold text-primary-text uppercase">
                   Urutan #{item.urutan} &bull; {item.persyaratan.length} syarat
                   berkas
@@ -859,6 +924,7 @@ export default function PanelSuratKontakAdmin() {
                 <p className="mt-0.5 line-clamp-1 text-xs text-content-muted sm:text-sm">
                   {item.deskripsi}
                 </p>
+                </div>
               </div>
 
               <div className="flex shrink-0 items-center gap-2 border-t border-border-subtle pt-3 sm:border-t-0 sm:pt-0">
@@ -888,7 +954,8 @@ export default function PanelSuratKontakAdmin() {
                 </button>
               </div>
             </article>
-              ))}
+                );
+              })}
             </div>
           )}
         </div>
@@ -900,6 +967,14 @@ export default function PanelSuratKontakAdmin() {
         sedangMenghapus={menghapus}
         onBatal={() => setTargetHapusSurat(null)}
         onKonfirmasi={() => void konfirmasiHapusSurat()}
+      />
+
+      <DialogKonfirmasiHapus
+        terbuka={konfirmasiHapusMassalSurat}
+        judulItem={`${seleksiSurat.jumlahTerpilih} layanan surat terpilih`}
+        sedangMenghapus={menghapus}
+        onBatal={() => setKonfirmasiHapusMassalSurat(false)}
+        onKonfirmasi={() => void jalankanHapusMassalSurat()}
       />
     </div>
   );

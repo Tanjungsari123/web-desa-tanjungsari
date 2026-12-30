@@ -190,6 +190,7 @@ export default function HalamanAdmin() {
   usePageMeta(
     'Panel Pengelola | Desa Tanjungsari',
     'Ruang kerja resmi perangkat Desa Tanjungsari untuk memperbarui berita, potensi desa, statistik, dan layanan warga.',
+    { noIndex: true },
   );
 
   const { theme, toggleTheme } = useTheme();

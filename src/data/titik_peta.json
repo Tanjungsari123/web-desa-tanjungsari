@@ -46,11 +46,11 @@
   },
   {
     "id": 6,
-    "nama": "Poskesdes & Posyandu Terpadu Tanjungsari",
+    "nama": "Puskesmas Pembantu & Posyandu Tanjungsari",
     "kategori": "fasilitas",
     "dusun": "Pusat Desa",
     "koordinat": [-7.1466, 108.1932],
-    "deskripsi": "Layanan kesehatan dasar warga, pemeriksaan ibu hamil, imunisasi balita, dan pemantauan kesehatan lansia.",
+    "deskripsi": "Pusat layanan kesehatan dasar warga (1 Puskesmas Pembantu dan jaringan 8 Posyandu di Desa Tanjungsari) untuk pemeriksaan ibu hamil, imunisasi balita, dan lansia.",
     "keterangan_lokasi": "Fasilitas Kesehatan Desa"
   },
   {
@@ -59,7 +59,7 @@
     "kategori": "fasilitas",
     "dusun": "Pusat Desa",
     "koordinat": [-7.1479, 108.1953],
-    "deskripsi": "Sarana ibadah utama dan pusat kegiatan keagamaan masyarakat Desa Tanjungsari.",
+    "deskripsi": "Salah satu dari 14 masjid dan 11 mushola/langgar yang menjadi sarana ibadah utama serta kegiatan keagamaan masyarakat Desa Tanjungsari.",
     "keterangan_lokasi": "Fasilitas Ibadah"
   },
   {
@@ -68,7 +68,7 @@
     "kategori": "fasilitas",
     "dusun": "Dusun II",
     "koordinat": [-7.1455, 108.1964],
-    "deskripsi": "Sarana pendidikan dasar bagi anak-anak usia sekolah di lingkungan Desa Tanjungsari.",
+    "deskripsi": "Salah satu sarana pendidikan di Desa Tanjungsari (tercatat 3 SD Negeri, 3 MI, 3 TK, 3 RA, 2 MTs/SMP, dan 1 Perpustakaan Desa).",
     "keterangan_lokasi": "Fasilitas Pendidikan"
   },
   {
